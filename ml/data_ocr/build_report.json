@@ -1,0 +1,42 @@
+{
+ "train": {
+  "documents": 50,
+  "ocr_rows": 209,
+  "total_rows": 809,
+  "entities_found": {
+   "AGENCY_ID": 9,
+   "CHILD_NAME": 48,
+   "DOB": 43,
+   "LOCATION": 64,
+   "ORIGIN_STATUS": 77,
+   "PARENT_NAME": 116
+  },
+  "docs_with_a_field_OCR_missed": 17,
+  "fields_OCR_missed": {
+   "applicant": 7,
+   "child_name": 7,
+   "f_name": 2,
+   "m_name": 2,
+   "birthplace": 1
+  }
+ },
+ "test": {
+  "documents": 10,
+  "ocr_rows": 41,
+  "total_rows": 191,
+  "entities_found": {
+   "AGENCY_ID": 2,
+   "CHILD_NAME": 11,
+   "DOB": 9,
+   "LOCATION": 13,
+   "ORIGIN_STATUS": 15,
+   "PARENT_NAME": 23
+  },
+  "docs_with_a_field_OCR_missed": 1,
+  "fields_OCR_missed": {
+   "m_name": 1
+  }
+ },
+ "ocr_failures": {},
+ "drafts_written": []
+}

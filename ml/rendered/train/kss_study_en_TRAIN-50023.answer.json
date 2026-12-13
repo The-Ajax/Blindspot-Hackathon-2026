@@ -1,0 +1,353 @@
+{
+ "template": "kss_study_en",
+ "case_id": "TRAIN-50023",
+ "doc_type": "CHILD_STUDY_REPORT",
+ "lang": "en",
+ "width": 2978,
+ "height": 1368,
+ "fields": [
+  {
+   "name": "date",
+   "label": "O",
+   "text": "December 13, 1975",
+   "bbox": {
+    "x": 0.21361,
+    "y": 0.1918,
+    "w": 0.06382,
+    "h": 0.01637
+   }
+  },
+  {
+   "name": "case_no",
+   "label": "AGENCY_ID",
+   "text": "74-C-6791",
+   "bbox": {
+    "x": 0.05114,
+    "y": 0.2482,
+    "w": 0.03829,
+    "h": 0.01406
+   }
+  },
+  {
+   "name": "child_name",
+   "label": "REDACTED",
+   "text": "[REDACTED]",
+   "bbox": {
+    "x": 0.06694,
+    "y": 0.27217,
+    "w": 0.05711,
+    "h": 0.02219
+   }
+  },
+  {
+   "name": "sex",
+   "label": "O",
+   "text": "Male",
+   "bbox": {
+    "x": 0.15861,
+    "y": 0.27267,
+    "w": 0.01647,
+    "h": 0.01469
+   }
+  },
+  {
+   "name": "birthdate",
+   "label": "DOB",
+   "text": "June 3, 1974",
+   "bbox": {
+    "x": 0.20563,
+    "y": 0.27302,
+    "w": 0.05274,
+    "h": 0.01778
+   }
+  },
+  {
+   "name": "birthplace",
+   "label": "LOCATION",
+   "text": "Taejon",
+   "bbox": {
+    "x": 0.0952,
+    "y": 0.32261,
+    "w": 0.02755,
+    "h": 0.0184
+   }
+  },
+  {
+   "name": "parentage",
+   "label": "ORIGIN_STATUS",
+   "text": "Born to a legally married couple.",
+   "bbox": {
+    "x": 0.0922,
+    "y": 0.35427,
+    "w": 0.14172,
+    "h": 0.01965
+   }
+  },
+  {
+   "name": "present_living",
+   "label": "O",
+   "text": "Foster home of Korea Social Service",
+   "bbox": {
+    "x": 0.0909,
+    "y": 0.39225,
+    "w": 0.15012,
+    "h": 0.01676
+   }
+  },
+  {
+   "name": "release_date",
+   "label": "O",
+   "text": "November 25, 1975",
+   "bbox": {
+    "x": 0.09698,
+    "y": 0.4357,
+    "w": 0.07389,
+    "h": 0.01861
+   }
+  },
+  {
+   "name": "custody",
+   "label": "O",
+   "text": "Korea Social Service, Inc.",
+   "bbox": {
+    "x": 0.09232,
+    "y": 0.47137,
+    "w": 0.11217,
+    "h": 0.01951
+   }
+  },
+  {
+   "name": "m_name",
+   "label": "PARENT_NAME",
+   "text": "CHO, Deok-Min",
+   "bbox": {
+    "x": 0.08199,
+    "y": 0.55792,
+    "w": 0.0571,
+    "h": 0.01853
+   }
+  },
+  {
+   "name": "m_age_job",
+   "label": "O",
+   "text": ", 38, factory worker.",
+   "bbox": {
+    "x": 0.175,
+    "y": 0.55735,
+    "w": 0.09102,
+    "h": 0.01869
+   }
+  },
+  {
+   "name": "m_nationality",
+   "label": "O",
+   "text": "Korean.",
+   "bbox": {
+    "x": 0.08403,
+    "y": 0.58873,
+    "w": 0.03158,
+    "h": 0.01476
+   }
+  },
+  {
+   "name": "m_marital",
+   "label": "O",
+   "text": "Legally married.",
+   "bbox": {
+    "x": 0.08138,
+    "y": 0.62658,
+    "w": 0.06986,
+    "h": 0.01932
+   }
+  },
+  {
+   "name": "m_health",
+   "label": "O",
+   "text": "Good.",
+   "bbox": {
+    "x": 0.0821,
+    "y": 0.67503,
+    "w": 0.02318,
+    "h": 0.01546
+   }
+  },
+  {
+   "name": "f_name",
+   "label": "PARENT_NAME",
+   "text": "Kinam Yoo",
+   "bbox": {
+    "x": 0.08654,
+    "y": 0.75388,
+    "w": 0.03997,
+    "h": 0.01553
+   }
+  },
+  {
+   "name": "f_age_job",
+   "label": "O",
+   "text": ", 46, housewife.",
+   "bbox": {
+    "x": 0.17519,
+    "y": 0.75335,
+    "w": 0.06986,
+    "h": 0.01859
+   }
+  },
+  {
+   "name": "f_nationality",
+   "label": "O",
+   "text": "Korean.",
+   "bbox": {
+    "x": 0.08087,
+    "y": 0.78977,
+    "w": 0.03158,
+    "h": 0.01476
+   }
+  },
+  {
+   "name": "f_health",
+   "label": "O",
+   "text": "Good.",
+   "bbox": {
+    "x": 0.08124,
+    "y": 0.82562,
+    "w": 0.02318,
+    "h": 0.01546
+   }
+  },
+  {
+   "name": "siblings",
+   "label": "O",
+   "text": "None.",
+   "bbox": {
+    "x": 0.44261,
+    "y": 0.18436,
+    "w": 0.02318,
+    "h": 0.01472
+   }
+  },
+  {
+   "name": "foster",
+   "label": "O",
+   "text": "Mrs. Jo Deok-nam, 52, housewife.",
+   "bbox": {
+    "x": 0.44137,
+    "y": 0.28473,
+    "w": 0.13769,
+    "h": 0.0189
+   }
+  },
+  {
+   "name": "foster_care",
+   "label": "O",
+   "text": "The foster mother cares for his needs warmly.",
+   "bbox": {
+    "x": 0.44106,
+    "y": 0.32034,
+    "w": 0.18336,
+    "h": 0.0191
+   }
+  },
+  {
+   "name": "care_past",
+   "label": "ORIGIN_STATUS",
+   "text": "Birth mother Duk-Min JO was unable to care for the child due to illness. Since then he has been cared for at the Children's Home.",
+   "bbox": {
+    "x": 0.44188,
+    "y": 0.4658,
+    "w": 0.18407,
+    "h": 0.05639
+   }
+  },
+  {
+   "name": "health_past",
+   "label": "O",
+   "text": "According to the records of the Children's Home he was healthy at placement.",
+   "bbox": {
+    "x": 0.4397,
+    "y": 0.64636,
+    "w": 0.18571,
+    "h": 0.01327
+   }
+  },
+  {
+   "name": "last_injection",
+   "label": "O",
+   "text": "13 December 1975",
+   "bbox": {
+    "x": 0.44254,
+    "y": 0.80774,
+    "w": 0.06012,
+    "h": 0.01416
+   }
+  },
+  {
+   "name": "height_weight",
+   "label": "O",
+   "text": "23 in. 12 lb.",
+   "bbox": {
+    "x": 0.88955,
+    "y": 0.18,
+    "w": 0.0571,
+    "h": 0.01634
+   }
+  },
+  {
+   "name": "appearance",
+   "label": "O",
+   "text": "He has black hair and dark brown eyes.",
+   "bbox": {
+    "x": 0.78955,
+    "y": 0.24576,
+    "w": 0.16288,
+    "h": 0.01974
+   }
+  },
+  {
+   "name": "personality",
+   "label": "O",
+   "text": "Shy with strangers.",
+   "bbox": {
+    "x": 0.78427,
+    "y": 0.34629,
+    "w": 0.08262,
+    "h": 0.01865
+   }
+  },
+  {
+   "name": "interest",
+   "label": "O",
+   "text": "None noted.",
+   "bbox": {
+    "x": 0.7857,
+    "y": 0.43489,
+    "w": 0.0487,
+    "h": 0.01557
+   }
+  },
+  {
+   "name": "rec_name",
+   "label": "REDACTED",
+   "text": "[REDACTED]",
+   "bbox": {
+    "x": 0.78927,
+    "y": 0.66013,
+    "w": 0.0252,
+    "h": 0.02058
+   }
+  },
+  {
+   "name": "social_worker",
+   "label": "O",
+   "text": "(Mrs.) Deok-nam Jo",
+   "bbox": {
+    "x": 0.90728,
+    "y": 0.80642,
+    "w": 0.04904,
+    "h": 0.01411
+   }
+  }
+ ],
+ "image": "kss_study_en_TRAIN-50023.png",
+ "split": "train"
+}

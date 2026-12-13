@@ -1,0 +1,331 @@
+{
+ "template": "kss_study_en",
+ "case_id": "TRAIN-50015",
+ "doc_type": "CHILD_STUDY_REPORT",
+ "lang": "en",
+ "width": 2978,
+ "height": 1368,
+ "fields": [
+  {
+   "name": "date",
+   "label": "O",
+   "text": "April 19, 1988",
+   "bbox": {
+    "x": 0.21842,
+    "y": 0.18631,
+    "w": 0.05848,
+    "h": 0.01905
+   }
+  },
+  {
+   "name": "case_no",
+   "label": "AGENCY_ID",
+   "text": "S86-4823",
+   "bbox": {
+    "x": 0.05306,
+    "y": 0.24041,
+    "w": 0.03429,
+    "h": 0.01434
+   }
+  },
+  {
+   "name": "child_name",
+   "label": "CHILD_NAME",
+   "text": "PARK, Yun-hyang",
+   "bbox": {
+    "x": 0.06877,
+    "y": 0.2662,
+    "w": 0.05646,
+    "h": 0.01756
+   }
+  },
+  {
+   "name": "sex",
+   "label": "O",
+   "text": "Female",
+   "bbox": {
+    "x": 0.15709,
+    "y": 0.26664,
+    "w": 0.02388,
+    "h": 0.01494
+   }
+  },
+  {
+   "name": "birthdate",
+   "label": "DOB",
+   "text": "1986-12-08 (estimated)",
+   "bbox": {
+    "x": 0.20611,
+    "y": 0.27022,
+    "w": 0.06417,
+    "h": 0.01474
+   }
+  },
+  {
+   "name": "birthplace",
+   "label": "LOCATION",
+   "text": "Unknown; found in Pohang",
+   "bbox": {
+    "x": 0.09717,
+    "y": 0.31555,
+    "w": 0.10381,
+    "h": 0.01965
+   }
+  },
+  {
+   "name": "parentage",
+   "label": "ORIGIN_STATUS",
+   "text": "Unknown. Foundling.",
+   "bbox": {
+    "x": 0.0964,
+    "y": 0.34771,
+    "w": 0.08266,
+    "h": 0.0201
+   }
+  },
+  {
+   "name": "present_living",
+   "label": "O",
+   "text": "Children's Home",
+   "bbox": {
+    "x": 0.09496,
+    "y": 0.3857,
+    "w": 0.06552,
+    "h": 0.01695
+   }
+  },
+  {
+   "name": "release_date",
+   "label": "O",
+   "text": "03/29/1988",
+   "bbox": {
+    "x": 0.09384,
+    "y": 0.42882,
+    "w": 0.04437,
+    "h": 0.01594
+   }
+  },
+  {
+   "name": "custody",
+   "label": "O",
+   "text": "Korea Social Service, Inc.",
+   "bbox": {
+    "x": 0.09171,
+    "y": 0.46461,
+    "w": 0.11221,
+    "h": 0.02049
+   }
+  },
+  {
+   "name": "m_name",
+   "label": "REDACTED",
+   "text": "[REDACTED]",
+   "bbox": {
+    "x": 0.08038,
+    "y": 0.54852,
+    "w": 0.08737,
+    "h": 0.02601
+   }
+  },
+  {
+   "name": "m_nationality",
+   "label": "O",
+   "text": "Korean.",
+   "bbox": {
+    "x": 0.08535,
+    "y": 0.58148,
+    "w": 0.03161,
+    "h": 0.01504
+   }
+  },
+  {
+   "name": "m_marital",
+   "label": "O",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.08121,
+    "y": 0.62017,
+    "w": 0.03597,
+    "h": 0.01583
+   }
+  },
+  {
+   "name": "m_health",
+   "label": "O",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.08544,
+    "y": 0.66774,
+    "w": 0.03597,
+    "h": 0.01583
+   }
+  },
+  {
+   "name": "f_name",
+   "label": "PARENT_NAME",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.08052,
+    "y": 0.74663,
+    "w": 0.03597,
+    "h": 0.01583
+   }
+  },
+  {
+   "name": "f_nationality",
+   "label": "O",
+   "text": "Korean.",
+   "bbox": {
+    "x": 0.08143,
+    "y": 0.78246,
+    "w": 0.03161,
+    "h": 0.01504
+   }
+  },
+  {
+   "name": "f_health",
+   "label": "O",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.08133,
+    "y": 0.81828,
+    "w": 0.03597,
+    "h": 0.01583
+   }
+  },
+  {
+   "name": "siblings",
+   "label": "O",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.44342,
+    "y": 0.18272,
+    "w": 0.03597,
+    "h": 0.01583
+   }
+  },
+  {
+   "name": "foster",
+   "label": "O",
+   "text": "Mrs. Giae SONG, 35, housewife.",
+   "bbox": {
+    "x": 0.4475,
+    "y": 0.28439,
+    "w": 0.12899,
+    "h": 0.01999
+   }
+  },
+  {
+   "name": "foster_care",
+   "label": "O",
+   "text": "The foster mother cares for her needs warmly.",
+   "bbox": {
+    "x": 0.44169,
+    "y": 0.32013,
+    "w": 0.18339,
+    "h": 0.02071
+   }
+  },
+  {
+   "name": "care_past",
+   "label": "ORIGIN_STATUS",
+   "text": "Found abandoned in front of the Yeongdeungpo-dong police box. Since then she has been cared for at the Children's Home.",
+   "bbox": {
+    "x": 0.44212,
+    "y": 0.46999,
+    "w": 0.17146,
+    "h": 0.07683
+   }
+  },
+  {
+   "name": "health_past",
+   "label": "O",
+   "text": "According to the records of the Children's Home she was healthy at placement.",
+   "bbox": {
+    "x": 0.43911,
+    "y": 0.64612,
+    "w": 0.18841,
+    "h": 0.01493
+   }
+  },
+  {
+   "name": "last_injection",
+   "label": "O",
+   "text": "Apr. 19, 1988",
+   "bbox": {
+    "x": 0.44234,
+    "y": 0.80772,
+    "w": 0.04907,
+    "h": 0.01673
+   }
+  },
+  {
+   "name": "height_weight",
+   "label": "O",
+   "text": "33 in. 28 lb.",
+   "bbox": {
+    "x": 0.89338,
+    "y": 0.18724,
+    "w": 0.05713,
+    "h": 0.01684
+   }
+  },
+  {
+   "name": "appearance",
+   "label": "O",
+   "text": "She has black hair and dark brown eyes.",
+   "bbox": {
+    "x": 0.79116,
+    "y": 0.23412,
+    "w": 0.16728,
+    "h": 0.02123
+   }
+  },
+  {
+   "name": "personality",
+   "label": "O",
+   "text": "Cheerful and friendly.",
+   "bbox": {
+    "x": 0.79082,
+    "y": 0.35474,
+    "w": 0.09508,
+    "h": 0.02027
+   }
+  },
+  {
+   "name": "interest",
+   "label": "O",
+   "text": "None noted.",
+   "bbox": {
+    "x": 0.78988,
+    "y": 0.4556,
+    "w": 0.04873,
+    "h": 0.016
+   }
+  },
+  {
+   "name": "rec_name",
+   "label": "CHILD_NAME",
+   "text": "PARK, Yun-hyang",
+   "bbox": {
+    "x": 0.78828,
+    "y": 0.66977,
+    "w": 0.02924,
+    "h": 0.01135
+   }
+  },
+  {
+   "name": "social_worker",
+   "label": "O",
+   "text": "(Mrs.) SONG, Gi-Ae",
+   "bbox": {
+    "x": 0.90675,
+    "y": 0.81389,
+    "w": 0.04906,
+    "h": 0.01454
+   }
+  }
+ ],
+ "image": "kss_study_en_TRAIN-50015.png",
+ "split": "train"
+}

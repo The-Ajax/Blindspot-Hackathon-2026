@@ -1,0 +1,353 @@
+{
+ "template": "kss_study_en",
+ "case_id": "TRAIN-50035",
+ "doc_type": "CHILD_STUDY_REPORT",
+ "lang": "en",
+ "width": 2978,
+ "height": 1368,
+ "fields": [
+  {
+   "name": "date",
+   "label": "O",
+   "text": "June 13, 1967",
+   "bbox": {
+    "x": 0.21335,
+    "y": 0.1959,
+    "w": 0.05446,
+    "h": 0.01711
+   }
+  },
+  {
+   "name": "case_no",
+   "label": "AGENCY_ID",
+   "text": "H65-4889",
+   "bbox": {
+    "x": 0.05475,
+    "y": 0.25411,
+    "w": 0.03431,
+    "h": 0.01454
+   }
+  },
+  {
+   "name": "child_name",
+   "label": "CHILD_NAME",
+   "text": "Toh Tae-Chin",
+   "bbox": {
+    "x": 0.06928,
+    "y": 0.27834,
+    "w": 0.05278,
+    "h": 0.01635
+   }
+  },
+  {
+   "name": "sex",
+   "label": "O",
+   "text": "Female",
+   "bbox": {
+    "x": 0.1539,
+    "y": 0.27728,
+    "w": 0.0239,
+    "h": 0.01507
+   }
+  },
+  {
+   "name": "birthdate",
+   "label": "DOB",
+   "text": "January 23, 1965",
+   "bbox": {
+    "x": 0.20528,
+    "y": 0.27702,
+    "w": 0.06353,
+    "h": 0.01801
+   }
+  },
+  {
+   "name": "birthplace",
+   "label": "LOCATION",
+   "text": "Chunchon",
+   "bbox": {
+    "x": 0.09164,
+    "y": 0.32794,
+    "w": 0.03599,
+    "h": 0.01603
+   }
+  },
+  {
+   "name": "parentage",
+   "label": "ORIGIN_STATUS",
+   "text": "Born out of wedlock.",
+   "bbox": {
+    "x": 0.09278,
+    "y": 0.35913,
+    "w": 0.0867,
+    "h": 0.01772
+   }
+  },
+  {
+   "name": "present_living",
+   "label": "O",
+   "text": "Foster home of Korea Social Service",
+   "bbox": {
+    "x": 0.09125,
+    "y": 0.39597,
+    "w": 0.15016,
+    "h": 0.01892
+   }
+  },
+  {
+   "name": "release_date",
+   "label": "O",
+   "text": "1967-03-27",
+   "bbox": {
+    "x": 0.09579,
+    "y": 0.44174,
+    "w": 0.04438,
+    "h": 0.01546
+   }
+  },
+  {
+   "name": "custody",
+   "label": "O",
+   "text": "Korea Social Service, Inc.",
+   "bbox": {
+    "x": 0.0919,
+    "y": 0.47562,
+    "w": 0.11223,
+    "h": 0.02113
+   }
+  },
+  {
+   "name": "m_name",
+   "label": "PARENT_NAME",
+   "text": "BAE, Chi-Yong",
+   "bbox": {
+    "x": 0.0815,
+    "y": 0.56312,
+    "w": 0.05716,
+    "h": 0.01935
+   }
+  },
+  {
+   "name": "m_age_job",
+   "label": "O",
+   "text": ", 38, office clerk.",
+   "bbox": {
+    "x": 0.17485,
+    "y": 0.56014,
+    "w": 0.08268,
+    "h": 0.02057
+   }
+  },
+  {
+   "name": "m_nationality",
+   "label": "O",
+   "text": "Korean.",
+   "bbox": {
+    "x": 0.0833,
+    "y": 0.59427,
+    "w": 0.03162,
+    "h": 0.01522
+   }
+  },
+  {
+   "name": "m_marital",
+   "label": "O",
+   "text": "Common-law marriage.",
+   "bbox": {
+    "x": 0.08681,
+    "y": 0.63118,
+    "w": 0.08671,
+    "h": 0.02064
+   }
+  },
+  {
+   "name": "m_health",
+   "label": "O",
+   "text": "Good.",
+   "bbox": {
+    "x": 0.08667,
+    "y": 0.68063,
+    "w": 0.02323,
+    "h": 0.01579
+   }
+  },
+  {
+   "name": "f_name",
+   "label": "PARENT_NAME",
+   "text": "TOH, Mee-won",
+   "bbox": {
+    "x": 0.08699,
+    "y": 0.75975,
+    "w": 0.05279,
+    "h": 0.01854
+   }
+  },
+  {
+   "name": "f_age_job",
+   "label": "O",
+   "text": ", 45, unemployed.",
+   "bbox": {
+    "x": 0.17026,
+    "y": 0.75631,
+    "w": 0.07395,
+    "h": 0.0204
+   }
+  },
+  {
+   "name": "f_nationality",
+   "label": "O",
+   "text": "Korean.",
+   "bbox": {
+    "x": 0.08444,
+    "y": 0.79528,
+    "w": 0.03162,
+    "h": 0.01522
+   }
+  },
+  {
+   "name": "f_health",
+   "label": "O",
+   "text": "Good.",
+   "bbox": {
+    "x": 0.08727,
+    "y": 0.83121,
+    "w": 0.02323,
+    "h": 0.01579
+   }
+  },
+  {
+   "name": "siblings",
+   "label": "O",
+   "text": "None.",
+   "bbox": {
+    "x": 0.44334,
+    "y": 0.18483,
+    "w": 0.02323,
+    "h": 0.01506
+   }
+  },
+  {
+   "name": "foster",
+   "label": "O",
+   "text": "Mrs. Chi-won PAE, 37, housewife.",
+   "bbox": {
+    "x": 0.44609,
+    "y": 0.2835,
+    "w": 0.13774,
+    "h": 0.02088
+   }
+  },
+  {
+   "name": "foster_care",
+   "label": "O",
+   "text": "The foster mother cares for her needs warmly.",
+   "bbox": {
+    "x": 0.44052,
+    "y": 0.31856,
+    "w": 0.18341,
+    "h": 0.02174
+   }
+  },
+  {
+   "name": "care_past",
+   "label": "ORIGIN_STATUS",
+   "text": "Birth mother Chi-yong BAE was unable to care for the child due to illness. Since then she has been cared for at the Children's Home.",
+   "bbox": {
+    "x": 0.44412,
+    "y": 0.462,
+    "w": 0.17155,
+    "h": 0.07853
+   }
+  },
+  {
+   "name": "health_past",
+   "label": "O",
+   "text": "According to the records of the Children's Home she was healthy at placement.",
+   "bbox": {
+    "x": 0.44048,
+    "y": 0.6445,
+    "w": 0.18842,
+    "h": 0.01599
+   }
+  },
+  {
+   "name": "last_injection",
+   "label": "O",
+   "text": "June 13, 1967",
+   "bbox": {
+    "x": 0.44247,
+    "y": 0.80865,
+    "w": 0.04909,
+    "h": 0.01628
+   }
+  },
+  {
+   "name": "height_weight",
+   "label": "O",
+   "text": "35 in. 21 lb.",
+   "bbox": {
+    "x": 0.88925,
+    "y": 0.17357,
+    "w": 0.05715,
+    "h": 0.01716
+   }
+  },
+  {
+   "name": "appearance",
+   "label": "O",
+   "text": "She has black hair and dark brown eyes.",
+   "bbox": {
+    "x": 0.78499,
+    "y": 0.21659,
+    "w": 0.1673,
+    "h": 0.02217
+   }
+  },
+  {
+   "name": "personality",
+   "label": "O",
+   "text": "Shy with strangers.",
+   "bbox": {
+    "x": 0.7865,
+    "y": 0.34462,
+    "w": 0.08268,
+    "h": 0.01984
+   }
+  },
+  {
+   "name": "interest",
+   "label": "O",
+   "text": "None noted.",
+   "bbox": {
+    "x": 0.78678,
+    "y": 0.41544,
+    "w": 0.04875,
+    "h": 0.01627
+   }
+  },
+  {
+   "name": "rec_name",
+   "label": "CHILD_NAME",
+   "text": "Toh Tae-Chin",
+   "bbox": {
+    "x": 0.79145,
+    "y": 0.65998,
+    "w": 0.02388,
+    "h": 0.00995
+   }
+  },
+  {
+   "name": "social_worker",
+   "label": "O",
+   "text": "(Mrs.) PAE, Chi-won",
+   "bbox": {
+    "x": 0.90988,
+    "y": 0.79983,
+    "w": 0.04807,
+    "h": 0.01333
+   }
+  }
+ ],
+ "image": "kss_study_en_TRAIN-50035.png",
+ "split": "train"
+}

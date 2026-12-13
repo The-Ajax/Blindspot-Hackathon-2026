@@ -1,0 +1,353 @@
+{
+ "template": "kss_study_en",
+ "case_id": "TEST-50003",
+ "doc_type": "CHILD_STUDY_REPORT",
+ "lang": "en",
+ "width": 2978,
+ "height": 1368,
+ "fields": [
+  {
+   "name": "date",
+   "label": "O",
+   "text": "14 December 1962",
+   "bbox": {
+    "x": 0.214,
+    "y": 0.18882,
+    "w": 0.06349,
+    "h": 0.01506
+   }
+  },
+  {
+   "name": "case_no",
+   "label": "AGENCY_ID",
+   "text": "60-J-7918",
+   "bbox": {
+    "x": 0.05206,
+    "y": 0.24326,
+    "w": 0.0383,
+    "h": 0.01415
+   }
+  },
+  {
+   "name": "child_name",
+   "label": "CHILD_NAME",
+   "text": "Woo Seonwoo",
+   "bbox": {
+    "x": 0.06814,
+    "y": 0.26896,
+    "w": 0.04871,
+    "h": 0.01495
+   }
+  },
+  {
+   "name": "sex",
+   "label": "O",
+   "text": "Male",
+   "bbox": {
+    "x": 0.15881,
+    "y": 0.26885,
+    "w": 0.01648,
+    "h": 0.01473
+   }
+  },
+  {
+   "name": "birthdate",
+   "label": "DOB",
+   "text": "3 November 1960",
+   "bbox": {
+    "x": 0.20548,
+    "y": 0.26917,
+    "w": 0.06248,
+    "h": 0.01578
+   }
+  },
+  {
+   "name": "birthplace",
+   "label": "LOCATION",
+   "text": "Chongju",
+   "bbox": {
+    "x": 0.09527,
+    "y": 0.31812,
+    "w": 0.03159,
+    "h": 0.01849
+   }
+  },
+  {
+   "name": "parentage",
+   "label": "ORIGIN_STATUS",
+   "text": "Born to an unwed mother.",
+   "bbox": {
+    "x": 0.09556,
+    "y": 0.35102,
+    "w": 0.10378,
+    "h": 0.01606
+   }
+  },
+  {
+   "name": "present_living",
+   "label": "O",
+   "text": "Foster home of Korea Social Service",
+   "bbox": {
+    "x": 0.0945,
+    "y": 0.38829,
+    "w": 0.15012,
+    "h": 0.01711
+   }
+  },
+  {
+   "name": "release_date",
+   "label": "O",
+   "text": "September 28, 1962",
+   "bbox": {
+    "x": 0.09409,
+    "y": 0.43142,
+    "w": 0.07827,
+    "h": 0.01881
+   }
+  },
+  {
+   "name": "custody",
+   "label": "O",
+   "text": "Korea Social Service, Inc.",
+   "bbox": {
+    "x": 0.09404,
+    "y": 0.46724,
+    "w": 0.11218,
+    "h": 0.01978
+   }
+  },
+  {
+   "name": "m_name",
+   "label": "PARENT_NAME",
+   "text": "Yun-Kwang Son",
+   "bbox": {
+    "x": 0.08451,
+    "y": 0.55416,
+    "w": 0.05711,
+    "h": 0.01794
+   }
+  },
+  {
+   "name": "m_age_job",
+   "label": "O",
+   "text": ", 25, housewife.",
+   "bbox": {
+    "x": 0.17384,
+    "y": 0.55404,
+    "w": 0.06987,
+    "h": 0.01876
+   }
+  },
+  {
+   "name": "m_nationality",
+   "label": "O",
+   "text": "Presumed to be a Korean.",
+   "bbox": {
+    "x": 0.08313,
+    "y": 0.58339,
+    "w": 0.10378,
+    "h": 0.01606
+   }
+  },
+  {
+   "name": "m_marital",
+   "label": "O",
+   "text": "Legally married.",
+   "bbox": {
+    "x": 0.0824,
+    "y": 0.62213,
+    "w": 0.06987,
+    "h": 0.01949
+   }
+  },
+  {
+   "name": "m_health",
+   "label": "O",
+   "text": "Good.",
+   "bbox": {
+    "x": 0.08569,
+    "y": 0.6704,
+    "w": 0.02319,
+    "h": 0.01551
+   }
+  },
+  {
+   "name": "f_name",
+   "label": "REDACTED",
+   "text": "[REDACTED]",
+   "bbox": {
+    "x": 0.08019,
+    "y": 0.74711,
+    "w": 0.08734,
+    "h": 0.02545
+   }
+  },
+  {
+   "name": "f_age_job",
+   "label": "O",
+   "text": ", 37, factory worker.",
+   "bbox": {
+    "x": 0.17456,
+    "y": 0.74996,
+    "w": 0.09103,
+    "h": 0.0189
+   }
+  },
+  {
+   "name": "f_nationality",
+   "label": "O",
+   "text": "Presumed to be a Korean.",
+   "bbox": {
+    "x": 0.07982,
+    "y": 0.78439,
+    "w": 0.10378,
+    "h": 0.01606
+   }
+  },
+  {
+   "name": "f_health",
+   "label": "O",
+   "text": "Good.",
+   "bbox": {
+    "x": 0.08279,
+    "y": 0.82096,
+    "w": 0.02319,
+    "h": 0.01551
+   }
+  },
+  {
+   "name": "siblings",
+   "label": "O",
+   "text": "U Sun Gwang, older sibling.",
+   "bbox": {
+    "x": 0.44402,
+    "y": 0.18236,
+    "w": 0.11621,
+    "h": 0.01981
+   }
+  },
+  {
+   "name": "foster",
+   "label": "O",
+   "text": "Mrs. SOHN, Yon-Hye, 50, housewife.",
+   "bbox": {
+    "x": 0.44488,
+    "y": 0.28471,
+    "w": 0.1461,
+    "h": 0.01928
+   }
+  },
+  {
+   "name": "foster_care",
+   "label": "O",
+   "text": "The foster mother cares for his needs warmly.",
+   "bbox": {
+    "x": 0.44181,
+    "y": 0.32051,
+    "w": 0.18337,
+    "h": 0.01954
+   }
+  },
+  {
+   "name": "care_past",
+   "label": "ORIGIN_STATUS",
+   "text": "Relinquished by birth father U, Minhye following the parents' divorce. Since then he has been cared for at the Children's Home.",
+   "bbox": {
+    "x": 0.44051,
+    "y": 0.46523,
+    "w": 0.18009,
+    "h": 0.07653
+   }
+  },
+  {
+   "name": "health_past",
+   "label": "O",
+   "text": "According to the records of the Children's Home he was healthy at placement.",
+   "bbox": {
+    "x": 0.44067,
+    "y": 0.64652,
+    "w": 0.18571,
+    "h": 0.0137
+   }
+  },
+  {
+   "name": "last_injection",
+   "label": "O",
+   "text": "None.",
+   "bbox": {
+    "x": 0.4401,
+    "y": 0.80807,
+    "w": 0.02017,
+    "h": 0.0133
+   }
+  },
+  {
+   "name": "height_weight",
+   "label": "O",
+   "text": "27 in. 19 lb.",
+   "bbox": {
+    "x": 0.89197,
+    "y": 0.18471,
+    "w": 0.05711,
+    "h": 0.01647
+   }
+  },
+  {
+   "name": "appearance",
+   "label": "O",
+   "text": "He has black hair and dark brown eyes.",
+   "bbox": {
+    "x": 0.78746,
+    "y": 0.23955,
+    "w": 0.16289,
+    "h": 0.02013
+   }
+  },
+  {
+   "name": "personality",
+   "label": "O",
+   "text": "Shy with strangers.",
+   "bbox": {
+    "x": 0.79036,
+    "y": 0.32144,
+    "w": 0.08263,
+    "h": 0.01884
+   }
+  },
+  {
+   "name": "interest",
+   "label": "O",
+   "text": "None noted.",
+   "bbox": {
+    "x": 0.78851,
+    "y": 0.44058,
+    "w": 0.04871,
+    "h": 0.01569
+   }
+  },
+  {
+   "name": "rec_name",
+   "label": "CHILD_NAME",
+   "text": "Woo Seonwoo",
+   "bbox": {
+    "x": 0.78954,
+    "y": 0.66793,
+    "w": 0.02419,
+    "h": 0.00967
+   }
+  },
+  {
+   "name": "social_worker",
+   "label": "O",
+   "text": "(Mrs.) Yon-hye Sohn",
+   "bbox": {
+    "x": 0.9082,
+    "y": 0.81129,
+    "w": 0.04804,
+    "h": 0.01276
+   }
+  }
+ ],
+ "image": "kss_study_en_TEST-50003.png",
+ "split": "test"
+}

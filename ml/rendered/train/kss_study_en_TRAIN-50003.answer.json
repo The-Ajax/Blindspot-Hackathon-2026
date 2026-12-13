@@ -1,0 +1,353 @@
+{
+ "template": "kss_study_en",
+ "case_id": "TRAIN-50003",
+ "doc_type": "CHILD_STUDY_REPORT",
+ "lang": "en",
+ "width": 2978,
+ "height": 1368,
+ "fields": [
+  {
+   "name": "date",
+   "label": "O",
+   "text": "5 DEC 1989",
+   "bbox": {
+    "x": 0.21721,
+    "y": 0.19421,
+    "w": 0.04234,
+    "h": 0.01436
+   }
+  },
+  {
+   "name": "case_no",
+   "label": "REDACTED",
+   "text": "[REDACTED]",
+   "bbox": {
+    "x": 0.04977,
+    "y": 0.24948,
+    "w": 0.04034,
+    "h": 0.02092
+   }
+  },
+  {
+   "name": "child_name",
+   "label": "CHILD_NAME",
+   "text": "HWANG, In-Min",
+   "bbox": {
+    "x": 0.06629,
+    "y": 0.27542,
+    "w": 0.05713,
+    "h": 0.01891
+   }
+  },
+  {
+   "name": "sex",
+   "label": "O",
+   "text": "Female",
+   "bbox": {
+    "x": 0.15695,
+    "y": 0.27478,
+    "w": 0.02388,
+    "h": 0.01489
+   }
+  },
+  {
+   "name": "birthdate",
+   "label": "DOB",
+   "text": "1988-04-17",
+   "bbox": {
+    "x": 0.20464,
+    "y": 0.27474,
+    "w": 0.04436,
+    "h": 0.01512
+   }
+  },
+  {
+   "name": "birthplace",
+   "label": "LOCATION",
+   "text": "Pusan, Korea",
+   "bbox": {
+    "x": 0.09327,
+    "y": 0.32561,
+    "w": 0.05276,
+    "h": 0.01813
+   }
+  },
+  {
+   "name": "parentage",
+   "label": "ORIGIN_STATUS",
+   "text": "Born to a legally married couple.",
+   "bbox": {
+    "x": 0.092,
+    "y": 0.35606,
+    "w": 0.14175,
+    "h": 0.0206
+   }
+  },
+  {
+   "name": "present_living",
+   "label": "O",
+   "text": "Children's Home",
+   "bbox": {
+    "x": 0.09545,
+    "y": 0.39488,
+    "w": 0.06552,
+    "h": 0.01682
+   }
+  },
+  {
+   "name": "release_date",
+   "label": "O",
+   "text": "November 3, 1989",
+   "bbox": {
+    "x": 0.09387,
+    "y": 0.43798,
+    "w": 0.06989,
+    "h": 0.01906
+   }
+  },
+  {
+   "name": "custody",
+   "label": "O",
+   "text": "Korea Social Service, Inc.",
+   "bbox": {
+    "x": 0.09698,
+    "y": 0.47329,
+    "w": 0.1122,
+    "h": 0.02026
+   }
+  },
+  {
+   "name": "m_name",
+   "label": "PARENT_NAME",
+   "text": "GANG, Hyangin",
+   "bbox": {
+    "x": 0.08543,
+    "y": 0.5603,
+    "w": 0.05713,
+    "h": 0.01891
+   }
+  },
+  {
+   "name": "m_age_job",
+   "label": "O",
+   "text": ", 18, unemployed.",
+   "bbox": {
+    "x": 0.17441,
+    "y": 0.55838,
+    "w": 0.07392,
+    "h": 0.01983
+   }
+  },
+  {
+   "name": "m_nationality",
+   "label": "O",
+   "text": "Korean.",
+   "bbox": {
+    "x": 0.08584,
+    "y": 0.59128,
+    "w": 0.0316,
+    "h": 0.01497
+   }
+  },
+  {
+   "name": "m_marital",
+   "label": "O",
+   "text": "Unmarried.",
+   "bbox": {
+    "x": 0.08123,
+    "y": 0.62993,
+    "w": 0.04436,
+    "h": 0.01585
+   }
+  },
+  {
+   "name": "m_health",
+   "label": "O",
+   "text": "Good.",
+   "bbox": {
+    "x": 0.08672,
+    "y": 0.67762,
+    "w": 0.02321,
+    "h": 0.01561
+   }
+  },
+  {
+   "name": "f_name",
+   "label": "REDACTED",
+   "text": "[REDACTED]",
+   "bbox": {
+    "x": 0.08119,
+    "y": 0.75372,
+    "w": 0.08736,
+    "h": 0.02583
+   }
+  },
+  {
+   "name": "f_age_job",
+   "label": "O",
+   "text": ", 36, farmer.",
+   "bbox": {
+    "x": 0.17421,
+    "y": 0.75521,
+    "w": 0.05713,
+    "h": 0.01891
+   }
+  },
+  {
+   "name": "f_nationality",
+   "label": "O",
+   "text": "Presumed to be a Korean.",
+   "bbox": {
+    "x": 0.08195,
+    "y": 0.79081,
+    "w": 0.1038,
+    "h": 0.01651
+   }
+  },
+  {
+   "name": "f_health",
+   "label": "O",
+   "text": "Good.",
+   "bbox": {
+    "x": 0.08136,
+    "y": 0.82827,
+    "w": 0.02321,
+    "h": 0.01561
+   }
+  },
+  {
+   "name": "siblings",
+   "label": "O",
+   "text": "None.",
+   "bbox": {
+    "x": 0.44116,
+    "y": 0.18461,
+    "w": 0.0232,
+    "h": 0.01488
+   }
+  },
+  {
+   "name": "foster",
+   "label": "O",
+   "text": "Mrs. Kang Hyangmi, 47, housewife.",
+   "bbox": {
+    "x": 0.4461,
+    "y": 0.2841,
+    "w": 0.14175,
+    "h": 0.01986
+   }
+  },
+  {
+   "name": "foster_care",
+   "label": "O",
+   "text": "The foster mother cares for her needs warmly.",
+   "bbox": {
+    "x": 0.44115,
+    "y": 0.31951,
+    "w": 0.18339,
+    "h": 0.02033
+   }
+  },
+  {
+   "name": "care_past",
+   "label": "ORIGIN_STATUS",
+   "text": "Born at Municipal Hospital, Pusan to an unwed mother, Gang Hyang-in, who requested adoption placement. Since then she has been cared for at the Children's Home.",
+   "bbox": {
+    "x": 0.44251,
+    "y": 0.46861,
+    "w": 0.18419,
+    "h": 0.07736
+   }
+  },
+  {
+   "name": "health_past",
+   "label": "O",
+   "text": "According to the records of the Children's Home she was healthy at placement.",
+   "bbox": {
+    "x": 0.43991,
+    "y": 0.64549,
+    "w": 0.18841,
+    "h": 0.01454
+   }
+  },
+  {
+   "name": "last_injection",
+   "label": "O",
+   "text": "1989-12-05",
+   "bbox": {
+    "x": 0.44633,
+    "y": 0.80866,
+    "w": 0.03831,
+    "h": 0.01359
+   }
+  },
+  {
+   "name": "height_weight",
+   "label": "O",
+   "text": "33 in. 24 lb.",
+   "bbox": {
+    "x": 0.89212,
+    "y": 0.17697,
+    "w": 0.05712,
+    "h": 0.01672
+   }
+  },
+  {
+   "name": "appearance",
+   "label": "O",
+   "text": "She has black hair and dark brown eyes.",
+   "bbox": {
+    "x": 0.78747,
+    "y": 0.22443,
+    "w": 0.16727,
+    "h": 0.02088
+   }
+  },
+  {
+   "name": "personality",
+   "label": "O",
+   "text": "Cheerful and friendly.",
+   "bbox": {
+    "x": 0.78872,
+    "y": 0.32683,
+    "w": 0.09507,
+    "h": 0.02007
+   }
+  },
+  {
+   "name": "interest",
+   "label": "O",
+   "text": "None noted.",
+   "bbox": {
+    "x": 0.78896,
+    "y": 0.42896,
+    "w": 0.04873,
+    "h": 0.0159
+   }
+  },
+  {
+   "name": "rec_name",
+   "label": "CHILD_NAME",
+   "text": "HWANG, In-Min",
+   "bbox": {
+    "x": 0.78917,
+    "y": 0.66241,
+    "w": 0.02555,
+    "h": 0.01125
+   }
+  },
+  {
+   "name": "social_worker",
+   "label": "O",
+   "text": "(Mrs.) Hyang-mee Kang",
+   "bbox": {
+    "x": 0.90771,
+    "y": 0.80483,
+    "w": 0.04838,
+    "h": 0.01224
+   }
+  }
+ ],
+ "image": "kss_study_en_TRAIN-50003.png",
+ "split": "train"
+}

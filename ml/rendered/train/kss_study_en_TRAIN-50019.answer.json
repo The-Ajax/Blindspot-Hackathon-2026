@@ -1,0 +1,331 @@
+{
+ "template": "kss_study_en",
+ "case_id": "TRAIN-50019",
+ "doc_type": "CHILD_STUDY_REPORT",
+ "lang": "en",
+ "width": 2978,
+ "height": 1368,
+ "fields": [
+  {
+   "name": "date",
+   "label": "O",
+   "text": "Apr. 23, 1981",
+   "bbox": {
+    "x": 0.21541,
+    "y": 0.18919,
+    "w": 0.05443,
+    "h": 0.01726
+   }
+  },
+  {
+   "name": "case_no",
+   "label": "AGENCY_ID",
+   "text": "80-H-4355",
+   "bbox": {
+    "x": 0.05179,
+    "y": 0.24268,
+    "w": 0.0383,
+    "h": 0.0142
+   }
+  },
+  {
+   "name": "child_name",
+   "label": "CHILD_NAME",
+   "text": "Min Ha-chun",
+   "bbox": {
+    "x": 0.0719,
+    "y": 0.2677,
+    "w": 0.04872,
+    "h": 0.01575
+   }
+  },
+  {
+   "name": "sex",
+   "label": "O",
+   "text": "Male",
+   "bbox": {
+    "x": 0.15585,
+    "y": 0.26838,
+    "w": 0.01648,
+    "h": 0.01475
+   }
+  },
+  {
+   "name": "birthdate",
+   "label": "DOB",
+   "text": "1980-02-07",
+   "bbox": {
+    "x": 0.20823,
+    "y": 0.26954,
+    "w": 0.04435,
+    "h": 0.01498
+   }
+  },
+  {
+   "name": "birthplace",
+   "label": "LOCATION",
+   "text": "Unknown; found in Masan",
+   "bbox": {
+    "x": 0.09531,
+    "y": 0.3176,
+    "w": 0.09943,
+    "h": 0.01909
+   }
+  },
+  {
+   "name": "parentage",
+   "label": "ORIGIN_STATUS",
+   "text": "Both parents are unknown.",
+   "bbox": {
+    "x": 0.09727,
+    "y": 0.35051,
+    "w": 0.10782,
+    "h": 0.01916
+   }
+  },
+  {
+   "name": "present_living",
+   "label": "O",
+   "text": "Reception Center",
+   "bbox": {
+    "x": 0.0962,
+    "y": 0.38851,
+    "w": 0.06988,
+    "h": 0.01885
+   }
+  },
+  {
+   "name": "release_date",
+   "label": "O",
+   "text": "Jan. 9, 1981",
+   "bbox": {
+    "x": 0.09142,
+    "y": 0.4316,
+    "w": 0.05275,
+    "h": 0.01797
+   }
+  },
+  {
+   "name": "custody",
+   "label": "O",
+   "text": "Korea Social Service, Inc.",
+   "bbox": {
+    "x": 0.09304,
+    "y": 0.4667,
+    "w": 0.11219,
+    "h": 0.01992
+   }
+  },
+  {
+   "name": "m_name",
+   "label": "PARENT_NAME",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.08215,
+    "y": 0.55287,
+    "w": 0.03596,
+    "h": 0.01564
+   }
+  },
+  {
+   "name": "m_nationality",
+   "label": "O",
+   "text": "Presumed to be a Korean.",
+   "bbox": {
+    "x": 0.08277,
+    "y": 0.58285,
+    "w": 0.10379,
+    "h": 0.0162
+   }
+  },
+  {
+   "name": "m_marital",
+   "label": "O",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.08404,
+    "y": 0.62233,
+    "w": 0.03596,
+    "h": 0.01564
+   }
+  },
+  {
+   "name": "m_health",
+   "label": "O",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.08396,
+    "y": 0.66985,
+    "w": 0.03596,
+    "h": 0.01564
+   }
+  },
+  {
+   "name": "f_name",
+   "label": "PARENT_NAME",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.08315,
+    "y": 0.74879,
+    "w": 0.03596,
+    "h": 0.01564
+   }
+  },
+  {
+   "name": "f_nationality",
+   "label": "O",
+   "text": "Korean.",
+   "bbox": {
+    "x": 0.08477,
+    "y": 0.78462,
+    "w": 0.03159,
+    "h": 0.01488
+   }
+  },
+  {
+   "name": "f_health",
+   "label": "O",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.08337,
+    "y": 0.82043,
+    "w": 0.03596,
+    "h": 0.01564
+   }
+  },
+  {
+   "name": "siblings",
+   "label": "O",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.44545,
+    "y": 0.18303,
+    "w": 0.03596,
+    "h": 0.01564
+   }
+  },
+  {
+   "name": "foster",
+   "label": "O",
+   "text": "Mrs. YANG, Ho-ah, 54, housewife.",
+   "bbox": {
+    "x": 0.44762,
+    "y": 0.28466,
+    "w": 0.13771,
+    "h": 0.0194
+   }
+  },
+  {
+   "name": "foster_care",
+   "label": "O",
+   "text": "The foster mother cares for his needs warmly.",
+   "bbox": {
+    "x": 0.44151,
+    "y": 0.32043,
+    "w": 0.18337,
+    "h": 0.01977
+   }
+  },
+  {
+   "name": "care_past",
+   "label": "REDACTED",
+   "text": "[REDACTED]",
+   "bbox": {
+    "x": 0.43979,
+    "y": 0.46296,
+    "w": 0.18821,
+    "h": 0.0951
+   }
+  },
+  {
+   "name": "health_past",
+   "label": "O",
+   "text": "According to the records of the Children's Home he was healthy at placement.",
+   "bbox": {
+    "x": 0.44029,
+    "y": 0.64644,
+    "w": 0.18572,
+    "h": 0.01395
+   }
+  },
+  {
+   "name": "last_injection",
+   "label": "O",
+   "text": "None.",
+   "bbox": {
+    "x": 0.44068,
+    "y": 0.808,
+    "w": 0.02017,
+    "h": 0.01332
+   }
+  },
+  {
+   "name": "height_weight",
+   "label": "O",
+   "text": "20 in. 22 lb.",
+   "bbox": {
+    "x": 0.88836,
+    "y": 0.18519,
+    "w": 0.05711,
+    "h": 0.01655
+   }
+  },
+  {
+   "name": "appearance",
+   "label": "O",
+   "text": "He has black hair and dark brown eyes.",
+   "bbox": {
+    "x": 0.78891,
+    "y": 0.21581,
+    "w": 0.16289,
+    "h": 0.02034
+   }
+  },
+  {
+   "name": "personality",
+   "label": "O",
+   "text": "Active.",
+   "bbox": {
+    "x": 0.78604,
+    "y": 0.32471,
+    "w": 0.03159,
+    "h": 0.01561
+   }
+  },
+  {
+   "name": "interest",
+   "label": "O",
+   "text": "None noted.",
+   "bbox": {
+    "x": 0.78587,
+    "y": 0.42485,
+    "w": 0.04872,
+    "h": 0.01575
+   }
+  },
+  {
+   "name": "rec_name",
+   "label": "CHILD_NAME",
+   "text": "Min Ha-chun",
+   "bbox": {
+    "x": 0.78949,
+    "y": 0.6683,
+    "w": 0.02419,
+    "h": 0.0097
+   }
+  },
+  {
+   "name": "social_worker",
+   "label": "O",
+   "text": "(Mrs.) Hoa YANG",
+   "bbox": {
+    "x": 0.90609,
+    "y": 0.81107,
+    "w": 0.04737,
+    "h": 0.01501
+   }
+  }
+ ],
+ "image": "kss_study_en_TRAIN-50019.png",
+ "split": "train"
+}

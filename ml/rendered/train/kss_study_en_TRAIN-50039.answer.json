@@ -1,0 +1,331 @@
+{
+ "template": "kss_study_en",
+ "case_id": "TRAIN-50039",
+ "doc_type": "CHILD_STUDY_REPORT",
+ "lang": "en",
+ "width": 2978,
+ "height": 1368,
+ "fields": [
+  {
+   "name": "date",
+   "label": "O",
+   "text": "Nov. 13, 1959",
+   "bbox": {
+    "x": 0.21492,
+    "y": 0.19629,
+    "w": 0.05447,
+    "h": 0.01721
+   }
+  },
+  {
+   "name": "case_no",
+   "label": "AGENCY_ID",
+   "text": "59-K-1768",
+   "bbox": {
+    "x": 0.04895,
+    "y": 0.25488,
+    "w": 0.03834,
+    "h": 0.01468
+   }
+  },
+  {
+   "name": "child_name",
+   "label": "REDACTED",
+   "text": "[REDACTED]",
+   "bbox": {
+    "x": 0.06618,
+    "y": 0.27826,
+    "w": 0.05718,
+    "h": 0.02311
+   }
+  },
+  {
+   "name": "sex",
+   "label": "O",
+   "text": "Female",
+   "bbox": {
+    "x": 0.15718,
+    "y": 0.2778,
+    "w": 0.0239,
+    "h": 0.01511
+   }
+  },
+  {
+   "name": "birthdate",
+   "label": "DOB",
+   "text": "1959-09-03 (estimated)",
+   "bbox": {
+    "x": 0.2042,
+    "y": 0.27891,
+    "w": 0.06419,
+    "h": 0.01522
+   }
+  },
+  {
+   "name": "birthplace",
+   "label": "LOCATION",
+   "text": "Unknown; found in Yeosu",
+   "bbox": {
+    "x": 0.09427,
+    "y": 0.32724,
+    "w": 0.09947,
+    "h": 0.02033
+   }
+  },
+  {
+   "name": "parentage",
+   "label": "ORIGIN_STATUS",
+   "text": "Parents unknown.",
+   "bbox": {
+    "x": 0.09139,
+    "y": 0.36081,
+    "w": 0.06991,
+    "h": 0.0168
+   }
+  },
+  {
+   "name": "present_living",
+   "label": "O",
+   "text": "Children's Home",
+   "bbox": {
+    "x": 0.09323,
+    "y": 0.39815,
+    "w": 0.06555,
+    "h": 0.01744
+   }
+  },
+  {
+   "name": "release_date",
+   "label": "O",
+   "text": "24 August 1959",
+   "bbox": {
+    "x": 0.09678,
+    "y": 0.44202,
+    "w": 0.06152,
+    "h": 0.01882
+   }
+  },
+  {
+   "name": "custody",
+   "label": "O",
+   "text": "Korea Social Service, Inc.",
+   "bbox": {
+    "x": 0.09425,
+    "y": 0.47611,
+    "w": 0.11223,
+    "h": 0.02133
+   }
+  },
+  {
+   "name": "m_name",
+   "label": "PARENT_NAME",
+   "text": "Both parents are unknown.",
+   "bbox": {
+    "x": 0.08053,
+    "y": 0.56536,
+    "w": 0.08771,
+    "h": 0.0179
+   }
+  },
+  {
+   "name": "m_nationality",
+   "label": "O",
+   "text": "Presumed to be a Korean.",
+   "bbox": {
+    "x": 0.08535,
+    "y": 0.5927,
+    "w": 0.10382,
+    "h": 0.0175
+   }
+  },
+  {
+   "name": "m_marital",
+   "label": "O",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.08116,
+    "y": 0.63367,
+    "w": 0.036,
+    "h": 0.01609
+   }
+  },
+  {
+   "name": "m_health",
+   "label": "O",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.0854,
+    "y": 0.6811,
+    "w": 0.036,
+    "h": 0.01609
+   }
+  },
+  {
+   "name": "f_name",
+   "label": "REDACTED",
+   "text": "[REDACTED]",
+   "bbox": {
+    "x": 0.0817,
+    "y": 0.75687,
+    "w": 0.08741,
+    "h": 0.02666
+   }
+  },
+  {
+   "name": "f_nationality",
+   "label": "O",
+   "text": "Presumed to be a Korean.",
+   "bbox": {
+    "x": 0.0859,
+    "y": 0.79372,
+    "w": 0.10382,
+    "h": 0.0175
+   }
+  },
+  {
+   "name": "f_health",
+   "label": "O",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.08404,
+    "y": 0.83172,
+    "w": 0.036,
+    "h": 0.01609
+   }
+  },
+  {
+   "name": "siblings",
+   "label": "O",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.44388,
+    "y": 0.18388,
+    "w": 0.036,
+    "h": 0.01609
+   }
+  },
+  {
+   "name": "foster",
+   "label": "O",
+   "text": "Mrs. Soon-Jae PAE, 38, housewife.",
+   "bbox": {
+    "x": 0.44332,
+    "y": 0.28332,
+    "w": 0.14178,
+    "h": 0.02121
+   }
+  },
+  {
+   "name": "foster_care",
+   "label": "O",
+   "text": "The foster mother cares for her needs warmly.",
+   "bbox": {
+    "x": 0.44046,
+    "y": 0.31833,
+    "w": 0.18342,
+    "h": 0.02207
+   }
+  },
+  {
+   "name": "care_past",
+   "label": "ORIGIN_STATUS",
+   "text": "Found abandoned in front of the Yongsan-dong police box. Since then she has been cared for at the Children's Home.",
+   "bbox": {
+    "x": 0.44047,
+    "y": 0.47549,
+    "w": 0.18425,
+    "h": 0.05863
+   }
+  },
+  {
+   "name": "health_past",
+   "label": "O",
+   "text": "According to the records of the Children's Home she was healthy at placement.",
+   "bbox": {
+    "x": 0.4402,
+    "y": 0.64427,
+    "w": 0.18843,
+    "h": 0.01633
+   }
+  },
+  {
+   "name": "last_injection",
+   "label": "O",
+   "text": "None.",
+   "bbox": {
+    "x": 0.44628,
+    "y": 0.80919,
+    "w": 0.0202,
+    "h": 0.01357
+   }
+  },
+  {
+   "name": "height_weight",
+   "label": "O",
+   "text": "26 in. 24 lb.",
+   "bbox": {
+    "x": 0.89114,
+    "y": 0.17272,
+    "w": 0.05715,
+    "h": 0.01726
+   }
+  },
+  {
+   "name": "appearance",
+   "label": "O",
+   "text": "She has black hair and dark brown eyes.",
+   "bbox": {
+    "x": 0.78732,
+    "y": 0.23545,
+    "w": 0.1673,
+    "h": 0.02247
+   }
+  },
+  {
+   "name": "personality",
+   "label": "O",
+   "text": "Active.",
+   "bbox": {
+    "x": 0.78642,
+    "y": 0.3399,
+    "w": 0.03163,
+    "h": 0.016
+   }
+  },
+  {
+   "name": "interest",
+   "label": "O",
+   "text": "None noted.",
+   "bbox": {
+    "x": 0.78542,
+    "y": 0.41851,
+    "w": 0.04876,
+    "h": 0.01636
+   }
+  },
+  {
+   "name": "rec_name",
+   "label": "CHILD_NAME",
+   "text": "Ham Hoon Ki",
+   "bbox": {
+    "x": 0.7905,
+    "y": 0.65942,
+    "w": 0.02422,
+    "h": 0.01
+   }
+  },
+  {
+   "name": "social_worker",
+   "label": "O",
+   "text": "(Mrs.) Soon-jae PAE",
+   "bbox": {
+    "x": 0.91033,
+    "y": 0.799,
+    "w": 0.04807,
+    "h": 0.01342
+   }
+  }
+ ],
+ "image": "kss_study_en_TRAIN-50039.png",
+ "split": "train"
+}

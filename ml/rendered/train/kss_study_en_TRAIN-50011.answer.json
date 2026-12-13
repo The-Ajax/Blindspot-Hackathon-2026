@@ -1,0 +1,331 @@
+{
+ "template": "kss_study_en",
+ "case_id": "TRAIN-50011",
+ "doc_type": "CHILD_STUDY_REPORT",
+ "lang": "en",
+ "width": 2978,
+ "height": 1368,
+ "fields": [
+  {
+   "name": "date",
+   "label": "O",
+   "text": "1956-09-09",
+   "bbox": {
+    "x": 0.21237,
+    "y": 0.19349,
+    "w": 0.04233,
+    "h": 0.01423
+   }
+  },
+  {
+   "name": "case_no",
+   "label": "REDACTED",
+   "text": "[REDACTED]",
+   "bbox": {
+    "x": 0.04994,
+    "y": 0.24817,
+    "w": 0.04033,
+    "h": 0.02079
+   }
+  },
+  {
+   "name": "child_name",
+   "label": "CHILD_NAME",
+   "text": "EOM, Tae-ok",
+   "bbox": {
+    "x": 0.0698,
+    "y": 0.27426,
+    "w": 0.04872,
+    "h": 0.01867
+   }
+  },
+  {
+   "name": "sex",
+   "label": "O",
+   "text": "Male",
+   "bbox": {
+    "x": 0.16012,
+    "y": 0.2738,
+    "w": 0.01648,
+    "h": 0.01475
+   }
+  },
+  {
+   "name": "birthdate",
+   "label": "REDACTED",
+   "text": "[REDACTED]",
+   "bbox": {
+    "x": 0.20512,
+    "y": 0.27232,
+    "w": 0.06384,
+    "h": 0.02244
+   }
+  },
+  {
+   "name": "birthplace",
+   "label": "LOCATION",
+   "text": "Unknown; found in Taegu",
+   "bbox": {
+    "x": 0.09607,
+    "y": 0.32335,
+    "w": 0.09943,
+    "h": 0.01907
+   }
+  },
+  {
+   "name": "parentage",
+   "label": "ORIGIN_STATUS",
+   "text": "Parents unknown.",
+   "bbox": {
+    "x": 0.0968,
+    "y": 0.35648,
+    "w": 0.06987,
+    "h": 0.01591
+   }
+  },
+  {
+   "name": "present_living",
+   "label": "O",
+   "text": "Children's Home",
+   "bbox": {
+    "x": 0.09586,
+    "y": 0.3938,
+    "w": 0.06551,
+    "h": 0.01661
+   }
+  },
+  {
+   "name": "release_date",
+   "label": "O",
+   "text": "16 August 1956",
+   "bbox": {
+    "x": 0.09123,
+    "y": 0.43773,
+    "w": 0.06148,
+    "h": 0.01804
+   }
+  },
+  {
+   "name": "custody",
+   "label": "O",
+   "text": "Korea Social Service, Inc.",
+   "bbox": {
+    "x": 0.09532,
+    "y": 0.47238,
+    "w": 0.11219,
+    "h": 0.01991
+   }
+  },
+  {
+   "name": "m_name",
+   "label": "PARENT_NAME",
+   "text": "Both parents are unknown.",
+   "bbox": {
+    "x": 0.08036,
+    "y": 0.56115,
+    "w": 0.08767,
+    "h": 0.01679
+   }
+  },
+  {
+   "name": "m_nationality",
+   "label": "O",
+   "text": "Korean.",
+   "bbox": {
+    "x": 0.08544,
+    "y": 0.59007,
+    "w": 0.03159,
+    "h": 0.01487
+   }
+  },
+  {
+   "name": "m_marital",
+   "label": "O",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.08114,
+    "y": 0.62881,
+    "w": 0.03596,
+    "h": 0.01564
+   }
+  },
+  {
+   "name": "m_health",
+   "label": "O",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.08089,
+    "y": 0.67633,
+    "w": 0.03596,
+    "h": 0.01564
+   }
+  },
+  {
+   "name": "f_name",
+   "label": "REDACTED",
+   "text": "[REDACTED]",
+   "bbox": {
+    "x": 0.08102,
+    "y": 0.75267,
+    "w": 0.08735,
+    "h": 0.02556
+   }
+  },
+  {
+   "name": "f_nationality",
+   "label": "O",
+   "text": "Korean.",
+   "bbox": {
+    "x": 0.08444,
+    "y": 0.7911,
+    "w": 0.03159,
+    "h": 0.01487
+   }
+  },
+  {
+   "name": "f_health",
+   "label": "O",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.08349,
+    "y": 0.82689,
+    "w": 0.03596,
+    "h": 0.01564
+   }
+  },
+  {
+   "name": "siblings",
+   "label": "O",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.44406,
+    "y": 0.18364,
+    "w": 0.03596,
+    "h": 0.01564
+   }
+  },
+  {
+   "name": "foster",
+   "label": "O",
+   "text": "Mrs. Kong Won-Ok, 50, housewife.",
+   "bbox": {
+    "x": 0.44087,
+    "y": 0.28446,
+    "w": 0.13771,
+    "h": 0.01938
+   }
+  },
+  {
+   "name": "foster_care",
+   "label": "O",
+   "text": "The foster mother cares for his needs warmly.",
+   "bbox": {
+    "x": 0.44127,
+    "y": 0.3199,
+    "w": 0.18337,
+    "h": 0.01975
+   }
+  },
+  {
+   "name": "care_past",
+   "label": "ORIGIN_STATUS",
+   "text": "Found abandoned in front of the Chungmu-dong police box. Since then he has been cared for at the Children's Home.",
+   "bbox": {
+    "x": 0.44019,
+    "y": 0.47784,
+    "w": 0.18008,
+    "h": 0.05627
+   }
+  },
+  {
+   "name": "health_past",
+   "label": "O",
+   "text": "According to the records of the Children's Home he was healthy at placement.",
+   "bbox": {
+    "x": 0.44014,
+    "y": 0.64592,
+    "w": 0.18571,
+    "h": 0.01392
+   }
+  },
+  {
+   "name": "last_injection",
+   "label": "O",
+   "text": "None.",
+   "bbox": {
+    "x": 0.44512,
+    "y": 0.80876,
+    "w": 0.02017,
+    "h": 0.01332
+   }
+  },
+  {
+   "name": "height_weight",
+   "label": "O",
+   "text": "26 in. 24 lb.",
+   "bbox": {
+    "x": 0.88764,
+    "y": 0.17844,
+    "w": 0.05711,
+    "h": 0.01654
+   }
+  },
+  {
+   "name": "appearance",
+   "label": "O",
+   "text": "He has black hair and dark brown eyes.",
+   "bbox": {
+    "x": 0.78399,
+    "y": 0.24568,
+    "w": 0.16289,
+    "h": 0.02031
+   }
+  },
+  {
+   "name": "personality",
+   "label": "O",
+   "text": "Shy with strangers.",
+   "bbox": {
+    "x": 0.78579,
+    "y": 0.31868,
+    "w": 0.08264,
+    "h": 0.01894
+   }
+  },
+  {
+   "name": "interest",
+   "label": "O",
+   "text": "None noted.",
+   "bbox": {
+    "x": 0.79003,
+    "y": 0.4388,
+    "w": 0.04872,
+    "h": 0.01574
+   }
+  },
+  {
+   "name": "rec_name",
+   "label": "CHILD_NAME",
+   "text": "EOM, Tae-ok",
+   "bbox": {
+    "x": 0.79007,
+    "y": 0.66341,
+    "w": 0.0242,
+    "h": 0.01116
+   }
+  },
+  {
+   "name": "social_worker",
+   "label": "O",
+   "text": "(Mrs.) Won-ok KONG",
+   "bbox": {
+    "x": 0.9075,
+    "y": 0.80481,
+    "w": 0.04905,
+    "h": 0.01428
+   }
+  }
+ ],
+ "image": "kss_study_en_TRAIN-50011.png",
+ "split": "train"
+}

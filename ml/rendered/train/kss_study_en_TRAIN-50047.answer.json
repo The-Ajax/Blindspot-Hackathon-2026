@@ -1,0 +1,331 @@
+{
+ "template": "kss_study_en",
+ "case_id": "TRAIN-50047",
+ "doc_type": "CHILD_STUDY_REPORT",
+ "lang": "en",
+ "width": 2978,
+ "height": 1368,
+ "fields": [
+  {
+   "name": "date",
+   "label": "O",
+   "text": "Nov. 15, 1958",
+   "bbox": {
+    "x": 0.21346,
+    "y": 0.18581,
+    "w": 0.05446,
+    "h": 0.01716
+   }
+  },
+  {
+   "name": "case_no",
+   "label": "AGENCY_ID",
+   "text": "S57-8949",
+   "bbox": {
+    "x": 0.05274,
+    "y": 0.23744,
+    "w": 0.03431,
+    "h": 0.01457
+   }
+  },
+  {
+   "name": "child_name",
+   "label": "CHILD_NAME",
+   "text": "Tae-in Chun",
+   "bbox": {
+    "x": 0.07244,
+    "y": 0.26269,
+    "w": 0.04875,
+    "h": 0.01632
+   }
+  },
+  {
+   "name": "sex",
+   "label": "O",
+   "text": "Female",
+   "bbox": {
+    "x": 0.15807,
+    "y": 0.26439,
+    "w": 0.0239,
+    "h": 0.01509
+   }
+  },
+  {
+   "name": "birthdate",
+   "label": "DOB",
+   "text": "1957-11-08",
+   "bbox": {
+    "x": 0.20742,
+    "y": 0.2661,
+    "w": 0.04438,
+    "h": 0.0155
+   }
+  },
+  {
+   "name": "birthplace",
+   "label": "LOCATION",
+   "text": "Unknown; found in Incheon",
+   "bbox": {
+    "x": 0.09539,
+    "y": 0.31286,
+    "w": 0.10786,
+    "h": 0.02042
+   }
+  },
+  {
+   "name": "parentage",
+   "label": "ORIGIN_STATUS",
+   "text": "Parents unknown.",
+   "bbox": {
+    "x": 0.09593,
+    "y": 0.34576,
+    "w": 0.06991,
+    "h": 0.01674
+   }
+  },
+  {
+   "name": "present_living",
+   "label": "O",
+   "text": "Reception Center",
+   "bbox": {
+    "x": 0.0924,
+    "y": 0.38371,
+    "w": 0.06992,
+    "h": 0.01966
+   }
+  },
+  {
+   "name": "release_date",
+   "label": "O",
+   "text": "Oct. 22, 1958",
+   "bbox": {
+    "x": 0.09592,
+    "y": 0.42691,
+    "w": 0.05716,
+    "h": 0.01868
+   }
+  },
+  {
+   "name": "custody",
+   "label": "O",
+   "text": "Korea Social Service, Inc.",
+   "bbox": {
+    "x": 0.09509,
+    "y": 0.46198,
+    "w": 0.11223,
+    "h": 0.02123
+   }
+  },
+  {
+   "name": "m_name",
+   "label": "REDACTED",
+   "text": "[REDACTED]",
+   "bbox": {
+    "x": 0.08028,
+    "y": 0.54575,
+    "w": 0.08741,
+    "h": 0.02659
+   }
+  },
+  {
+   "name": "m_nationality",
+   "label": "O",
+   "text": "Presumed to be a Korean.",
+   "bbox": {
+    "x": 0.08186,
+    "y": 0.57795,
+    "w": 0.10382,
+    "h": 0.01741
+   }
+  },
+  {
+   "name": "m_marital",
+   "label": "O",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.0817,
+    "y": 0.61742,
+    "w": 0.03599,
+    "h": 0.01606
+   }
+  },
+  {
+   "name": "m_health",
+   "label": "O",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.08015,
+    "y": 0.66491,
+    "w": 0.03599,
+    "h": 0.01606
+   }
+  },
+  {
+   "name": "f_name",
+   "label": "PARENT_NAME",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.08352,
+    "y": 0.74392,
+    "w": 0.03599,
+    "h": 0.01606
+   }
+  },
+  {
+   "name": "f_nationality",
+   "label": "O",
+   "text": "Korean.",
+   "bbox": {
+    "x": 0.08438,
+    "y": 0.77976,
+    "w": 0.03162,
+    "h": 0.01525
+   }
+  },
+  {
+   "name": "f_health",
+   "label": "O",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.07885,
+    "y": 0.81547,
+    "w": 0.03599,
+    "h": 0.01606
+   }
+  },
+  {
+   "name": "siblings",
+   "label": "O",
+   "text": "Unknown.",
+   "bbox": {
+    "x": 0.44855,
+    "y": 0.18244,
+    "w": 0.03599,
+    "h": 0.01606
+   }
+  },
+  {
+   "name": "foster",
+   "label": "O",
+   "text": "Mrs. HWANG, Tae-jae, 33, housewife.",
+   "bbox": {
+    "x": 0.44542,
+    "y": 0.284,
+    "w": 0.15017,
+    "h": 0.02126
+   }
+  },
+  {
+   "name": "foster_care",
+   "label": "O",
+   "text": "The foster mother cares for her needs warmly.",
+   "bbox": {
+    "x": 0.44225,
+    "y": 0.31975,
+    "w": 0.18341,
+    "h": 0.02192
+   }
+  },
+  {
+   "name": "care_past",
+   "label": "ORIGIN_STATUS",
+   "text": "Found without a guardian near the Yeongdeungpo-dong police box. No information on birth parents is available. Since then she has been cared for at the Children's Home.",
+   "bbox": {
+    "x": 0.44142,
+    "y": 0.46375,
+    "w": 0.18364,
+    "h": 0.07601
+   }
+  },
+  {
+   "name": "health_past",
+   "label": "O",
+   "text": "According to the records of the Children's Home she was healthy at placement.",
+   "bbox": {
+    "x": 0.43889,
+    "y": 0.64572,
+    "w": 0.18843,
+    "h": 0.01617
+   }
+  },
+  {
+   "name": "last_injection",
+   "label": "O",
+   "text": "Nov. 15, 1958",
+   "bbox": {
+    "x": 0.43921,
+    "y": 0.80729,
+    "w": 0.04909,
+    "h": 0.01632
+   }
+  },
+  {
+   "name": "height_weight",
+   "label": "O",
+   "text": "29 in. 20 lb.",
+   "bbox": {
+    "x": 0.8948,
+    "y": 0.18985,
+    "w": 0.05715,
+    "h": 0.01722
+   }
+  },
+  {
+   "name": "appearance",
+   "label": "O",
+   "text": "She has black hair and dark brown eyes.",
+   "bbox": {
+    "x": 0.79145,
+    "y": 0.24848,
+    "w": 0.1673,
+    "h": 0.02233
+   }
+  },
+  {
+   "name": "personality",
+   "label": "O",
+   "text": "Shy with strangers.",
+   "bbox": {
+    "x": 0.78866,
+    "y": 0.35369,
+    "w": 0.08268,
+    "h": 0.01992
+   }
+  },
+  {
+   "name": "interest",
+   "label": "O",
+   "text": "None noted.",
+   "bbox": {
+    "x": 0.7906,
+    "y": 0.45607,
+    "w": 0.04875,
+    "h": 0.01632
+   }
+  },
+  {
+   "name": "rec_name",
+   "label": "CHILD_NAME",
+   "text": "Tae-in Chun",
+   "bbox": {
+    "x": 0.78904,
+    "y": 0.67169,
+    "w": 0.02422,
+    "h": 0.00998
+   }
+  },
+  {
+   "name": "social_worker",
+   "label": "O",
+   "text": "(Mrs.) Hwang Taejae",
+   "bbox": {
+    "x": 0.90797,
+    "y": 0.8166,
+    "w": 0.04807,
+    "h": 0.01338
+   }
+  }
+ ],
+ "image": "kss_study_en_TRAIN-50047.png",
+ "split": "train"
+}
