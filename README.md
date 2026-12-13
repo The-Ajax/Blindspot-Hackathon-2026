@@ -1,67 +1,73 @@
-# RecordDiff
+# Adoption Document Reconciliation Backend
 
-RecordDiff is a FastAPI/Uvicorn prototype for evidence-linked comparison of Korean and English
-adoption records. It combines deterministic normalization, Korean-name phonetic comparison,
-optional local OCR and local model adapters, and a provenance-oriented reconciliation report.
+A FastAPI backend for comparing historical Korean and English adoption records. It extracts
+structured information, normalizes cross-language variations, links findings to source evidence,
+and highlights differences that require human review.
 
-RecordDiff identifies differences that deserve human review. It does **not** determine which
-document is true, prove fraud, identify relatives, or establish legal responsibility.
+The prototype does not determine which document is truthful, prove fraud, identify relatives, or
+establish legal responsibility. Only fictional records should be used for public development and
+demonstration.
 
-## Quick start: lightweight mode
+## Tech stack
 
-The lightweight installation runs synthetic demos and accepts precomputed OCR blocks. It does not
-install PaddleOCR, PyTorch, or model weights.
+- Python 3.11+
+- FastAPI and Uvicorn
+- Pydantic v2
+- Pillow and NumPy
+- RapidFuzz and Double Metaphone
+- NetworkX
+- Optional PaddleOCR, PyTorch, and Transformers
+- Pytest and HTTPX
+
+## Installation
+
+From the repository root:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+python3 -m pip install --upgrade pip
 python3 -m pip install -r requirements.txt
 cp .env.example .env
+```
+
+On Windows PowerShell, activate the environment with:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+The default installation supports synthetic demos, deterministic fallback extraction, and
+reconciliation from precomputed OCR blocks.
+
+## Run the backend
+
+```bash
 python3 -m uvicorn backend.app.main:app --reload
 ```
 
 Open:
 
-- Swagger UI: `http://127.0.0.1:8000/docs`
-- Health: `http://127.0.0.1:8000/api/health`
-- Demo list: `http://127.0.0.1:8000/api/demo`
+- API documentation: `http://127.0.0.1:8000/docs`
+- Health endpoint: `http://127.0.0.1:8000/api/health`
+- Demo cases: `http://127.0.0.1:8000/api/demo`
 
-Run tests:
+## Run tests
 
 ```bash
 python3 -m pytest -q
 ```
 
-## Endpoints
+## Optional OCR and local models
 
-| Method | Path | Purpose |
-|---|---|---|
-| `GET` | `/api/health` | Reports API, OCR, extraction, classifier, privacy, and demo status. |
-| `GET` | `/api/demo` | Lists checked-in fictional demo cases. |
-| `GET` | `/api/demo/{case_id}` | Reconciles a fictional case using precomputed OCR blocks. |
-| `POST` | `/api/reconcile/blocks` | Reconciles JSON documents whose OCR blocks were produced elsewhere. |
-| `POST` | `/api/reconcile` | Validates, OCRs, and reconciles 2–8 image scans; requires optional OCR dependencies. |
-
-`POST /api/reconcile` accepts multipart form data:
-
-- `files`: repeated PNG, JPEG, TIFF, or WEBP files.
-- `metadata`: a JSON list with one `{title, doc_type, doc_date}` object per file.
-- `case_title`: optional display title.
-
-The default limit is eight 15 MB images. Accepted multipart bodies stay below the configured
-in-memory spool threshold, and the application does not intentionally persist uploads.
-
-## Optional live OCR and local models
-
-The pinned PaddleOCR stack supports Python 3.10–3.12. Use one of those versions for the full
-installation:
+Live image uploads require the optional OCR and model dependencies. Use Python 3.10–3.12 for the
+pinned PaddleOCR stack:
 
 ```bash
-python3 -m pip install -r requirements.txt
 python3 -m pip install -r backend/requirements-ml.txt
 ```
 
-Place optional model weights under:
+Optional model weights can be placed under:
 
 ```text
 models/
@@ -69,45 +75,18 @@ models/
 └── xlmr_discrepancy_clf/
 ```
 
-Without weights, the NER and discrepancy components use deterministic fallbacks. The health
-endpoint reports which mode is active; the API never silently presents fallback output as custom
-model output.
+Without these dependencies or weights, the backend continues to use its deterministic fallback
+pipeline. The health endpoint reports which processing modes are active.
 
-## Architecture
+## Main endpoints
 
-```text
-backend/app/
-├── main.py                 # application factory and middleware/router wiring
-├── config.py               # immutable environment-backed settings
-├── runtime.py              # long-lived engines and demo loading
-├── privacy.py              # bounded multipart and no-cache response policy
-├── schemas.py              # strict Pydantic API contract
-├── routers/                # HTTP-only request/response handling
-├── services/               # orchestration across the domain layers
-└── core/
-    ├── ocr.py              # image decoding, OCR, redaction-region detection
-    ├── normalizers.py      # bilingual keys, dates, places, statuses
-    ├── phonetic_matcher.py # Hangul/Latin name comparison
-    ├── ner_extractor.py    # model adapter plus deterministic extraction fallback
-    ├── discrepancy_model.py# model adapter plus deterministic pair fallback
-    └── reconciler.py       # timeline, field comparisons, findings, report assembly
-```
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/api/health` | Reports backend and processing-engine status. |
+| `GET` | `/api/demo` | Lists fictional demonstration cases. |
+| `GET` | `/api/demo/{case_id}` | Runs a fictional precomputed case. |
+| `POST` | `/api/reconcile/blocks` | Compares documents using supplied OCR blocks. |
+| `POST` | `/api/reconcile` | Processes and compares uploaded image scans. |
 
-See [Backend Guide](docs/BACKEND_GUIDE.md) for a code walkthrough and
-[Build From Scratch](docs/BUILD_FROM_SCRATCH.md) for the learning sequence.
-
-## Privacy and interpretation
-
-- Uploaded bytes are processed locally and are not intentionally written to disk or a database.
-- Dropping Python references is not secure memory erasure; the API states this honestly.
-- Optional model libraries are configured for offline operation, and application code makes no
-  third-party AI API calls.
-- Review-priority levels and scores are deterministic triage heuristics, not validated
-  probabilities and not findings of wrongdoing.
-- Only fictional records belong in this public repository.
-
-## AI-use disclosure
-
-OpenAI Codex assisted with planning, implementation, review, refactoring, documentation, and
-tests. The team remains responsible for understanding the code, validating behavior, documenting
-limitations, and accurately representing results.
+Uploaded scans must be PNG, JPEG, TIFF, or WEBP. Default limits and allowed frontend origins can
+be changed in `.env`.

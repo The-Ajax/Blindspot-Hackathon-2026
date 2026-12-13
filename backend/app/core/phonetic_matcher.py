@@ -1,18 +1,3 @@
-"""
-Layer 3 — Phonetic Hangul ↔ English name resolver.
-
-Pipeline for comparing two child / parent names that may be written in Hangul, in any historical
-romanization (Revised Romanization, McCune–Reischauer, ad-hoc agency spellings), with hyphenated
-or spaced given names, and in Eastern (Kim Min-soo) or Western (Min-soo Kim) order:
-
-1. Exact Hangul Unicode decomposition (U+AC00–U+D7A3 → choseong / jungseong / jongseong).
-2. Revised Romanization of each syllable from its jamo.
-3. A canonical *phonetic key* that collapses historically interchangeable spellings
-   (g/k, b/p, d/t, j/ch, r/l, eo/u/o, oo/u, ee/i, ...).
-4. Historical surname table (김 ↔ Kim/Gim, 이 ↔ Lee/Rhee/Yi/I, 박 ↔ Park/Pak/Bak, ...).
-5. Score = transparent blend of RapidFuzz ratio on phonetic keys, Double Metaphone similarity and
-   RapidFuzz token-sort ratio, with every component returned for display.
-"""
 from __future__ import annotations
 
 import re
@@ -22,11 +7,11 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from rapidfuzz import fuzz
 
-try:  # Double Metaphone (pip install metaphone)
+try:
     from metaphone import doublemetaphone as _doublemetaphone
 
     HAS_METAPHONE = True
-except Exception:  # pragma: no cover - exercised only when the optional package is missing
+except Exception:
     HAS_METAPHONE = False
 
     def _doublemetaphone(s: str) -> Tuple[str, str]:
@@ -37,9 +22,9 @@ except Exception:  # pragma: no cover - exercised only when the optional package
         skel = s[0] + re.sub(r"[aeiouyhw]", "", s[1:])
         return skel.upper(), ""
 
-# ---------------------------------------------------------------------------------------------
-# 1. Hangul decomposition
-# ---------------------------------------------------------------------------------------------
+
+
+
 HANGUL_BASE, HANGUL_END = 0xAC00, 0xD7A3
 CHOSEONG = ["ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"]
 JUNGSEONG = ["ㅏ", "ㅐ", "ㅑ", "ㅒ", "ㅓ", "ㅔ", "ㅕ", "ㅖ", "ㅗ", "ㅘ", "ㅙ", "ㅚ", "ㅛ", "ㅜ", "ㅝ", "ㅞ", "ㅟ", "ㅠ", "ㅡ", "ㅢ", "ㅣ"]
@@ -69,7 +54,6 @@ def contains_latin(s: str) -> bool:
 
 
 def decompose_syllable(ch: str) -> Optional[Tuple[str, str, str]]:
-    """'김' -> ('ㄱ', 'ㅣ', 'ㅁ'). Returns None for non-Hangul characters."""
     if not is_hangul_syllable(ch):
         return None
     code = ord(ch) - HANGUL_BASE
@@ -83,7 +67,6 @@ def compose_syllable(cho: str, jung: str, jong: str = "") -> str:
 
 
 def decompose_text(s: str) -> str:
-    """Flatten a string into a jamo sequence (non-Hangul characters are kept verbatim)."""
     out = []
     for ch in s:
         parts = decompose_syllable(ch)
@@ -100,7 +83,6 @@ def romanize_syllable(ch: str) -> str:
 
 
 def romanize(hangul: str) -> str:
-    """Revised Romanization of a Hangul string (syllable-wise, with ㄹ → l at syllable-initial after ㄹ)."""
     out = []
     prev_final = ""
     for ch in hangul:
@@ -118,9 +100,6 @@ def romanize(hangul: str) -> str:
     return "".join(out)
 
 
-# ---------------------------------------------------------------------------------------------
-# 2. Historical surname table
-# ---------------------------------------------------------------------------------------------
 SURNAME_ROMANIZATIONS: Dict[str, List[str]] = {
     "김": ["kim", "gim", "kym", "ghim"], "이": ["lee", "rhee", "yi", "i", "ree", "rhie", "lie", "li"],
     "박": ["park", "pak", "bak", "bark", "parke"], "최": ["choi", "choe", "chey", "chwe", "choy"],
@@ -145,7 +124,7 @@ SURNAME_ROMANIZATIONS: Dict[str, List[str]] = {
     "선우": ["sunwoo", "seonu", "sunu"], "독고": ["dokgo", "tokko"], "사공": ["sagong"],
 }
 COMPOUND_SURNAMES = [s for s in SURNAME_ROMANIZATIONS if len(s) == 2]
-# Reverse index: latin spelling -> set of hangul surnames
+
 LATIN_TO_SURNAMES: Dict[str, List[str]] = {}
 for _ko, _variants in SURNAME_ROMANIZATIONS.items():
     for _v in _variants:
@@ -153,7 +132,6 @@ for _ko, _variants in SURNAME_ROMANIZATIONS.items():
 
 
 def surname_variants(hangul_surname: str) -> List[str]:
-    """All historically attested romanizations for a Hangul surname (title-cased)."""
     base = SURNAME_ROMANIZATIONS.get(hangul_surname)
     if base is None:
         base = [romanize(hangul_surname)]
@@ -161,16 +139,15 @@ def surname_variants(hangul_surname: str) -> List[str]:
 
 
 def split_hangul_name(name: str) -> Tuple[str, str]:
-    """'남궁민수' -> ('남궁', '민수'); '김민수' -> ('김', '민수')."""
     compact = re.sub(r"[^가-힣]", "", name)
     if len(compact) >= 3 and compact[:2] in COMPOUND_SURNAMES:
         return compact[:2], compact[2:]
     return compact[:1], compact[1:]
 
 
-# ---------------------------------------------------------------------------------------------
-# 3. Phonetic key
-# ---------------------------------------------------------------------------------------------
+
+
+
 _KEY_RULES: List[Tuple[str, str]] = [
     ("tch", "j"), ("ch", "j"), ("sh", "s"), ("kk", "k"), ("gg", "k"), ("ck", "k"), ("q", "k"), ("c", "k"),
     ("g", "k"), ("pp", "p"), ("bb", "p"), ("b", "p"), ("f", "p"), ("tt", "t"), ("dd", "t"), ("d", "t"),
@@ -180,20 +157,18 @@ _KEY_RULES: List[Tuple[str, str]] = [
 
 
 def phonetic_key(s: str) -> str:
-    """Canonical key that collapses Korean romanization variants: 'Gyeong' == 'Kyung' == 'Kyoung'."""
     s = unicodedata.normalize("NFKD", s).lower()
     s = re.sub(r"[^a-z]", "", s)
     if not s:
         return ""
-    s = re.sub(r"(?<=[aeiou])r(?=[^aeiouy]|$)", "", s)   # non-rhotic English spellings: Park == Pak, Hur == Hu
-    for a, b in _KEY_RULES:                 # digraphs (ch, sh, ...) are consumed before bare 'h' is dropped
+    s = re.sub(r"(?<=[aeiou])r(?=[^aeiouy]|$)", "", s)
+    for a, b in _KEY_RULES:
         s = s.replace(a, b)
-    s = s[0] + s[1:].replace("h", "")       # silent / aspirating h: Hahn == Han, Rhee == Lee, Sohn == Son
+    s = s[0] + s[1:].replace("h", "")
     return re.sub(r"(.)\1+", r"\1", s)
 
 
 def metaphone_similarity(a: str, b: str) -> float:
-    """Best pairwise similarity between Double Metaphone codes (primary/secondary) of two strings."""
     ca = [c for c in _doublemetaphone(a) if c]
     cb = [c for c in _doublemetaphone(b) if c]
     if not ca or not cb:
@@ -201,25 +176,24 @@ def metaphone_similarity(a: str, b: str) -> float:
     return max(fuzz.ratio(x, y) / 100.0 for x in ca for y in cb)
 
 
-# ---------------------------------------------------------------------------------------------
-# 4. Name parsing
-# ---------------------------------------------------------------------------------------------
+
+
+
 @dataclass
 class ParsedLatinName:
     surname: str
     given: str
-    order: str            # "eastern" | "western" | "registry" (SURNAME, Given)
+    order: str
 
 
 def _clean_latin(name: str) -> str:
     name = unicodedata.normalize("NFKC", name)
-    name = re.sub(r"\(.*?\)", " ", name)                   # drop "(estimated)", "(f)" ...
+    name = re.sub(r"\(.*?\)", " ", name)
     name = re.sub(r"[^A-Za-z,\-\s']", " ", name)
     return re.sub(r"\s+", " ", name).strip()
 
 
 def candidate_parses(name: str) -> List[ParsedLatinName]:
-    """Every plausible (surname, given) split of a romanized Korean name."""
     cleaned = _clean_latin(name)
     if not cleaned:
         return []
@@ -239,9 +213,6 @@ def candidate_parses(name: str) -> List[ParsedLatinName]:
     ]
 
 
-# ---------------------------------------------------------------------------------------------
-# 5. Comparison
-# ---------------------------------------------------------------------------------------------
 MATCH_THRESHOLD = 0.85
 PARTIAL_THRESHOLD = 0.60
 
@@ -251,8 +222,8 @@ class NameComparison:
     name_a: str
     name_b: str
     score: float
-    classification: str                     # MATCH_OR_ROMANIZATION_VARIANT | PARTIAL_MISMATCH | CONFLICT
-    mode: str                               # hangul-latin | latin-latin | hangul-hangul
+    classification: str
+    mode: str
     surname_score: float
     given_score: float
     metaphone_score: float
@@ -415,7 +386,6 @@ def _empty(a: str, b: str, mode: str) -> NameComparison:
 
 
 def compare_names(a: str, b: str) -> NameComparison:
-    """Compare two names in any script / romanization / order. Symmetric for the score."""
     a, b = (a or "").strip(), (b or "").strip()
     if not a or not b:
         return _empty(a, b, "unknown")
@@ -433,7 +403,6 @@ def compare_names(a: str, b: str) -> NameComparison:
 
 
 def best_variant_table(hangul_name: str) -> Dict[str, List[str]]:
-    """Human-readable list of acceptable spellings, used in the evidence dossier."""
     sur, given = split_hangul_name(hangul_name)
     return {"surname": surname_variants(sur), "given_rr": [romanize(given).title()]}
 

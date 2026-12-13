@@ -1,15 +1,3 @@
-"""
-Layer 2 — Bilingual adoption-record NER + spatial alignment to OCR blocks.
-
-Primary path : fine-tuned ``xlm-roberta-base`` token classifier (models/xlmr_adoption_ner) run over
-               the OCR words; predictions are decoded from BIO tags and mapped back to the exact
-               OCR block (and an estimated sub-box) through character offsets.
-Fallback path: high-precision bilingual key/value extractor (form labels such as 아동성명, 생년월일,
-               Date of Birth, Birth Mother ...) + certificate sentence patterns + redaction-region
-               attribution. Used when weights are missing, and to fill fields the model missed.
-
-Every entity carries a normalized ``{x, y, w, h}`` box so the UI can highlight it on the scan.
-"""
 from __future__ import annotations
 
 import logging
@@ -46,9 +34,6 @@ _INLINE_KEY_RE = re.compile(
     + r")\s*[:：]", re.IGNORECASE)
 
 
-# ---------------------------------------------------------------------------------------------
-# Geometry helpers
-# ---------------------------------------------------------------------------------------------
 def _char_weight(ch: str) -> float:
     if "가" <= ch <= "힣" or ch in "■█":
         return 1.0
@@ -60,7 +45,6 @@ def _char_weight(ch: str) -> float:
 
 
 def sub_bbox(block: OCRBlock, start: int, end: int) -> BBox:
-    """Estimate the box of text[start:end] inside an OCR line using glyph-width weights."""
     text = block.text
     if not text or start <= 0 and end >= len(text):
         return block.bbox
@@ -88,7 +72,6 @@ def _same_row(a: BBox, b: BBox) -> bool:
 
 
 def align_value_to_blocks(value: str, blocks: Sequence[OCRBlock]) -> Tuple[Optional[OCRBlock], Optional[BBox], float]:
-    """Locate ``value`` on the page: exact substring first, then RapidFuzz partial alignment."""
     v = re.sub(r"\s+", " ", value).strip()
     if not v:
         return None, None, 0.0
@@ -114,9 +97,6 @@ def align_value_to_blocks(value: str, blocks: Sequence[OCRBlock]) -> Tuple[Optio
     return None, None, 0.0
 
 
-# ---------------------------------------------------------------------------------------------
-# Normalization
-# ---------------------------------------------------------------------------------------------
 def normalize_entity_value(label: str, field: str, value: str, lang: str) -> Optional[str]:
     if label == "REDACTED":
         return "REDACTED"
@@ -143,9 +123,6 @@ def normalize_entity_value(label: str, field: str, value: str, lang: str) -> Opt
     return None
 
 
-# ---------------------------------------------------------------------------------------------
-# Fallback (regex / key-value) extractor
-# ---------------------------------------------------------------------------------------------
 @dataclass
 class _Candidate:
     field: str
@@ -159,7 +136,6 @@ class _Candidate:
 
 
 def _split_inline_pairs(text: str) -> List[Tuple[int, int]]:
-    """Return [(segment_start, segment_end)] when one OCR line contains several 'Key: value' pairs."""
     starts = [m.start() for m in _INLINE_KEY_RE.finditer(text)]
     if len(starts) <= 1:
         return [(0, len(text))]
@@ -182,8 +158,6 @@ def _find_right_neighbor(block: OCRBlock, blocks: Sequence[OCRBlock]) -> Optiona
 
 def _continuation_lines(value_box: BBox, anchor: OCRBlock, blocks: Sequence[OCRBlock],
                         consumed: set) -> List[OCRBlock]:
-    """Lines directly below a narrative value that are aligned with the value's left edge
-    (wrapped origin stories in forms and reports)."""
     out: List[OCRBlock] = []
     prev = anchor.bbox
     below = sorted((b for b in blocks if b.bbox.y > anchor.bbox.y + anchor.bbox.h * 0.5), key=lambda b: (b.bbox.y, b.bbox.x))
@@ -232,7 +206,7 @@ def extract_fallback(blocks: Sequence[OCRBlock], lang: str) -> List[_Candidate]:
                 abs_start = located
             bbox = sub_bbox(b, abs_start, abs_start + len(value))
             is_red = value_status(value) == "REDACTED"
-            # a redaction box drawn over the value position on this line
+
             for r in regions:
                 if r.id not in used_regions and _same_row(b.bbox, r.bbox) and r.bbox.x >= b.bbox.x + b.bbox.w * 0.3 \
                         and r.bbox.x <= b.bbox.x + b.bbox.w + 0.05:
@@ -275,7 +249,6 @@ def extract_fallback(blocks: Sequence[OCRBlock], lang: str) -> List[_Candidate]:
                                       round(0.88 * neighbor.confidence, 4), "regex_fallback",
                                       value_status(value) == "REDACTED"))
 
-    # Certificate-style sentences ("This is to certify that Min Soo Kim, born on ... in Busan")
     full = " ".join(b.text for b in text_blocks)
     have = {c.field for c in out}
     for field, pat in CERT_PATTERNS:
@@ -289,16 +262,12 @@ def extract_fallback(blocks: Sequence[OCRBlock], lang: str) -> List[_Candidate]:
         if blk is not None and bbox is not None:
             out.append(_Candidate(field, None, value, blk, bbox, round(0.8 * score * blk.confidence, 4), "regex_fallback", False))
 
-    # Unattributed redaction regions still become REDACTED entities (field = NARRATIVE)
     for r in regions:
         if r.id not in used_regions:
             out.append(_Candidate("NARRATIVE", None, "[REDACTED REGION]", r, r.bbox, 0.85, "redaction_detector", True))
     return out
 
 
-# ---------------------------------------------------------------------------------------------
-# Model-based extractor
-# ---------------------------------------------------------------------------------------------
 class _NERModel:
     def __init__(self, model_dir: Path) -> None:
         import torch
@@ -354,8 +323,6 @@ def _infer_key_for_span(block: OCRBlock, start: int, blocks: Sequence[OCRBlock])
     return None, None
 
 
-# Minimum mean token probability for a model span to be kept. Spans below this are treated as noise:
-# the labelled key/value extractor (or nothing) is preferred over a low-confidence guess.
 MODEL_SPAN_MIN_PROB = 0.55
 
 _NAME_STOPWORDS = {"of", "the", "and", "or", "to", "in", "at", "by", "for", "on", "male", "female",
@@ -369,9 +336,9 @@ def _plausible_model_span(etype: str, value: str) -> bool:
     if etype in ("REDACTED", "ORIGIN_STATUS"):
         return True
     if lookup_key(v.rstrip(":：").strip()) is not None:
-        return False  # the span is a form label (e.g. "성명", "Date of Birth"), not a value
+        return False
     if value_status(v) != "PRESENT":
-        return True   # 미상 / Unknown / [REDACTED] are meaningful values for any field
+        return True
     if etype == "DOB":
         return parse_date(v) is not None
     if etype == "AGENCY_ID":
@@ -446,9 +413,6 @@ def extract_with_model(model: _NERModel, blocks: Sequence[OCRBlock]) -> List[_Ca
     return out
 
 
-# ---------------------------------------------------------------------------------------------
-# Public facade
-# ---------------------------------------------------------------------------------------------
 class NERExtractor:
     def __init__(self, model_dir: Path) -> None:
         self.model_dir = Path(model_dir)
@@ -469,7 +433,7 @@ class NERExtractor:
             try:
                 self._model = _NERModel(self.model_dir)
                 log.info("NER: loaded custom weights from %s on %s", self.model_dir, self._model.device)
-            except Exception as exc:  # torch missing, corrupt weights ...
+            except Exception as exc:
                 self._load_error = str(exc)
                 log.warning("NER: failed to load weights (%s) — using regex fallback", exc)
 
@@ -491,13 +455,9 @@ class NERExtractor:
         if self._model is not None:
             try:
                 candidates = extract_with_model(self._model, blocks)
-            except Exception as exc:  # pragma: no cover - defensive
+            except Exception as exc:
                 log.exception("NER model inference failed: %s", exc)
                 candidates = []
-            # Explicitly labelled key/value fields ("생년월일: ...", "Date of Birth: ...") are the most
-            # reliable evidence on a form, so they take precedence. The model contributes the fields
-            # the labelled extractor could not find (unlabelled prose, odd layouts, noisy keys). This
-            # also means an under-trained checkpoint can only add evidence, never overwrite it.
             have = {(c.field, c.role) for c in fallback}
             have_fields = {c.field for c in fallback if not c.is_redaction}
             candidates = list(fallback) + [
@@ -529,8 +489,8 @@ class NERExtractor:
                 confidence=max(0.0, min(1.0, c.confidence)),
                 bbox=c.bbox,
                 block_id=c.block.id,
-                source=c.source,  # type: ignore[arg-type]
-                role=c.role if c.field == "PARENT_NAME" else None,  # type: ignore[arg-type]
+                source=c.source,
+                role=c.role if c.field == "PARENT_NAME" else None,
             ))
         return entities
 

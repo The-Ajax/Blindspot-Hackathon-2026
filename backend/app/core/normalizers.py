@@ -1,12 +1,3 @@
-"""
-Shared bilingual normalizers used by Layers 2–4.
-
-* Field-key lexicon (Korean / English form labels → canonical field + parent role)
-* Redaction / unknown markers and value-status classification
-* OCR-tolerant multi-format date parsing (Korean, Dangi calendar, US, ISO, written months)
-* Bilingual South Korean city / province normalization table
-* Origin-story state classification (known family vs. abandoned foundling)
-"""
 from __future__ import annotations
 
 import re
@@ -16,10 +7,10 @@ from typing import Dict, List, Optional, Tuple
 
 from rapidfuzz import fuzz
 
-# ---------------------------------------------------------------------------------------------
-# Field keys
-# ---------------------------------------------------------------------------------------------
-# (surface form, field, parent role)
+
+
+
+
 FIELD_KEYS: List[Tuple[str, str, Optional[str]]] = [
     ("아동성명", "CHILD_NAME", None), ("아동 성명", "CHILD_NAME", None), ("아동명", "CHILD_NAME", None),
     ("성명", "CHILD_NAME", None), ("이름", "CHILD_NAME", None),
@@ -58,7 +49,6 @@ PARENT_KEY = {"ko": {"mother": "친모", "father": "친부", "parents": "친부�
 
 _SORTED_KEYS = sorted(FIELD_KEYS, key=lambda k: -len(k[0]))
 _KEY_ALT = "|".join(re.escape(k) for k, _, _ in _SORTED_KEYS)
-# key at start of line, followed by separator (':' '：' '.' or whitespace) then value
 KEY_VALUE_RE = re.compile(rf"^\s*(?P<key>{_KEY_ALT})\s*(?P<sep>[:：]|\s)\s*(?P<value>.+?)\s*$", re.IGNORECASE)
 KEY_ONLY_RE = re.compile(rf"^\s*(?P<key>{_KEY_ALT})\s*[:：]?\s*$", re.IGNORECASE)
 
@@ -72,13 +62,11 @@ def lookup_key(surface: str) -> Optional[Tuple[str, Optional[str]]]:
 
 
 def match_key_value(text: str) -> Optional[Tuple[str, Optional[str], str, int, str]]:
-    """Return (field, role, value, value_start_offset, key_surface) for a 'Key: value' line."""
     m = KEY_VALUE_RE.match(text)
     if not m:
         return None
     key = m.group("key")
     if key in SINGLE_CHAR_KEYS and m.group("sep") not in (":", "："):
-        # 부/모 without a colon is too ambiguous (부산, 모집...) unless followed by whitespace + a short value
         if len(m.group("value")) > 12:
             return None
     if key.lower() in ("name", "born", "status", "origin") and m.group("sep") not in (":", "："):
@@ -104,9 +92,6 @@ def clean_value(v: str) -> str:
     return v.strip(" \t:：;,")
 
 
-# ---------------------------------------------------------------------------------------------
-# Value status
-# ---------------------------------------------------------------------------------------------
 REDACTION_RE = re.compile(r"\[\s*(REDACTED|WITHHELD|비공개|삭제)\s*\]|■{2,}|█{2,}|X{4,}|\bREDACTED\b|정보\s*비공개",
                           re.IGNORECASE)
 UNKNOWN_RE = re.compile(r"미상|불명|기재\s*없음|해당\s*없음|알\s*수\s*없음|\bunknown\b|\bnot\s+recorded\b|\bn/a\b|"
@@ -124,9 +109,6 @@ def value_status(value: Optional[str]) -> str:
     return "PRESENT"
 
 
-# ---------------------------------------------------------------------------------------------
-# Dates
-# ---------------------------------------------------------------------------------------------
 MONTHS = {m: i + 1 for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
                                           "september", "october", "november", "december"])}
 MONTH_ABBR = {k[:3]: v for k, v in MONTHS.items()}
@@ -145,7 +127,6 @@ class ParsedDate:
 
 
 def _fix_ocr_digits(s: str) -> str:
-    """'l977.ll.O3' -> '1977.11.03' — only inside digit-dominated tokens."""
     table = str.maketrans({"l": "1", "I": "1", "|": "1", "O": "0", "o": "0", "S": "5", "B": "8"})
     numeric_context = sum(c.isdigit() for c in s) >= 4
 
@@ -170,7 +151,6 @@ def _safe_date(y: int, m: int, d: int) -> Optional[date]:
 
 
 def parse_date(text: Optional[str], prefer_us: bool = True) -> Optional[ParsedDate]:
-    """Parse Korean / English / numeric dates found anywhere inside ``text``."""
     if not text:
         return None
     raw = text
@@ -178,7 +158,7 @@ def parse_date(text: Optional[str], prefer_us: bool = True) -> Optional[ParsedDa
     t = _fix_ocr_digits(text)
     t = t.replace("．", ".").replace("／", "/")
 
-    m = re.search(r"단기\s*(\d{4})\s*[년.]\s*(\d{1,2})\s*[월.]\s*(\d{1,2})", t)          # Dangi calendar
+    m = re.search(r"단기\s*(\d{4})\s*[년.]\s*(\d{1,2})\s*[월.]\s*(\d{1,2})", t)
     if m:
         d = _safe_date(int(m.group(1)) - 2333, int(m.group(2)), int(m.group(3)))
         if d:
@@ -218,10 +198,6 @@ def parse_date(text: Optional[str], prefer_us: bool = True) -> Optional[ParsedDa
     return None
 
 
-# ---------------------------------------------------------------------------------------------
-# Locations
-# ---------------------------------------------------------------------------------------------
-# canonical key -> (korean forms, english forms, province key or None)
 CITY_TABLE: Dict[str, Tuple[List[str], List[str], Optional[str]]] = {
     "Seoul": (["서울특별시", "서울시", "서울"], ["seoul", "keijo"], None),
     "Busan": (["부산직할시", "부산광역시", "부산시", "부산"], ["busan", "pusan"], None),
@@ -264,7 +240,7 @@ class LocationInfo:
     province: Optional[str]
     raw: str
     unknown_marker: bool
-    found_context: bool          # "found in ..." — place of discovery, not of birth
+    found_context: bool
 
     @property
     def display(self) -> str:
@@ -288,7 +264,7 @@ def normalize_location(text: Optional[str]) -> LocationInfo:
             m = re.search(rf"\b{re.escape(form)}\b", low)
             if m and m.start() < best_pos:
                 city, province, best_pos = key, prov, m.start()
-    if city is None:                                      # OCR-tolerant fuzzy pass on latin tokens
+    if city is None:
         for tok in re.findall(r"[a-z]{4,}", low):
             for key, (_, en_forms, prov) in CITY_TABLE.items():
                 if any(fuzz.ratio(tok, f) >= 80 for f in en_forms):
@@ -304,9 +280,6 @@ def normalize_location(text: Optional[str]) -> LocationInfo:
                         found_context=bool(re.search(r"found|발견|abandon|기아", raw, re.IGNORECASE)))
 
 
-# ---------------------------------------------------------------------------------------------
-# Origin story state
-# ---------------------------------------------------------------------------------------------
 ABANDON_RE = re.compile(r"abandon|foundling|\bfound\b|police\s*box|police\s*station|street|파출소|경찰서|기아|발견|노상|"
                         r"unknown\s+parent|parents?\s+unknown|부모\s*미상|no\s+information\s+on\s+(the\s+)?birth", re.IGNORECASE)
 KNOWN_RE = re.compile(r"relinquish|surrender|birth\s+mother|birth\s+father|unwed|divorce|poverty|hardship|"
@@ -315,7 +288,6 @@ KNOWN_RE = re.compile(r"relinquish|surrender|birth\s+mother|birth\s+father|unwed
 
 
 def classify_origin(text: Optional[str]) -> str:
-    """KNOWN_FAMILY | ABANDONED_FOUNDLING | REDACTED | UNKNOWN | NOT_STATED"""
     if text is None or not text.strip():
         return "NOT_STATED"
     if REDACTION_RE.search(text):
@@ -331,9 +303,6 @@ def classify_origin(text: Optional[str]) -> str:
     return "UNKNOWN"
 
 
-# ---------------------------------------------------------------------------------------------
-# Agency ids & language
-# ---------------------------------------------------------------------------------------------
 def normalize_agency_id(text: Optional[str]) -> str:
     t = _fix_ocr_digits(text or "").upper()
     return re.sub(r"[^A-Z0-9]", "", t)
@@ -352,7 +321,6 @@ def detect_language(text: str) -> str:
 
 
 def claim_text(field: str, value: str, lang: str, role: Optional[str] = None) -> str:
-    """Render a field value as the claim format the discrepancy model was trained on."""
     lang = "ko" if lang == "ko" else "en"
     key = PARENT_KEY[lang][role] if field == "PARENT_NAME" and role in PARENT_KEY[lang] else CANONICAL_KEY[lang].get(field, field)
     return f"{key}: {value}"

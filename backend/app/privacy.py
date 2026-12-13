@@ -12,7 +12,7 @@ from backend.app.config import Settings
 def configure_in_memory_multipart(settings: Settings) -> None:
     MultiPartParser.spool_max_size = settings.max_request_bytes + 1
     if hasattr(MultiPartParser, "max_part_size"):
-        MultiPartParser.max_part_size = settings.max_request_bytes  # type: ignore[attr-defined]
+        MultiPartParser.max_part_size = settings.max_request_bytes
 
 
 def install_privacy_middleware(app: FastAPI, settings: Settings) -> None:

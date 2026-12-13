@@ -18,11 +18,11 @@ from backend.app.core.phonetic_matcher import (
 MATCH = "MATCH_OR_ROMANIZATION_VARIANT"
 
 
-# ------------------------------------------------------------------ Unicode decomposition
+
 @pytest.mark.parametrize("syllable, expected", [
     ("김", ("ㄱ", "ㅣ", "ㅁ")),
     ("가", ("ㄱ", "ㅏ", "")),
-    ("힣", ("ㅎ", "ㅣ", "ㅎ")),       # last code point U+D7A3
+    ("힣", ("ㅎ", "ㅣ", "ㅎ")),
     ("박", ("ㅂ", "ㅏ", "ㄱ")),
     ("쌍", ("ㅆ", "ㅏ", "ㅇ")),
     ("뷁", ("ㅂ", "ㅞ", "ㄺ")),
@@ -33,7 +33,7 @@ def test_decompose_syllable(syllable, expected):
 
 def test_decompose_non_hangul_returns_none():
     assert decompose_syllable("A") is None
-    assert decompose_syllable("ㄱ") is None           # bare jamo is outside the syllable block
+    assert decompose_syllable("ㄱ") is None
 
 
 def test_compose_roundtrip_over_entire_block():
@@ -46,7 +46,7 @@ def test_decompose_text_keeps_non_hangul():
     assert decompose_text("김A") == "ㄱㅣㅁA"
 
 
-# ------------------------------------------------------------------ romanization
+
 @pytest.mark.parametrize("hangul, rr", [
     ("김민수", "gimminsu"), ("이은정", "ieunjeong"), ("박지영", "bakjiyeong"),
     ("최영희", "choeyeonghui"), ("한상우", "hansangu"), ("설란", "seollan"),
@@ -72,7 +72,7 @@ def test_historical_surname_table(surname, required):
     assert required <= set(surname_variants(surname))
 
 
-# ------------------------------------------------------------------ phonetic key
+
 @pytest.mark.parametrize("a, b", [
     ("Kyung", "Gyeong"), ("Soo", "Su"), ("Jeong", "Jung"), ("Chung", "Jung"), ("Hahn", "Han"),
     ("Rhee", "Lee"), ("Young", "Yeong"), ("Hyuk", "Hyeok"), ("Sohn", "Son"), ("Bak", "Park"),
@@ -85,7 +85,7 @@ def test_phonetic_key_distinguishes_different_names():
     assert phonetic_key("Minsoo") != phonetic_key("Jiyoung")
 
 
-# ------------------------------------------------------------------ name order parsing
+
 def test_candidate_parses_registry_order():
     parses = candidate_parses("KIM, Min-soo")
     assert len(parses) == 1 and parses[0].surname == "KIM" and parses[0].given == "Minsoo"
@@ -96,18 +96,18 @@ def test_candidate_parses_both_orders_for_spaced_names():
     assert orders == {"eastern", "western"}
 
 
-# ------------------------------------------------------------------ Hangul ↔ Latin matching
+
 @pytest.mark.parametrize("hangul, latin", [
-    ("김민수", "Kim Min-soo"),            # Eastern order, hyphenated
-    ("김민수", "Min-soo Kim"),            # Western order
-    ("김민수", "Min Soo Kim"),            # spaced given name, Western order
-    ("김민수", "KIM, Minsu"),             # registry order, RR spelling
-    ("김민수", "Gim Minsu"),              # strict Revised Romanization surname
-    ("이은정", "Rhee Eun Jeong"),         # historical Rhee
+    ("김민수", "Kim Min-soo"),
+    ("김민수", "Min-soo Kim"),
+    ("김민수", "Min Soo Kim"),
+    ("김민수", "KIM, Minsu"),
+    ("김민수", "Gim Minsu"),
+    ("이은정", "Rhee Eun Jeong"),
     ("이은정", "Eun-jung Lee"),
     ("이은정", "Yi Eunjeong"),
     ("박지영", "Ji Young Park"),
-    ("박지영", "Pak Chi-yong"),           # McCune–Reischauer
+    ("박지영", "Pak Chi-yong"),
     ("최영희", "Choe Yong-hi"),
     ("정은희", "Chung Eun-hee"),
     ("한상우", "Hahn Sang Woo"),
@@ -116,7 +116,7 @@ def test_candidate_parses_both_orders_for_spaced_names():
     ("윤미경", "Youn Mi Kyung"),
     ("임순자", "Yim Soon-ja"),
     ("유재준", "Ryu Jae-joon"),
-    ("남궁민", "Namkung Min"),            # compound surname
+    ("남궁민", "Namkung Min"),
 ])
 def test_valid_romanizations_match(hangul, latin):
     res = compare_names(hangul, latin)
@@ -125,7 +125,7 @@ def test_valid_romanizations_match(hangul, latin):
 
 
 @pytest.mark.parametrize("hangul, latin", [
-    ("박지영", "Eun-hee Chung"),          # identity substitution (demo case 2)
+    ("박지영", "Eun-hee Chung"),
     ("김민수", "Park Ji-young"),
     ("이은정", "Kang Sung-ho"),
 ])
@@ -155,7 +155,7 @@ def test_score_components_are_transparent():
     assert 0.0 <= res.score <= 1.0
 
 
-# ------------------------------------------------------------------ Latin ↔ Latin and Hangul ↔ Hangul
+
 def test_latin_latin_variants_match():
     res = compare_names("Min Soo Kim", "KIM, Min-su")
     assert res.classification == MATCH and res.keys_identical
@@ -172,7 +172,7 @@ def test_latin_surname_variants_resolve_to_same_hangul():
 
 
 def test_hangul_ocr_lookalike_is_close_but_not_identical():
-    res = compare_names("김민수", "깅민수")           # common OCR confusion 김 → 깅
+    res = compare_names("김민수", "깅민수")
     assert res.mode == "hangul-hangul"
     assert res.classification != "CONFLICT"
     assert not res.keys_identical
