@@ -351,7 +351,7 @@ step("Print layout shows the report and hides the interface");
 // Offline example shows a real picture with the highlight.
 await page.getByRole("button", { name: "Start a new comparison" }).first().click();
 await dialog.getByRole("button", { name: "Yes, clear it" }).click();
-await page.getByRole("button", { name: /Two short made-up records/ }).click();
+await page.getByRole("button", { name: /Realistic fictional document pair/ }).click();
 await page.waitForURL("**/analysis");
 await page.locator(".viewer-slot:not([hidden]) img").waitFor();
 await page.locator(".viewer-slot:not([hidden]) .hl.is-selected").waitFor();
@@ -449,7 +449,7 @@ const mobile = await browser.newContext({ viewport: { width: 390, height: 844 },
 const phone = await mobile.newPage();
 phone.on("pageerror", (error) => errors.push(error.message));
 await phone.goto(`${BASE}/compare`);
-await phone.getByRole("button", { name: /Two short made-up records/ }).click();
+await phone.getByRole("button", { name: /Realistic fictional document pair/ }).click();
 await phone.waitForURL("**/analysis");
 await phone.getByRole("tab", { name: /Differences/ }).waitFor();
 assert.equal(await phone.getByRole("tab", { name: /Differences/ }).getAttribute("aria-selected"), "true");
@@ -477,7 +477,7 @@ await shot("14-mobile-compare", phone);
 const calm = await browser.newContext({ reducedMotion: "reduce" });
 const calmPage = await calm.newPage();
 await calmPage.goto(`${BASE}/compare`);
-await calmPage.getByRole("button", { name: /Two short made-up records/ }).click();
+await calmPage.getByRole("button", { name: /Realistic fictional document pair/ }).click();
 await calmPage.waitForURL("**/analysis");
 const motion = await calmPage
   .locator(".hl")

@@ -1,1 +1,1 @@
-"""RecordDiff FastAPI application package."""
+"""The Discretion FastAPI application package."""

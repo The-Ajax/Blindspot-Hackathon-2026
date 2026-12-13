@@ -1,4 +1,4 @@
-# 2026 Blindspot Hackathon: The Discretion Tool
+# 2026 Blindspot Hackathon: The Discretion
 
 (to whom it may concern: this is a rough claude readme we generated because these are instructions for local compilation, not the final publication. we will change it later -- this is tentative.)
 
@@ -98,8 +98,12 @@ Browser regression checks use installed Google Chrome. Run `pnpm dev` and `node 
 
 ### Pages and session lifecycle
 
-`/` is the RecordDiff introduction and document-add screen. `/analysis` is a simplified, full-height review workspace: the original document stays on the left and one finding at a time appears on the right. A shared client-side provider keeps files and normalized results in memory across Next.js navigation. Browser reloads discard them. Real analysis uses the configured service adapter; missing service configuration never falls back to fictional findings. The example is served separately by `FictionalExampleService` and clearly labeled. Direct visits without results offer document setup. Start over confirms before clearing an active session, revokes previews, clears results and returns to the upload section. No records are written to URLs or browser storage.
+`/` introduces The Discretion and lets you add documents. `/analysis` is a simplified, full-height review workspace: the original document stays on the left and one finding at a time appears on the right. A shared client-side provider keeps files and normalized results in memory across Next.js navigation. Browser reloads discard them. Real analysis uses the configured service adapter; missing service configuration never falls back to fictional findings. The example is served separately by `FictionalExampleService` and clearly labeled. Direct visits without results offer document setup. Start over confirms before clearing an active session, revokes previews, clears results and returns to the upload section. No records are written to URLs or browser storage.
 
 `lib/comparison-service.ts` defines the UI's service boundary, the backend adapter, and the isolated fictional example service. `lib/api.ts` remains the request/response contract adapter and category mapping point for the backend team.
 
 Scroll reveals and the horizontal feature-icon ribbon respect reduced-motion preferences. The ribbon can be paused by button, hover, or keyboard focus. Run `node tests/motion.mjs` with the dev server running to verify motion controls and mobile layout.
+
+## AI-use note
+
+Files with `(AI)` in their filenames were AI-generated. While coding this project, we also used ChatGPT and Claude as references.

@@ -123,6 +123,6 @@ npm run test:live              # with the backend and `npm run dev:backend` runn
 | Upload limits and accepted types | Hard-coded from backend defaults (8 files, 15 MB, PNG/JPEG/TIFF/WEBP). A health field exposing them would keep the UI in sync. |
 | Multi-page documents / PDF | Not supported by the backend (one picture = one page). |
 | Plain-language summaries | The UI shows the first sentence of the backend explanation; a backend `plain_summary` would be better. |
-| English label extraction | The regex fallback did not read “Child: …” or “Parents recorded as unknown.” in the fictional English page (offline example shows “name missing”). |
+| English label extraction | The realistic offline example uses recorded structured blocks; live OCR still depends on PaddleOCR and its supported label patterns. |
 | Cancel on the server | Cancelling stops waiting in the browser; backend OCR keeps running. |
 | Review marks and notes | Browser-session only by design (no save endpoint; privacy model). |

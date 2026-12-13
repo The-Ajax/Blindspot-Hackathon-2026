@@ -1700,7 +1700,7 @@ html {
   }
 }
 
-/* Let the review workspace feel like part of RecordDiff's editorial homepage. */
+/* Let the review workspace feel like part of The Discretion's editorial homepage. */
 body:has(.analysis-page) {
   background: var(--landing-paper);
   color: #16273f;
@@ -2278,7 +2278,7 @@ body:has(.analysis-page.has-review) {
     display: none;
   }
 }
-/* RecordDiff palette and source-linked review rail. */
+/* The Discretion palette and source-linked review rail. */
 .analysis-page.has-review .review-workspace {
   grid-template-columns:
     minmax(270px, var(--findings-width)) 7px minmax(0, 1fr)
@@ -2561,7 +2561,7 @@ body:has(.analysis-page.has-review) .landing-nav {
   }
 }
 
-/* Simplified, accessible RecordDiff flows */
+/* Simplified, accessible The Discretion flows */
 :root { --rd-paper: #f2f1e9; --rd-ink: #0b1b2d; --rd-teal: #26746c; --rd-line: #d9d8cf; --rd-amber: #9a631b; }
 button, input, select, textarea { font: inherit; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [role="separator"]:focus-visible { outline: 3px solid #397fba; outline-offset: 3px; }

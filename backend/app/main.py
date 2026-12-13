@@ -34,7 +34,7 @@ def create_app(
     async def lifespan(_: FastAPI):
         started = time.perf_counter()
         log.info(
-            "RecordDiff %s starting — NER=%s discrepancy=%s demos=%d (%.0f ms)",
+            "The Discretion %s starting — NER=%s discrepancy=%s demos=%d (%.0f ms)",
             active_settings.version,
             active_runtime.ner.mode,
             active_runtime.classifier.mode,
@@ -44,7 +44,7 @@ def create_app(
         yield
 
     application = FastAPI(
-        title="RecordDiff API",
+        title="The Discretion API",
         version=active_settings.version,
         description=(
             "Local, evidence-linked reconciliation of Korean and English adoption records. "

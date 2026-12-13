@@ -439,7 +439,7 @@ if __name__ == "__main__":
     import json
     import sys
 
-    ap = argparse.ArgumentParser(description="RecordDiff OCR utility")
+    ap = argparse.ArgumentParser(description="The Discretion OCR utility")
     ap.add_argument("image", nargs="?", help="image path to OCR (read into memory)")
     ap.add_argument("--warmup", action="store_true", help="download / initialise PaddleOCR Korean, Traditional Chinese (Hanja) and English models")
     a = ap.parse_args()

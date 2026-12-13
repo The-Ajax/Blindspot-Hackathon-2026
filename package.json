@@ -20,7 +20,7 @@
     "tsx": "^4.23.15",
     "typescript": "^6.0.3"
   },
-  "name": "recorddiff",
+  "name": "the-discretion",
   "version": "0.1.0",
   "private": true,
   "scripts": {

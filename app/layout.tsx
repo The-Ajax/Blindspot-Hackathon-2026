@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SessionProvider } from "./components/SessionProvider";
 export const metadata: Metadata = {
-  title: "RecordDiff — Records, in perspective",
+  title: "The Discretion — Records, in perspective",
   description:
     "Compare Korean and English adoption records with source evidence.",
 };

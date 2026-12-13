@@ -257,7 +257,7 @@ def main(argv: Optional[Sequence[str]] = None) -> Dict:
     args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False))
 
     print("=" * 72)
-    print(" RecordDiff — Held-out Evaluation Report")
+    print(" The Discretion — Held-out Evaluation Report")
     print("=" * 72)
     print(f" Test pairs: {len(pairs)}  (OCR-noisy: {report['test_set']['noisy_pairs']})   NER snippets: {len(ner_rows)}")
     print_block("Rule / keyword baseline", baseline)

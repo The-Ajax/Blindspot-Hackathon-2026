@@ -27,7 +27,7 @@ from backend.app.schemas import (
 )
 
 PRIVACY_STATEMENT = (
-    "RecordDiff does not intentionally write uploaded documents, extracted text, or reports "
+    "The Discretion does not intentionally write uploaded documents, extracted text, or reports "
     "to disk or a database. Application references to upload buffers are dropped after local "
     "processing, but Python memory reclamation is not secure erasure. The application makes no "
     "third-party AI API calls, and optional local model libraries are configured for offline use."

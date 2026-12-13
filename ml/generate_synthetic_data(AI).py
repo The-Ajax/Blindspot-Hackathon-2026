@@ -936,7 +936,7 @@ def main(argv: Optional[Sequence[str]] = None) -> Dict:
     }
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print("RecordDiff synthetic data generated ->", out)
+    print("The Discretion synthetic data generated ->", out)
     for k, v in manifest["counts"].items():
         print(f"  {k:<20} {v:>6}")
     print("  discrepancy train labels:", manifest["discrepancy_label_counts_train"])

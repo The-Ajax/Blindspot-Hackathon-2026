@@ -1,4 +1,4 @@
-# RecordDiff — UI/UX Blueprint
+# The Discretion — UI/UX Blueprint
 
 Status: proposal for review. No application code has been changed.
 Sources: the local working tree (uncommitted Next.js frontend) and `origin/main` (FastAPI backend, 7 commits that are not in the local checkout). I read the backend from a `git archive` export of `origin/main`.
@@ -14,7 +14,7 @@ Verification legend used below:
 
 ### 1.1 What the product is
 
-RecordDiff compares two or more scanned adoption records (Korean and English) and flags differences in a small set of facts: child's name, date of birth, birthplace, birth mother/father, origin story ("known family" vs "foundling"), and agency case number. Each flag links to the evidence passage on the scan. Both halves explicitly say the tool **does not decide which record is true** (`backend/app/main.py:50-52`, `schemas.py:188-189`, frontend copy throughout).
+The Discretion compares two or more scanned adoption records (Korean and English) and flags differences in a small set of facts: child's name, date of birth, birthplace, birth mother/father, origin story ("known family" vs "foundling"), and agency case number. Each flag links to the evidence passage on the scan. Both halves explicitly say the tool **does not decide which record is true** (`backend/app/main.py:50-52`, `schemas.py:188-189`, frontend copy throughout).
 
 Intended users are adult adoptees, their families, and the people helping them. Many are older, may be reading English as a second language, and may be dealing with emotionally heavy material. The brief adds that **older adults** are the priority audience.
 
@@ -165,7 +165,7 @@ Detailed in §4.
 
 ```
 ┌───────────────────────────────────────────────────────────────────────────────┐
-│ RecordDiff   Comparing: Intake card · Adoption certificate   [Save report] [Start over] │
+│ The Discretion   Comparing: Intake card · Adoption certificate   [Save report] [Start over] │
 ├──────────────────────────────────────────┬────────────────────────────────────┤
 │ [ First record ▾ Intake card (1978-03-14)]│ Differences to look at   2 of 5 looked at │
 │ [ Make smaller ][ 100% ][ Make larger ][Fit]│ ┌ Show: All ▾ ┐                          │

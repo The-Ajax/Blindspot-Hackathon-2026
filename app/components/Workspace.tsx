@@ -488,8 +488,8 @@ export default function Workspace({
     return (
       <>
         <header className="workspace-topbar no-print">
-          <Link href="/" className="landing-brand" aria-label="RecordDiff home">
-            RecordDiff<span>✦</span>
+          <Link href="/" className="landing-brand" aria-label="The Discretion home">
+            The Discretion<span>✦</span>
           </Link>
           <div className="workspace-project-title">
             <span>
@@ -839,7 +839,7 @@ export default function Workspace({
             </section>
           </div>
           <section className="print-report">
-            <h1>RecordDiff — Difference review</h1>
+            <h1>The Discretion — Difference review</h1>
             {result.demo && (
               <p className="print-fictional">
                 Fictional example. These records and findings are made up.
@@ -938,8 +938,8 @@ export default function Workspace({
     return (
       <>
         <header className="workspace-topbar no-print">
-          <Link href="/" className="landing-brand" aria-label="RecordDiff home">
-            RecordDiff<span>✦</span>
+          <Link href="/" className="landing-brand" aria-label="The Discretion home">
+            The Discretion<span>✦</span>
           </Link>
           <div className="workspace-project-title">
             <span>RECORD REVIEW</span>

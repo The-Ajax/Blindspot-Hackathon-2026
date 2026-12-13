@@ -19,8 +19,8 @@ export default function Home() {
   return (
     <div className="landing">
       <header className="landing-nav">
-        <Link href="/" className="landing-brand" aria-label="RecordDiff home">
-          RecordDiff<span>✦</span>
+        <Link href="/" className="landing-brand" aria-label="The Discretion home">
+          The Discretion<span>✦</span>
         </Link>
         <nav aria-label="Main navigation">
           {analysisNavLinks.map((item) =>
@@ -189,7 +189,7 @@ export default function Home() {
               ].map((c) => (
                 <article key={c.number} className={`folder ${c.color}`}>
                   <span className="folder-tab">{c.number}</span>
-                  <p className="folder-kicker">RecordDiff / Your review</p>
+                  <p className="folder-kicker">The Discretion / Your review</p>
                   <h3>{c.title}</h3>
                   <p>{c.body}</p>
                   <a href="#upload">
@@ -213,7 +213,7 @@ export default function Home() {
               </h2>
               <p>
                 Names can change in spelling between languages. Dates and family
-                descriptions can differ across records. RecordDiff puts each
+                descriptions can differ across records. The Discretion puts each
                 flagged passage beside its source so you can consider it in
                 context.
               </p>
@@ -288,7 +288,7 @@ export default function Home() {
         <div className="landing-container">
           <div>
             <Link href="/" className="landing-brand">
-              RecordDiff<span>✦</span>
+              The Discretion<span>✦</span>
             </Link>
             <p>
               Korean and English adoption records.

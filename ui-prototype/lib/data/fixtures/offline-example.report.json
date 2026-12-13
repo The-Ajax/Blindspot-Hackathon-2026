@@ -1,460 +1,721 @@
 {
- "case_id": "offline_fictional_example",
- "case_title": "Fictional example",
- "generated_at": "2026-12-13T08:15:17+00:00",
- "overall_risk_level": "HIGH",
- "risk_score": 55,
- "executive_summary": "RecordDiff compared 2 documents spanning 1984-03-15 to 1984-06-01 and assigned HIGH review priority. This is a heuristic triage result, not a determination of truth, fraud, or responsibility. It found 2 discrepancies (1 high, 1 redacted). The highest-priority difference is “Date of birth shifted by 1 month(s) (50 days)” between Korean intake record (fictional) and Overseas adoption summary (fictional).",
- "model_status": {
-  "model_mode": "fallback",
-  "ocr_mode": "precomputed",
-  "ner_mode": "fallback",
-  "discrepancy_mode": "fallback",
-  "ner_model_path": null,
-  "discrepancy_model_path": null,
-  "device": "cpu",
-  "processing_ms": 0.49,
-  "layer_latency_ms": {
-   "ner_ms": 0.2,
-   "reconcile_ms": 0.2,
-   "total_ms": 0.49
-  }
- },
- "timeline": {
-  "nodes": [
-   {
-    "doc_id": "example_ko",
-    "title": "Korean intake record (fictional)",
-    "doc_type": "AGENCY_INTAKE",
-    "doc_date": "1984-03-15",
-    "order": 0,
-    "origin_state": "NOT_STATED",
-    "facts": {
-     "CHILD_NAME": "김민수",
-     "DOB": "1984년 3월 12일"
+  "case_id": "offline_fictional_example",
+  "case_title": "Fictional possible file mismatch",
+  "generated_at": "2026-12-13T13:28:32+00:00",
+  "overall_risk_level": "CRITICAL",
+  "risk_score": 81,
+  "executive_summary": "The Discretion compared 2 documents spanning 1959-04-13 to 1962-12-14 and assigned CRITICAL review priority. This is a heuristic triage result, not a determination of truth, fraud, or responsibility. It found 4 discrepancies (1 critical, 2 high, 1 redacted). The highest-priority difference is “Combined name and birth-date conflict” between Korean adoption request (fictional) and English child study summary (fictional). 1 field comparison was verified as consistent (including benign romanization and date-format variants).",
+  "model_status": {
+    "model_mode": "fallback",
+    "ocr_mode": "precomputed",
+    "ner_mode": "fallback",
+    "discrepancy_mode": "fallback",
+    "ner_model_path": null,
+    "discrepancy_model_path": null,
+    "device": "cpu",
+    "processing_ms": 4.37,
+    "layer_latency_ms": {
+      "ner_ms": 2.08,
+      "reconcile_ms": 2.14,
+      "total_ms": 4.37
     }
-   },
-   {
-    "doc_id": "example_en",
-    "title": "Overseas adoption summary (fictional)",
-    "doc_type": "CHILD_STUDY_REPORT",
-    "doc_date": "1984-06-01",
-    "order": 1,
-    "origin_state": "NOT_STATED",
-    "facts": {
-     "DOB": "May 1, 1984",
-     "PARENT_MOTHER": "recorded as unknown.",
-     "PARENT_FATHER": "recorded as unknown."
+  },
+  "timeline": {
+    "nodes": [
+      {
+        "doc_id": "example_ko",
+        "title": "Korean adoption request (fictional)",
+        "doc_type": "AGENCY_INTAKE",
+        "doc_date": "1959-04-13",
+        "order": 0,
+        "origin_state": "NOT_STATED",
+        "facts": {
+          "CHILD_NAME": "여주진",
+          "DOB": "단기 4291년 5월 8일",
+          "LOCATION": "충청북도 청주시",
+          "PARENT_MOTHER": "엄자봉",
+          "PARENT_FATHER": "여하서"
+        }
+      },
+      {
+        "doc_id": "example_en",
+        "title": "English child study summary (fictional)",
+        "doc_type": "CHILD_STUDY_REPORT",
+        "doc_date": "1962-12-14",
+        "order": 1,
+        "origin_state": "NOT_STATED",
+        "facts": {
+          "CHILD_NAME": "Woo Seonwoo",
+          "DOB": "3 November 1960",
+          "LOCATION": "Chongju",
+          "PARENT_MOTHER": "Yun-Kwang Son",
+          "PARENT_FATHER": "[REDACTED]",
+          "AGENCY_ID": "60-J-7918"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source_doc_id": "example_ko",
+        "target_doc_id": "example_en",
+        "edge_type": "PROVENANCE",
+        "days_elapsed": 1341,
+        "mutations": [
+          {
+            "field": "CHILD_NAME",
+            "fact_key": "CHILD_NAME",
+            "from_value": "여주진",
+            "to_value": "Woo Seonwoo",
+            "discrepancy_id": "D-001",
+            "severity": "CRITICAL",
+            "category": "MATERIAL_CONTRADICTION"
+          },
+          {
+            "field": "DOB",
+            "fact_key": "DOB",
+            "from_value": "단기 4291년 5월 8일",
+            "to_value": "3 November 1960",
+            "discrepancy_id": "D-002",
+            "severity": "HIGH",
+            "category": "MATERIAL_CONTRADICTION"
+          },
+          {
+            "field": "PARENT_NAME",
+            "fact_key": "PARENT_MOTHER",
+            "from_value": "엄자봉",
+            "to_value": "Yun-Kwang Son",
+            "discrepancy_id": "D-003",
+            "severity": "HIGH",
+            "category": "MATERIAL_CONTRADICTION"
+          },
+          {
+            "field": "PARENT_NAME",
+            "fact_key": "PARENT_FATHER",
+            "from_value": "여하서",
+            "to_value": "[REDACTED]",
+            "discrepancy_id": "D-004",
+            "severity": "REDACTED",
+            "category": "REDACTED_OR_MISSING"
+          }
+        ],
+        "narrative_assessment": {
+          "CONSISTENT": 0.003,
+          "CLERICAL_ERROR": 0.018,
+          "MATERIAL_CONTRADICTION": 0.97,
+          "REDACTED_OR_MISSING": 0.009
+        },
+        "narrative_label": "MATERIAL_CONTRADICTION"
+      }
+    ],
+    "state_transitions": []
+  },
+  "documents": [
+    {
+      "doc_id": "example_ko",
+      "title": "Korean adoption request (fictional)",
+      "doc_type": "AGENCY_INTAKE",
+      "doc_date": "1959-04-13",
+      "language": "ko",
+      "page_width": 2390,
+      "page_height": 1558,
+      "image_url": "/demo/korean-adoption-request.png",
+      "ocr_blocks": [
+        {
+          "id": "b000",
+          "text": "아동성명: 여주진",
+          "bbox": {
+            "x": 0.03488000000000001,
+            "y": 0.19309,
+            "w": 0.13899,
+            "h": 0.01904
+          },
+          "confidence": 0.99,
+          "block_type": "TEXT"
+        },
+        {
+          "id": "b001",
+          "text": "생년월일: 단기 4291년 5월 8일",
+          "bbox": {
+            "x": 0.13402999999999998,
+            "y": 0.19712,
+            "w": 0.19547,
+            "h": 0.01987
+          },
+          "confidence": 0.99,
+          "block_type": "TEXT"
+        },
+        {
+          "id": "b002",
+          "text": "출생지: 충청북도 청주시",
+          "bbox": {
+            "x": 0.02550999999999999,
+            "y": 0.21927,
+            "w": 0.18251,
+            "h": 0.02096
+          },
+          "confidence": 0.99,
+          "block_type": "TEXT"
+        },
+        {
+          "id": "b003",
+          "text": "친모: 엄자봉",
+          "bbox": {
+            "x": 0.17297,
+            "y": 0.39475,
+            "w": 0.13689,
+            "h": 0.01772
+          },
+          "confidence": 0.99,
+          "block_type": "TEXT"
+        },
+        {
+          "id": "b004",
+          "text": "친부: 여하서",
+          "bbox": {
+            "x": 0.03615,
+            "y": 0.39273,
+            "w": 0.13689,
+            "h": 0.01772
+          },
+          "confidence": 0.99,
+          "block_type": "TEXT"
+        }
+      ],
+      "entities": [
+        {
+          "id": "example_ko-e00",
+          "label": "CHILD_NAME",
+          "field": "CHILD_NAME",
+          "value": "여주진",
+          "normalized_value": "Yeo Jujin",
+          "confidence": 0.9108,
+          "bbox": {
+            "x": 0.12068505102040816,
+            "y": 0.19309,
+            "w": 0.05318494897959184,
+            "h": 0.01904
+          },
+          "block_id": "b000",
+          "source": "regex_fallback",
+          "role": null
+        },
+        {
+          "id": "example_ko-e01",
+          "label": "DOB",
+          "field": "DOB",
+          "value": "단기 4291년 5월 8일",
+          "normalized_value": "1958-05-08",
+          "confidence": 0.9108,
+          "bbox": {
+            "x": 0.19918666666666665,
+            "y": 0.19712,
+            "w": 0.13031333333333336,
+            "h": 0.01987
+          },
+          "block_id": "b001",
+          "source": "regex_fallback",
+          "role": null
+        },
+        {
+          "id": "example_ko-e02",
+          "label": "LOCATION",
+          "field": "LOCATION",
+          "value": "충청북도 청주시",
+          "normalized_value": "Cheongju, Chungcheongbuk-do",
+          "confidence": 0.9108,
+          "bbox": {
+            "x": 0.08830913978494623,
+            "y": 0.21927,
+            "w": 0.11971086021505378,
+            "h": 0.02096
+          },
+          "block_id": "b002",
+          "source": "regex_fallback",
+          "role": null
+        },
+        {
+          "id": "example_ko-e03",
+          "label": "PARENT_NAME",
+          "field": "PARENT_NAME",
+          "value": "엄자봉",
+          "normalized_value": "Eom Jabong",
+          "confidence": 0.9108,
+          "bbox": {
+            "x": 0.23953979452054797,
+            "y": 0.39475,
+            "w": 0.07032020547945207,
+            "h": 0.01772
+          },
+          "block_id": "b003",
+          "source": "regex_fallback",
+          "role": "mother"
+        },
+        {
+          "id": "example_ko-e04",
+          "label": "PARENT_NAME",
+          "field": "PARENT_NAME",
+          "value": "여하서",
+          "normalized_value": "Yeo Haseo",
+          "confidence": 0.9108,
+          "bbox": {
+            "x": 0.10271979452054796,
+            "y": 0.39273,
+            "w": 0.07032020547945207,
+            "h": 0.01772
+          },
+          "block_id": "b004",
+          "source": "regex_fallback",
+          "role": "father"
+        }
+      ],
+      "redaction_boxes": [],
+      "full_text": "아동성명: 여주진\n생년월일: 단기 4291년 5월 8일\n출생지: 충청북도 청주시\n친모: 엄자봉\n친부: 여하서"
+    },
+    {
+      "doc_id": "example_en",
+      "title": "English child study summary (fictional)",
+      "doc_type": "CHILD_STUDY_REPORT",
+      "doc_date": "1962-12-14",
+      "language": "en",
+      "page_width": 2978,
+      "page_height": 1368,
+      "image_url": "/demo/english-study-summary.png",
+      "ocr_blocks": [
+        {
+          "id": "b000",
+          "text": "Case No.: 60-J-7918",
+          "bbox": {
+            "x": 0.0,
+            "y": 0.24326,
+            "w": 0.09036,
+            "h": 0.01415
+          },
+          "confidence": 0.99,
+          "block_type": "TEXT"
+        },
+        {
+          "id": "b001",
+          "text": "Name of Child: Woo Seonwoo",
+          "bbox": {
+            "x": 0.0,
+            "y": 0.26896,
+            "w": 0.11685000000000001,
+            "h": 0.01495
+          },
+          "confidence": 0.99,
+          "block_type": "TEXT"
+        },
+        {
+          "id": "b002",
+          "text": "Date of Birth: 3 November 1960",
+          "bbox": {
+            "x": 0.09548,
+            "y": 0.26917,
+            "w": 0.17248,
+            "h": 0.01578
+          },
+          "confidence": 0.99,
+          "block_type": "TEXT"
+        },
+        {
+          "id": "b003",
+          "text": "Place of Birth: Chongju",
+          "bbox": {
+            "x": 0.0,
+            "y": 0.31812,
+            "w": 0.12686,
+            "h": 0.01849
+          },
+          "confidence": 0.99,
+          "block_type": "TEXT"
+        },
+        {
+          "id": "b004",
+          "text": "Birth Mother: Yun-Kwang Son",
+          "bbox": {
+            "x": 0.0,
+            "y": 0.55416,
+            "w": 0.14162,
+            "h": 0.01794
+          },
+          "confidence": 0.99,
+          "block_type": "TEXT"
+        },
+        {
+          "id": "b005",
+          "text": "Birth Father: [REDACTED]",
+          "bbox": {
+            "x": 0.0,
+            "y": 0.74711,
+            "w": 0.16753,
+            "h": 0.02545
+          },
+          "confidence": 0.99,
+          "block_type": "TEXT"
+        }
+      ],
+      "entities": [
+        {
+          "id": "example_en-e00",
+          "label": "AGENCY_ID",
+          "field": "AGENCY_ID",
+          "value": "60-J-7918",
+          "normalized_value": "60J7918",
+          "confidence": 0.9108,
+          "bbox": {
+            "x": 0.043526011560693634,
+            "y": 0.24326,
+            "w": 0.04683398843930636,
+            "h": 0.01415
+          },
+          "block_id": "b000",
+          "source": "regex_fallback",
+          "role": null
+        },
+        {
+          "id": "example_en-e01",
+          "label": "CHILD_NAME",
+          "field": "CHILD_NAME",
+          "value": "Woo Seonwoo",
+          "normalized_value": "Woo Seonwoo",
+          "confidence": 0.9108,
+          "bbox": {
+            "x": 0.06590625,
+            "y": 0.26896,
+            "w": 0.05094375000000001,
+            "h": 0.01495
+          },
+          "block_id": "b001",
+          "source": "regex_fallback",
+          "role": null
+        },
+        {
+          "id": "example_en-e02",
+          "label": "DOB",
+          "field": "DOB",
+          "value": "3 November 1960",
+          "normalized_value": "1960-11-03",
+          "confidence": 0.9108,
+          "bbox": {
+            "x": 0.17836,
+            "y": 0.26917,
+            "w": 0.08959999999999999,
+            "h": 0.01578
+          },
+          "block_id": "b002",
+          "source": "regex_fallback",
+          "role": null
+        },
+        {
+          "id": "example_en-e03",
+          "label": "LOCATION",
+          "field": "LOCATION",
+          "value": "Chongju",
+          "normalized_value": "Cheongju, Chungcheongbuk-do",
+          "confidence": 0.9108,
+          "bbox": {
+            "x": 0.08616905660377358,
+            "y": 0.31812,
+            "w": 0.04069094339622642,
+            "h": 0.01849
+          },
+          "block_id": "b003",
+          "source": "regex_fallback",
+          "role": null
+        },
+        {
+          "id": "example_en-e04",
+          "label": "PARENT_NAME",
+          "field": "PARENT_NAME",
+          "value": "Yun-Kwang Son",
+          "normalized_value": "Yun-Kwang Son",
+          "confidence": 0.9108,
+          "bbox": {
+            "x": 0.07192751793400287,
+            "y": 0.55416,
+            "w": 0.06969248206599712,
+            "h": 0.01794
+          },
+          "block_id": "b004",
+          "source": "regex_fallback",
+          "role": "mother"
+        },
+        {
+          "id": "example_en-e05",
+          "label": "REDACTED",
+          "field": "PARENT_NAME",
+          "value": "[REDACTED]",
+          "normalized_value": "REDACTED",
+          "confidence": 0.9108,
+          "bbox": {
+            "x": 0.09068137614678899,
+            "y": 0.74711,
+            "w": 0.07684862385321102,
+            "h": 0.02545
+          },
+          "block_id": "b005",
+          "source": "regex_fallback",
+          "role": "father"
+        }
+      ],
+      "redaction_boxes": [
+        {
+          "x": 0.09068137614678899,
+          "y": 0.74711,
+          "w": 0.07684862385321102,
+          "h": 0.02545
+        }
+      ],
+      "full_text": "Case No.: 60-J-7918\nName of Child: Woo Seonwoo\nDate of Birth: 3 November 1960\nPlace of Birth: Chongju\nBirth Mother: Yun-Kwang Son\nBirth Father: [REDACTED]"
     }
-   }
   ],
-  "edges": [
-   {
-    "source_doc_id": "example_ko",
-    "target_doc_id": "example_en",
-    "edge_type": "PROVENANCE",
-    "days_elapsed": 78,
-    "mutations": [
-     {
-      "field": "DOB",
-      "fact_key": "DOB",
-      "from_value": "1984년 3월 12일",
-      "to_value": "May 1, 1984",
-      "discrepancy_id": "D-001",
-      "severity": "HIGH",
-      "category": "MATERIAL_CONTRADICTION"
-     },
-     {
+  "discrepancies": [
+    {
+      "id": "D-001",
       "field": "CHILD_NAME",
       "fact_key": "CHILD_NAME",
-      "from_value": "김민수",
-      "to_value": "(not recorded)",
-      "discrepancy_id": "D-002",
+      "category": "MATERIAL_CONTRADICTION",
+      "severity": "CRITICAL",
+      "confidence": 0.94,
+      "ml_probabilities": {
+        "CONSISTENT": 0.0489,
+        "CLERICAL_ERROR": 0.2936,
+        "MATERIAL_CONTRADICTION": 0.5106,
+        "REDACTED_OR_MISSING": 0.1468
+      },
+      "phonetic_score": 0.4894,
+      "phonetic_class": "CONFLICT",
+      "pattern": "IDENTITY_CONFLICT",
+      "title": "Combined name and birth-date conflict",
+      "explanation": "Korean adoption request (fictional) (1959-04-13) identifies the child as “여주진”; English child study summary (fictional) (1962-12-14) names a different child, “Woo Seonwoo” (phonetic score 0.49 — not a romanization variant), AND the date of birth shifts by 910 days. A different name combined with a different birth date is the combined identity-conflict pattern documented by the TRC, where a child was sent abroad under another child's paperwork.",
+      "recommended_action": "Treat this as a priority case: request both children's complete files from the National Center for the Rights of the Child (NCRC, 아동권리보장원), and consider DNA-based family search rather than relying on the paperwork identity.",
+      "follow_up_question": "Is there a second child file under the name Woo Seonwoo? Why does English child study summary (fictional) carry the name Woo Seonwoo and a different date of birth for case (case no.)?",
+      "source_a": {
+        "doc_id": "example_ko",
+        "doc_title": "Korean adoption request (fictional)",
+        "value": "여주진",
+        "bbox": {
+          "x": 0.12068505102040816,
+          "y": 0.19309,
+          "w": 0.05318494897959184,
+          "h": 0.01904
+        },
+        "entity_id": "example_ko-e00"
+      },
+      "source_b": {
+        "doc_id": "example_en",
+        "doc_title": "English child study summary (fictional)",
+        "value": "Woo Seonwoo",
+        "bbox": {
+          "x": 0.06590625,
+          "y": 0.26896,
+          "w": 0.05094375000000001,
+          "h": 0.01495
+        },
+        "entity_id": "example_en-e01"
+      },
+      "is_consecutive": true,
+      "detector": "phonetic_matcher+date_rules"
+    },
+    {
+      "id": "D-002",
+      "field": "DOB",
+      "fact_key": "DOB",
+      "category": "MATERIAL_CONTRADICTION",
+      "severity": "HIGH",
+      "confidence": 0.97,
+      "ml_probabilities": {
+        "CONSISTENT": 0.003,
+        "CLERICAL_ERROR": 0.018,
+        "MATERIAL_CONTRADICTION": 0.97,
+        "REDACTED_OR_MISSING": 0.009
+      },
+      "phonetic_score": null,
+      "phonetic_class": null,
+      "pattern": "DOB_SHIFT",
+      "title": "Date of birth shifted by 2 year(s) and 6 month(s)",
+      "explanation": "Korean adoption request (fictional) (1959-04-13) records the date of birth as “단기 4291년 5월 8일” (1958-05-08); English child study summary (fictional) (1962-12-14) records “3 November 1960” (1960-11-03). A shift of 2 year(s) and 6 month(s) is larger than this prototype's clerical-error threshold and resembles documentary discrepancies discussed by the TRC. The software cannot determine the reason for the change.",
+      "recommended_action": "Request the original birth registration and hospital record from the National Center for the Rights of the Child (NCRC, 아동권리보장원); do not rely on the later date for birth-family searches or DNA-match age filters.",
+      "follow_up_question": "Why does English child study summary (fictional) give a date of birth 910 days later than Korean adoption request (fictional)? Which document was the source?",
+      "source_a": {
+        "doc_id": "example_ko",
+        "doc_title": "Korean adoption request (fictional)",
+        "value": "단기 4291년 5월 8일",
+        "bbox": {
+          "x": 0.19918666666666665,
+          "y": 0.19712,
+          "w": 0.13031333333333336,
+          "h": 0.01987
+        },
+        "entity_id": "example_ko-e01"
+      },
+      "source_b": {
+        "doc_id": "example_en",
+        "doc_title": "English child study summary (fictional)",
+        "value": "3 November 1960",
+        "bbox": {
+          "x": 0.17836,
+          "y": 0.26917,
+          "w": 0.08959999999999999,
+          "h": 0.01578
+        },
+        "entity_id": "example_en-e02"
+      },
+      "is_consecutive": true,
+      "detector": "date_rules"
+    },
+    {
+      "id": "D-003",
+      "field": "PARENT_NAME",
+      "fact_key": "PARENT_MOTHER",
+      "category": "MATERIAL_CONTRADICTION",
+      "severity": "HIGH",
+      "confidence": 0.8243,
+      "ml_probabilities": {
+        "CONSISTENT": 0.0351,
+        "CLERICAL_ERROR": 0.2108,
+        "MATERIAL_CONTRADICTION": 0.6486,
+        "REDACTED_OR_MISSING": 0.1054
+      },
+      "phonetic_score": 0.3514,
+      "phonetic_class": "CONFLICT",
+      "pattern": "NAME_CONFLICT",
+      "title": "Birth mother conflict",
+      "explanation": "“엄자봉” and “Yun-Kwang Son” are different names (phonetic score 0.35). 'Yun-Kwang Son' does not correspond to '엄자봉' (Eom Jabong). Surname similarity 0.23, given-name similarity 0.41 — these appear to be different names.",
+      "recommended_action": "Request the source records that establish the birth mother; check whether names were changed or substituted.",
+      "follow_up_question": "Why do Korean adoption request (fictional) and English child study summary (fictional) record different names for the birth mother?",
+      "source_a": {
+        "doc_id": "example_ko",
+        "doc_title": "Korean adoption request (fictional)",
+        "value": "엄자봉",
+        "bbox": {
+          "x": 0.23953979452054797,
+          "y": 0.39475,
+          "w": 0.07032020547945207,
+          "h": 0.01772
+        },
+        "entity_id": "example_ko-e03"
+      },
+      "source_b": {
+        "doc_id": "example_en",
+        "doc_title": "English child study summary (fictional)",
+        "value": "Yun-Kwang Son",
+        "bbox": {
+          "x": 0.07192751793400287,
+          "y": 0.55416,
+          "w": 0.06969248206599712,
+          "h": 0.01794
+        },
+        "entity_id": "example_en-e04"
+      },
+      "is_consecutive": true,
+      "detector": "phonetic_matcher"
+    },
+    {
+      "id": "D-004",
+      "field": "PARENT_NAME",
+      "fact_key": "PARENT_FATHER",
+      "category": "REDACTED_OR_MISSING",
       "severity": "REDACTED",
-      "category": "REDACTED_OR_MISSING"
-     }
-    ],
-    "narrative_assessment": {
-     "CONSISTENT": 0.0236,
-     "CLERICAL_ERROR": 0.1418,
-     "MATERIAL_CONTRADICTION": 0.7637,
-     "REDACTED_OR_MISSING": 0.0709
-    },
-    "narrative_label": "MATERIAL_CONTRADICTION"
-   }
+      "confidence": 0.9,
+      "ml_probabilities": {
+        "CONSISTENT": 0.015,
+        "CLERICAL_ERROR": 0.015,
+        "MATERIAL_CONTRADICTION": 0.07,
+        "REDACTED_OR_MISSING": 0.9
+      },
+      "phonetic_score": null,
+      "phonetic_class": null,
+      "pattern": "FIELD_REDACTED",
+      "title": "Birth father redacted in English child study summary (fictional)",
+      "explanation": "English child study summary (fictional) (1962-12-14) redacts the birth father, while Korean adoption request (fictional) (1959-04-13) records it “여하서”. The redacted value cannot be checked against the other record.",
+      "recommended_action": "Request the unredacted English child study summary (fictional) from the National Center for the Rights of the Child (NCRC, 아동권리보장원) and compare it with Korean adoption request (fictional).",
+      "follow_up_question": "What birth father is recorded under the redaction in English child study summary (fictional)?",
+      "source_a": {
+        "doc_id": "example_ko",
+        "doc_title": "Korean adoption request (fictional)",
+        "value": "여하서",
+        "bbox": {
+          "x": 0.10271979452054796,
+          "y": 0.39273,
+          "w": 0.07032020547945207,
+          "h": 0.01772
+        },
+        "entity_id": "example_ko-e04"
+      },
+      "source_b": {
+        "doc_id": "example_en",
+        "doc_title": "English child study summary (fictional)",
+        "value": "[REDACTED]",
+        "bbox": {
+          "x": 0.09068137614678899,
+          "y": 0.74711,
+          "w": 0.07684862385321102,
+          "h": 0.02545
+        },
+        "entity_id": "example_en-e05"
+      },
+      "is_consecutive": true,
+      "detector": "redaction_rules"
+    }
   ],
-  "state_transitions": []
- },
- "documents": [
-  {
-   "doc_id": "example_ko",
-   "title": "Korean intake record (fictional)",
-   "doc_type": "AGENCY_INTAKE",
-   "doc_date": "1984-03-15",
-   "language": "ko",
-   "page_width": 800,
-   "page_height": 1040,
-   "image_url": "/demo/korean.svg",
-   "ocr_blocks": [
+  "verified_matches": [
     {
-     "id": "b1",
-     "text": "아동 입소 기록",
-     "bbox": {
-      "x": 0.12,
-      "y": 0.154,
-      "w": 0.2113,
-      "h": 0.0325
-     },
-     "confidence": 0.97,
-     "block_type": "TEXT"
-    },
-    {
-     "id": "b2",
-     "text": "문서 작성일: 1984년 3월 15일",
-     "bbox": {
-      "x": 0.12,
-      "y": 0.2148,
-      "w": 0.2898,
-      "h": 0.0216
-     },
-     "confidence": 0.97,
-     "block_type": "TEXT"
-    },
-    {
-     "id": "b3",
-     "text": "아동 성명: 김민수",
-     "bbox": {
-      "x": 0.1325,
-      "y": 0.3077,
-      "w": 0.2416,
-      "h": 0.03
-     },
-     "confidence": 0.97,
-     "block_type": "TEXT"
-    },
-    {
-     "id": "b4",
-     "text": "생년월일: 1984년 3월 12일",
-     "bbox": {
-      "x": 0.1325,
-      "y": 0.4048,
-      "w": 0.3641,
-      "h": 0.03
-     },
-     "confidence": 0.97,
-     "block_type": "TEXT"
-    },
-    {
-     "id": "b5",
-     "text": "친생모: 확인됨 (가상 인물)",
-     "bbox": {
-      "x": 0.1325,
-      "y": 0.5854,
-      "w": 0.3421,
-      "h": 0.0276
-     },
-     "confidence": 0.97,
-     "block_type": "TEXT"
-    },
-    {
-     "id": "b6",
-     "text": "Fictional record • For demonstration only",
-     "bbox": {
-      "x": 0.12,
-      "y": 0.783,
-      "w": 0.4343,
-      "h": 0.0204
-     },
-     "confidence": 0.97,
-     "block_type": "TEXT"
-    },
-    {
-     "id": "b7",
-     "text": "가상 기록 · 실제 개인 정보가 아닙니다",
-     "bbox": {
-      "x": 0.12,
-      "y": 0.8167,
-      "w": 0.3496,
-      "h": 0.0204
-     },
-     "confidence": 0.97,
-     "block_type": "TEXT"
+      "id": "V-001",
+      "field": "LOCATION",
+      "fact_key": "LOCATION",
+      "category": "CONSISTENT",
+      "severity": "INFO",
+      "confidence": 0.9,
+      "ml_probabilities": {
+        "CONSISTENT": 0.9,
+        "CLERICAL_ERROR": 0.06,
+        "MATERIAL_CONTRADICTION": 0.015,
+        "REDACTED_OR_MISSING": 0.025
+      },
+      "phonetic_score": null,
+      "phonetic_class": null,
+      "pattern": "LOCATION_VARIANT",
+      "title": "Place of birth matches",
+      "explanation": "“충청북도 청주시” and “Chongju” refer to the same place (Cheongju, Chungcheongbuk-do).",
+      "recommended_action": "No action needed.",
+      "follow_up_question": "",
+      "source_a": {
+        "doc_id": "example_ko",
+        "doc_title": "Korean adoption request (fictional)",
+        "value": "충청북도 청주시",
+        "bbox": {
+          "x": 0.08830913978494623,
+          "y": 0.21927,
+          "w": 0.11971086021505378,
+          "h": 0.02096
+        },
+        "entity_id": "example_ko-e02"
+      },
+      "source_b": {
+        "doc_id": "example_en",
+        "doc_title": "English child study summary (fictional)",
+        "value": "Chongju",
+        "bbox": {
+          "x": 0.08616905660377358,
+          "y": 0.31812,
+          "w": 0.04069094339622642,
+          "h": 0.01849
+        },
+        "entity_id": "example_en-e03"
+      },
+      "is_consecutive": true,
+      "detector": "location_rules"
     }
-   ],
-   "entities": [
-    {
-     "id": "example_ko-e00",
-     "label": "CHILD_NAME",
-     "field": "CHILD_NAME",
-     "value": "김민수",
-     "normalized_value": "Gim Minsu",
-     "confidence": 0.8924,
-     "bbox": {
-      "x": 0.2852764705882353,
-      "y": 0.3077,
-      "w": 0.08882352941176472,
-      "h": 0.03
-     },
-     "block_id": "b3",
-     "source": "regex_fallback",
-     "role": null
-    },
-    {
-     "id": "example_ko-e01",
-     "label": "DOB",
-     "field": "DOB",
-     "value": "1984년 3월 12일",
-     "normalized_value": "1984-03-12",
-     "confidence": 0.8924,
-     "bbox": {
-      "x": 0.2699605304212168,
-      "y": 0.4048,
-      "w": 0.22663946957878311,
-      "h": 0.03
-     },
-     "block_id": "b4",
-     "source": "regex_fallback",
-     "role": null
-    }
-   ],
-   "redaction_boxes": [],
-   "full_text": "아동 입소 기록\n문서 작성일: 1984년 3월 15일\n아동 성명: 김민수\n생년월일: 1984년 3월 12일\n친생모: 확인됨 (가상 인물)\nFictional record • For demonstration only\n가상 기록 · 실제 개인 정보가 아닙니다"
-  },
-  {
-   "doc_id": "example_en",
-   "title": "Overseas adoption summary (fictional)",
-   "doc_type": "CHILD_STUDY_REPORT",
-   "doc_date": "1984-06-01",
-   "language": "en",
-   "page_width": 800,
-   "page_height": 1040,
-   "image_url": "/demo/english.svg",
-   "ocr_blocks": [
-    {
-     "id": "b1",
-     "text": "OVERSEAS ADOPTION SUMMARY",
-     "bbox": {
-      "x": 0.12,
-      "y": 0.154,
-      "w": 0.5468,
-      "h": 0.0325
-     },
-     "confidence": 0.97,
-     "block_type": "TEXT"
-    },
-    {
-     "id": "b2",
-     "text": "Document issued: June 1, 1984",
-     "bbox": {
-      "x": 0.12,
-      "y": 0.2148,
-      "w": 0.3249,
-      "h": 0.0216
-     },
-     "confidence": 0.97,
-     "block_type": "TEXT"
-    },
-    {
-     "id": "b3",
-     "text": "Child: Kim Min-soo",
-     "bbox": {
-      "x": 0.1325,
-      "y": 0.3077,
-      "w": 0.2925,
-      "h": 0.03
-     },
-     "confidence": 0.97,
-     "block_type": "TEXT"
-    },
-    {
-     "id": "b4",
-     "text": "Date of birth: May 1, 1984",
-     "bbox": {
-      "x": 0.1325,
-      "y": 0.4048,
-      "w": 0.395,
-      "h": 0.03
-     },
-     "confidence": 0.97,
-     "block_type": "TEXT"
-    },
-    {
-     "id": "b5",
-     "text": "Parents recorded as unknown.",
-     "bbox": {
-      "x": 0.1325,
-      "y": 0.5854,
-      "w": 0.4025,
-      "h": 0.0276
-     },
-     "confidence": 0.97,
-     "block_type": "TEXT"
-    },
-    {
-     "id": "b6",
-     "text": "Fictional record • For demonstration only",
-     "bbox": {
-      "x": 0.12,
-      "y": 0.783,
-      "w": 0.4343,
-      "h": 0.0204
-     },
-     "confidence": 0.97,
-     "block_type": "TEXT"
-    },
-    {
-     "id": "b7",
-     "text": "가상 기록 · 실제 개인 정보가 아닙니다",
-     "bbox": {
-      "x": 0.12,
-      "y": 0.8167,
-      "w": 0.3496,
-      "h": 0.0204
-     },
-     "confidence": 0.97,
-     "block_type": "TEXT"
-    }
-   ],
-   "entities": [
-    {
-     "id": "example_en-e00",
-     "label": "DOB",
-     "field": "DOB",
-     "value": "May 1, 1984",
-     "normalized_value": "1984-05-01",
-     "confidence": 0.8924,
-     "bbox": {
-      "x": 0.3506164901664145,
-      "y": 0.4048,
-      "w": 0.1768835098335855,
-      "h": 0.03
-     },
-     "block_id": "b4",
-     "source": "regex_fallback",
-     "role": null
-    },
-    {
-     "id": "example_en-e01",
-     "label": "PARENT_NAME",
-     "field": "PARENT_NAME",
-     "value": "recorded as unknown.",
-     "normalized_value": "UNKNOWN",
-     "confidence": 0.8924,
-     "bbox": {
-      "x": 0.24872688477951638,
-      "y": 0.5854,
-      "w": 0.28627311522048365,
-      "h": 0.0276
-     },
-     "block_id": "b5",
-     "source": "regex_fallback",
-     "role": "parents"
-    }
-   ],
-   "redaction_boxes": [],
-   "full_text": "OVERSEAS ADOPTION SUMMARY\nDocument issued: June 1, 1984\nChild: Kim Min-soo\nDate of birth: May 1, 1984\nParents recorded as unknown.\nFictional record • For demonstration only\n가상 기록 · 실제 개인 정보가 아닙니다"
+  ],
+  "privacy_attestation": {
+    "zero_disk_persistence": true,
+    "air_gapped_inference": true,
+    "third_party_api_calls": 0,
+    "files_processed_in_memory": 2,
+    "bytes_processed_in_memory": 0,
+    "buffers_released": true,
+    "processed_at": "2026-12-13T13:28:32+00:00",
+    "statement": "The Discretion does not intentionally write uploaded documents, extracted text, or reports to disk or a database. Application references to upload buffers are dropped after local processing, but Python memory reclamation is not secure erasure. The application makes no third-party AI API calls, and optional local model libraries are configured for offline use."
   }
- ],
- "discrepancies": [
-  {
-   "id": "D-001",
-   "field": "DOB",
-   "fact_key": "DOB",
-   "category": "MATERIAL_CONTRADICTION",
-   "severity": "HIGH",
-   "confidence": 0.7937,
-   "ml_probabilities": {
-    "CONSISTENT": 0.0236,
-    "CLERICAL_ERROR": 0.1418,
-    "MATERIAL_CONTRADICTION": 0.7637,
-    "REDACTED_OR_MISSING": 0.0709
-   },
-   "phonetic_score": null,
-   "phonetic_class": null,
-   "pattern": "DOB_SHIFT",
-   "title": "Date of birth shifted by 1 month(s) (50 days)",
-   "explanation": "Korean intake record (fictional) (1984-03-15) records the date of birth as “1984년 3월 12일” (1984-03-12); Overseas adoption summary (fictional) (1984-06-01) records “May 1, 1984” (1984-05-01). A shift of 1 month(s) (50 days) is larger than this prototype's clerical-error threshold and resembles documentary discrepancies discussed by the TRC. The software cannot determine the reason for the change.",
-   "recommended_action": "Request the original birth registration and hospital record from the National Center for the Rights of the Child (NCRC, 아동권리보장원); do not rely on the later date for birth-family searches or DNA-match age filters.",
-   "follow_up_question": "Why does Overseas adoption summary (fictional) give a date of birth 50 days later than Korean intake record (fictional)? Which document was the source?",
-   "source_a": {
-    "doc_id": "example_ko",
-    "doc_title": "Korean intake record (fictional)",
-    "value": "1984년 3월 12일",
-    "bbox": {
-     "x": 0.2699605304212168,
-     "y": 0.4048,
-     "w": 0.22663946957878311,
-     "h": 0.03
-    },
-    "entity_id": "example_ko-e01"
-   },
-   "source_b": {
-    "doc_id": "example_en",
-    "doc_title": "Overseas adoption summary (fictional)",
-    "value": "May 1, 1984",
-    "bbox": {
-     "x": 0.3506164901664145,
-     "y": 0.4048,
-     "w": 0.1768835098335855,
-     "h": 0.03
-    },
-    "entity_id": "example_en-e00"
-   },
-   "is_consecutive": true,
-   "detector": "date_rules"
-  },
-  {
-   "id": "D-002",
-   "field": "CHILD_NAME",
-   "fact_key": "CHILD_NAME",
-   "category": "REDACTED_OR_MISSING",
-   "severity": "REDACTED",
-   "confidence": 0.8,
-   "ml_probabilities": {
-    "CONSISTENT": 0.015,
-    "CLERICAL_ERROR": 0.015,
-    "MATERIAL_CONTRADICTION": 0.07,
-    "REDACTED_OR_MISSING": 0.9
-   },
-   "phonetic_score": null,
-   "phonetic_class": null,
-   "pattern": "FIELD_OMITTED",
-   "title": "Child's name omitted from Overseas adoption summary (fictional)",
-   "explanation": "Korean intake record (fictional) (1984-03-15) records the child's name as “김민수”, but Overseas adoption summary (fictional) (1984-06-01) does not record it at all. Omitting a field that the earlier paperwork contained can conceal a change.",
-   "recommended_action": "Ask the agency why the child's name was not carried over and request any intermediate documents.",
-   "follow_up_question": "Why does Overseas adoption summary (fictional) omit the child's name that appears in Korean intake record (fictional) (김민수)?",
-   "source_a": {
-    "doc_id": "example_ko",
-    "doc_title": "Korean intake record (fictional)",
-    "value": "김민수",
-    "bbox": {
-     "x": 0.2852764705882353,
-     "y": 0.3077,
-     "w": 0.08882352941176472,
-     "h": 0.03
-    },
-    "entity_id": "example_ko-e00"
-   },
-   "source_b": {
-    "doc_id": "example_en",
-    "doc_title": "Overseas adoption summary (fictional)",
-    "value": "(not recorded)",
-    "bbox": null,
-    "entity_id": null
-   },
-   "is_consecutive": true,
-   "detector": "redaction_rules"
-  }
- ],
- "verified_matches": [],
- "privacy_attestation": {
-  "zero_disk_persistence": true,
-  "air_gapped_inference": true,
-  "third_party_api_calls": 0,
-  "files_processed_in_memory": 2,
-  "bytes_processed_in_memory": 0,
-  "buffers_released": true,
-  "processed_at": "2026-12-13T08:15:17+00:00",
-  "statement": "RecordDiff does not intentionally write uploaded documents, extracted text, or reports to disk or a database. Application references to upload buffers are dropped after local processing, but Python memory reclamation is not secure erasure. The application makes no third-party AI API calls, and optional local model libraries are configured for offline use."
- }
 }

@@ -677,7 +677,7 @@ class Reconciler:
         span = f" spanning {min(dates).isoformat()} to {max(dates).isoformat()}" if len(dates) >= 2 else ""
         counts = {s: sum(1 for d in discs if d.severity == s) for s in ("CRITICAL", "HIGH", "MEDIUM", "REDACTED", "LOW")}
         parts = [
-            f"RecordDiff compared {len(ordered)} documents{span} and assigned {level} review priority. "
+            f"The Discretion compared {len(ordered)} documents{span} and assigned {level} review priority. "
             "This is a heuristic triage result, not a determination of truth, fraud, or responsibility."
         ]
         if discs:

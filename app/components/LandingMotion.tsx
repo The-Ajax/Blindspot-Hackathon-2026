@@ -47,7 +47,7 @@ const marks = [
 export function RecordRibbon() {
   const [paused, setPaused] = useState(false);
   return (
-    <section className="record-ribbon" aria-label="RecordDiff features">
+    <section className="record-ribbon" aria-label="The Discretion features">
       <div className="landing-container ribbon-heading">
         <p>A little clarity, at every step.</p>
         <button

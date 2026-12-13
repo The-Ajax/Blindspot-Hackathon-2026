@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "description": "RecordDiff demo cases. All people, agencies and case numbers are fictional. OCR blocks are precomputed (normalized to a 1000x1414 page) so demo mode works without PaddleOCR or scan images.",
+  "description": "The Discretion demo cases. All people, agencies and case numbers are fictional. OCR blocks are precomputed (normalized to a 1000x1414 page) so demo mode works without PaddleOCR or scan images.",
   "cases": [
     {
       "case_id": "case1_orphan_creation",
