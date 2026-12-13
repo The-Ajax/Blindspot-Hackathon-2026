@@ -1,0 +1,1245 @@
+{
+  "version": "1.0",
+  "description": "RecordDiff demo cases. All people, agencies and case numbers are fictional. OCR blocks are precomputed (normalized to a 1000x1414 page) so demo mode works without PaddleOCR or scan images.",
+  "cases": [
+    {
+      "case_id": "case1_orphan_creation",
+      "title": "Case 1 · Origin-Status Change & DOB Shift",
+      "subtitle": "Korean intake card names the birth mother; the English report calls the child an abandoned foundling",
+      "scenario": "A 1978 Korean agency intake card records that an unwed mother, 이순자, relinquished her son 김민수 (born 1977-11-03 in Daegu). Three months later the English Child Study Report sent to the adoptive family describes the same case number as a foundling discovered at a Busan police box with unknown parents and an 'estimated' birth date of 1978-01-15.",
+      "expected_risk_level": "CRITICAL",
+      "documents": [
+        {
+          "doc_id": "case1_doc_a",
+          "title": "입양아동카드 (Agency Intake Card)",
+          "doc_type": "AGENCY_INTAKE",
+          "doc_date": "1978-03-14",
+          "language": "ko",
+          "image_url": "/demo/case1_doc_a.png",
+          "page_width": 1000,
+          "page_height": 1414,
+          "ocr_blocks": [
+            {
+              "id": "b000",
+              "text": "입양아동카드",
+              "bbox": {
+                "x": 0.3669,
+                "y": 0.065,
+                "w": 0.2661,
+                "h": 0.032
+              },
+              "confidence": 0.98,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b001",
+              "text": "한성아동복지회",
+              "bbox": {
+                "x": 0.4078,
+                "y": 0.112,
+                "w": 0.1843,
+                "h": 0.019
+              },
+              "confidence": 0.98,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b002",
+              "text": "관리번호",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.185,
+                "w": 0.1136,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b003",
+              "text": "K-78-0412",
+              "bbox": {
+                "x": 0.32,
+                "y": 0.185,
+                "w": 0.1588,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b004",
+              "text": "아동성명",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.235,
+                "w": 0.1136,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b005",
+              "text": "김민수",
+              "bbox": {
+                "x": 0.32,
+                "y": 0.235,
+                "w": 0.0852,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b006",
+              "text": "성별",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.285,
+                "w": 0.0568,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b007",
+              "text": "남",
+              "bbox": {
+                "x": 0.32,
+                "y": 0.285,
+                "w": 0.0284,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b008",
+              "text": "생년월일",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.335,
+                "w": 0.1136,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b009",
+              "text": "1977년 11월 3일",
+              "bbox": {
+                "x": 0.32,
+                "y": 0.335,
+                "w": 0.2325,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b010",
+              "text": "출생지",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.385,
+                "w": 0.0852,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b011",
+              "text": "대구시 중구",
+              "bbox": {
+                "x": 0.32,
+                "y": 0.385,
+                "w": 0.1507,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b012",
+              "text": "출생병원",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.435,
+                "w": 0.1136,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b013",
+              "text": "대구 동산병원",
+              "bbox": {
+                "x": 0.32,
+                "y": 0.435,
+                "w": 0.1791,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b014",
+              "text": "친모",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.485,
+                "w": 0.0568,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b015",
+              "text": "이순자",
+              "bbox": {
+                "x": 0.32,
+                "y": 0.485,
+                "w": 0.0852,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b016",
+              "text": "입양경위",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.535,
+                "w": 0.1136,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b017",
+              "text": "미혼모인 친모 이순자가 출산 후",
+              "bbox": {
+                "x": 0.32,
+                "y": 0.535,
+                "w": 0.4041,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b018",
+              "text": "경제적 사정으로 입양을 의뢰함",
+              "bbox": {
+                "x": 0.32,
+                "y": 0.565,
+                "w": 0.3954,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b019",
+              "text": "접수일",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.63,
+                "w": 0.0852,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b020",
+              "text": "1978년 3월 14일",
+              "bbox": {
+                "x": 0.32,
+                "y": 0.63,
+                "w": 0.2325,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b021",
+              "text": "담당자",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.68,
+                "w": 0.0852,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b022",
+              "text": "최명숙 ㊞",
+              "bbox": {
+                "x": 0.32,
+                "y": 0.68,
+                "w": 0.1223,
+                "h": 0.0205
+              },
+              "confidence": 0.91,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b023",
+              "text": "위 아동의 입양을 의뢰합니다.",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.78,
+                "w": 0.3815,
+                "h": 0.0205
+              },
+              "confidence": 0.95,
+              "block_type": "TEXT"
+            }
+          ]
+        },
+        {
+          "doc_id": "case1_doc_b",
+          "title": "Child Study Report",
+          "doc_type": "CHILD_STUDY_REPORT",
+          "doc_date": "1978-06-02",
+          "language": "en",
+          "image_url": "/demo/case1_doc_b.png",
+          "page_width": 1000,
+          "page_height": 1414,
+          "ocr_blocks": [
+            {
+              "id": "b000",
+              "text": "CHILD STUDY REPORT",
+              "bbox": {
+                "x": 0.2548,
+                "y": 0.065,
+                "w": 0.4905,
+                "h": 0.032
+              },
+              "confidence": 0.98,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b001",
+              "text": "Hanseong Child Welfare Society, Seoul, Korea",
+              "bbox": {
+                "x": 0.2066,
+                "y": 0.112,
+                "w": 0.5868,
+                "h": 0.019
+              },
+              "confidence": 0.98,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b002",
+              "text": "Case No.: K-78-0412",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.18,
+                "w": 0.3003,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b003",
+              "text": "Name: Min Soo Kim",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.225,
+                "w": 0.2452,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b004",
+              "text": "Sex: Male",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.27,
+                "w": 0.1328,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b005",
+              "text": "Date of Birth: January 15, 1978 (estimated)",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.315,
+                "w": 0.625,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b006",
+              "text": "Place of Birth: Unknown; found in Busan",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.36,
+                "w": 0.5467,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b007",
+              "text": "Parents: Unknown",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.405,
+                "w": 0.2342,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b008",
+              "text": "Background: Child was found abandoned near the",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.45,
+                "w": 0.64,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b009",
+              "text": "Bujeon-dong police box in Busan and brought to",
+              "bbox": {
+                "x": 0.2722,
+                "y": 0.48,
+                "w": 0.6342,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b010",
+              "text": "the agency. No information on birth parents.",
+              "bbox": {
+                "x": 0.2722,
+                "y": 0.51,
+                "w": 0.607,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b011",
+              "text": "Health: Good general health; mild anemia treated.",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.57,
+                "w": 0.6835,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b012",
+              "text": "Date of Report: June 2, 1978",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.615,
+                "w": 0.4093,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b013",
+              "text": "Social Worker: M. S. Choi",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.7,
+                "w": 0.3594,
+                "h": 0.0205
+              },
+              "confidence": 0.93,
+              "block_type": "TEXT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "case2_identity_substitution",
+      "title": "Case 2 · Combined Identity Conflict",
+      "subtitle": "Same agency file number, but a different child's name, birth date and birthplace",
+      "scenario": "A 1975 Korean intake card for case 75-C-1187 describes 박지영 (born 1973-08-21 in Gwangju), relinquished by her father after her parents' divorce. The Certificate of Adoption issued under the SAME file number names 'Eun-hee Chung', born 1972-04-02 in Seoul, an 'abandoned orphan' with unknown parents.",
+      "expected_risk_level": "CRITICAL",
+      "documents": [
+        {
+          "doc_id": "case2_doc_a",
+          "title": "입양아동카드 (Agency Intake Card)",
+          "doc_type": "AGENCY_INTAKE",
+          "doc_date": "1975-02-10",
+          "language": "ko",
+          "image_url": "/demo/case2_doc_a.png",
+          "page_width": 1000,
+          "page_height": 1414,
+          "ocr_blocks": [
+            {
+              "id": "b000",
+              "text": "입양아동카드",
+              "bbox": {
+                "x": 0.3669,
+                "y": 0.065,
+                "w": 0.2661,
+                "h": 0.032
+              },
+              "confidence": 0.98,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b001",
+              "text": "한성아동복지회",
+              "bbox": {
+                "x": 0.4078,
+                "y": 0.112,
+                "w": 0.1843,
+                "h": 0.019
+              },
+              "confidence": 0.98,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b002",
+              "text": "관리번호: 75-C-1187",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.185,
+                "w": 0.2957,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b003",
+              "text": "아동성명: 박지영",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.235,
+                "w": 0.222,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b004",
+              "text": "성별: 여",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.285,
+                "w": 0.1084,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b005",
+              "text": "생년월일: 1973년 8월 21일",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.335,
+                "w": 0.3693,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b006",
+              "text": "출생지: 광주시 동구",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.385,
+                "w": 0.2591,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b007",
+              "text": "친부: 박성호",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.435,
+                "w": 0.1652,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b008",
+              "text": "친모: 최영희",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.485,
+                "w": 0.1652,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b009",
+              "text": "입양경위: 부모의 이혼으로 친부 박성호가",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.535,
+                "w": 0.5322,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b010",
+              "text": "입양을 의뢰함",
+              "bbox": {
+                "x": 0.2368,
+                "y": 0.565,
+                "w": 0.1791,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b011",
+              "text": "접수일: 1975년 2월 10일",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.63,
+                "w": 0.3409,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b012",
+              "text": "담당자: 윤정애 ㊞",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.68,
+                "w": 0.2307,
+                "h": 0.0205
+              },
+              "confidence": 0.92,
+              "block_type": "TEXT"
+            }
+          ]
+        },
+        {
+          "doc_id": "case2_doc_b",
+          "title": "Certificate of Adoption",
+          "doc_type": "CERTIFICATE_OF_ADOPTION",
+          "doc_date": "1975-09-30",
+          "language": "en",
+          "image_url": "/demo/case2_doc_b.png",
+          "page_width": 1000,
+          "page_height": 1414,
+          "ocr_blocks": [
+            {
+              "id": "b000",
+              "text": "CERTIFICATE OF ADOPTION",
+              "bbox": {
+                "x": 0.1824,
+                "y": 0.07,
+                "w": 0.6353,
+                "h": 0.032
+              },
+              "confidence": 0.98,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b001",
+              "text": "Hanseong Child Welfare Society, Seoul, Korea",
+              "bbox": {
+                "x": 0.2066,
+                "y": 0.117,
+                "w": 0.5868,
+                "h": 0.019
+              },
+              "confidence": 0.98,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b002",
+              "text": "This is to certify that the child named below has been",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.18,
+                "w": 0.7287,
+                "h": 0.0205
+              },
+              "confidence": 0.96,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b003",
+              "text": "placed for intercountry adoption.",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.21,
+                "w": 0.4609,
+                "h": 0.0205
+              },
+              "confidence": 0.96,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b004",
+              "text": "Name of Child: Eun-hee Chung",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.275,
+                "w": 0.3989,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b005",
+              "text": "Date of Birth: April 2, 1972",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.32,
+                "w": 0.4093,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b006",
+              "text": "Place of Birth: Seoul, Korea",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.365,
+                "w": 0.3989,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b007",
+              "text": "Birth Father: Unknown",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.41,
+                "w": 0.3049,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b008",
+              "text": "Birth Mother: Unknown",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.455,
+                "w": 0.3049,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b009",
+              "text": "Status: Abandoned orphan, no known relatives",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.5,
+                "w": 0.6168,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b010",
+              "text": "Agency File No.: 75-C-1187",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.545,
+                "w": 0.4,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b011",
+              "text": "Date of Issue: September 30, 1975",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.59,
+                "w": 0.4858,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b012",
+              "text": "Director, Hanseong Child Welfare Society",
+              "bbox": {
+                "x": 0.5,
+                "y": 0.72,
+                "w": 0.4784,
+                "h": 0.017
+              },
+              "confidence": 0.94,
+              "block_type": "TEXT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "case3_redacted_romanization",
+      "title": "Case 3 · Heavy Redaction + Benign Romanization",
+      "subtitle": "Parents blacked out on both records; 'RHEE, Eun Jeong' is a valid spelling of 이은정",
+      "scenario": "A 1981 family-registry extract (호적등본) for 이은정 has the parents and report details blacked out. The English Child Study Report spells her name 'RHEE, Eun Jeong' (a legitimate romanization), writes the birth date in US format with month and day swapped, and redacts the parents and background.",
+      "expected_risk_level": "MODERATE",
+      "documents": [
+        {
+          "doc_id": "case3_doc_a",
+          "title": "호적등본 (Family Registry Extract)",
+          "doc_type": "FAMILY_REGISTRY",
+          "doc_date": "1981-07-02",
+          "language": "ko",
+          "image_url": "/demo/case3_doc_a.png",
+          "page_width": 1000,
+          "page_height": 1414,
+          "ocr_blocks": [
+            {
+              "id": "b000",
+              "text": "호적등본",
+              "bbox": {
+                "x": 0.4113,
+                "y": 0.065,
+                "w": 0.1774,
+                "h": 0.032
+              },
+              "confidence": 0.98,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b001",
+              "text": "본적",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.16,
+                "w": 0.0568,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b002",
+              "text": "경기도 수원시",
+              "bbox": {
+                "x": 0.3,
+                "y": 0.16,
+                "w": 0.1791,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b003",
+              "text": "호주",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.215,
+                "w": 0.0568,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b004",
+              "text": "[REDACTED REGION]",
+              "bbox": {
+                "x": 0.3,
+                "y": 0.213,
+                "w": 0.16,
+                "h": 0.0205
+              },
+              "confidence": 0.9,
+              "block_type": "REDACTED_REGION"
+            },
+            {
+              "id": "b005",
+              "text": "부",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.27,
+                "w": 0.0284,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b006",
+              "text": "[REDACTED REGION]",
+              "bbox": {
+                "x": 0.3,
+                "y": 0.268,
+                "w": 0.16,
+                "h": 0.0205
+              },
+              "confidence": 0.9,
+              "block_type": "REDACTED_REGION"
+            },
+            {
+              "id": "b007",
+              "text": "모",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.325,
+                "w": 0.0284,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b008",
+              "text": "[REDACTED REGION]",
+              "bbox": {
+                "x": 0.3,
+                "y": 0.323,
+                "w": 0.16,
+                "h": 0.0205
+              },
+              "confidence": 0.9,
+              "block_type": "REDACTED_REGION"
+            },
+            {
+              "id": "b009",
+              "text": "성명",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.38,
+                "w": 0.0568,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b010",
+              "text": "이은정",
+              "bbox": {
+                "x": 0.3,
+                "y": 0.38,
+                "w": 0.0852,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b011",
+              "text": "출생",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.435,
+                "w": 0.0568,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b012",
+              "text": "1980년 4월 9일",
+              "bbox": {
+                "x": 0.3,
+                "y": 0.435,
+                "w": 0.2139,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b013",
+              "text": "신고사항",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.49,
+                "w": 0.1136,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b014",
+              "text": "[REDACTED REGION]",
+              "bbox": {
+                "x": 0.3,
+                "y": 0.486,
+                "w": 0.48,
+                "h": 0.028
+              },
+              "confidence": 0.9,
+              "block_type": "REDACTED_REGION"
+            },
+            {
+              "id": "b015",
+              "text": "비고",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.545,
+                "w": 0.0568,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b016",
+              "text": "미상",
+              "bbox": {
+                "x": 0.3,
+                "y": 0.545,
+                "w": 0.0568,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b017",
+              "text": "위 등본은 호적의 원본과 틀림없음을 증명합니다.",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.64,
+                "w": 0.6261,
+                "h": 0.0205
+              },
+              "confidence": 0.95,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b018",
+              "text": "발급일 1981년 7월 2일",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.69,
+                "w": 0.3078,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            }
+          ]
+        },
+        {
+          "doc_id": "case3_doc_b",
+          "title": "Child Study Report",
+          "doc_type": "CHILD_STUDY_REPORT",
+          "doc_date": "1981-09-15",
+          "language": "en",
+          "image_url": "/demo/case3_doc_b.png",
+          "page_width": 1000,
+          "page_height": 1414,
+          "ocr_blocks": [
+            {
+              "id": "b000",
+              "text": "CHILD STUDY REPORT",
+              "bbox": {
+                "x": 0.2548,
+                "y": 0.065,
+                "w": 0.4905,
+                "h": 0.032
+              },
+              "confidence": 0.98,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b001",
+              "text": "Hanseong Child Welfare Society, Seoul, Korea",
+              "bbox": {
+                "x": 0.2066,
+                "y": 0.112,
+                "w": 0.5868,
+                "h": 0.019
+              },
+              "confidence": 0.98,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b002",
+              "text": "Case No.: 81-S-0333",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.18,
+                "w": 0.3003,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b003",
+              "text": "Name: RHEE, Eun Jeong",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.225,
+                "w": 0.3154,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b004",
+              "text": "Sex: Female",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.27,
+                "w": 0.1617,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b005",
+              "text": "Date of Birth: 09/04/1980",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.315,
+                "w": 0.3855,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b006",
+              "text": "Place of Birth: Suwon, Kyonggi-do",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.36,
+                "w": 0.4713,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b007",
+              "text": "Birth Mother: [REDACTED]",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.405,
+                "w": 0.3768,
+                "h": 0.0205
+              },
+              "confidence": 0.95,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b008",
+              "text": "Birth Father: [REDACTED]",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.45,
+                "w": 0.3768,
+                "h": 0.0205
+              },
+              "confidence": 0.95,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b009",
+              "text": "Background: [REDACTED] Details withheld per agency policy.",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.495,
+                "w": 0.8464,
+                "h": 0.0205
+              },
+              "confidence": 0.95,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b010",
+              "text": "Health: Healthy, alert infant.",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.555,
+                "w": 0.4255,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            },
+            {
+              "id": "b011",
+              "text": "Date of Report: September 15, 1981",
+              "bbox": {
+                "x": 0.1,
+                "y": 0.6,
+                "w": 0.5003,
+                "h": 0.0205
+              },
+              "confidence": 0.97,
+              "block_type": "TEXT"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

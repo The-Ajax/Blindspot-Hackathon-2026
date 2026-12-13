@@ -1,8 +1,17 @@
+# FastAPI application and configuration
 fastapi>=0.115,<1.0
 uvicorn[standard]>=0.34,<1.0
 pydantic>=2.10,<3.0
 python-multipart>=0.0.20,<1.0
-PyMuPDF>=1.25,<2.0
 python-dotenv>=1.0,<2.0
+
+# Lightweight deterministic pipeline (no OCR or neural-model runtime)
+numpy>=1.24
+pillow>=10.0
+rapidfuzz>=3.6
+metaphone>=0.6
+networkx>=3.2
+
+# Tests
 pytest>=8.3,<10.0
 httpx>=0.28,<1.0

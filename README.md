@@ -1,17 +1,16 @@
 # RecordDiff
 
-RecordDiff is a Blind Spot 2026 prototype for comparing structured information in
-Korean and English adoption records. It highlights matched, contradictory, missing,
-and uncertain information while retaining the source text supplied for each field.
+RecordDiff is a FastAPI/Uvicorn prototype for evidence-linked comparison of Korean and English
+adoption records. It combines deterministic normalization, Korean-name phonetic comparison,
+optional local OCR and local model adapters, and a provenance-oriented reconciliation report.
 
-The current extraction endpoint is deliberately a **mock**: after validating an
-uploaded PDF, it returns stable fictional values and does not inspect the document's
-contents. This lets the frontend integrate against a working contract while OCR and
-field extraction are developed separately.
+RecordDiff identifies differences that deserve human review. It does **not** determine which
+document is true, prove fraud, identify relatives, or establish legal responsibility.
 
-## Run locally
+## Quick start: lightweight mode
 
-Python 3.11 or newer is required.
+The lightweight installation runs synthetic demos and accepts precomputed OCR blocks. It does not
+install PaddleOCR, PyTorch, or model weights.
 
 ```bash
 python3 -m venv .venv
@@ -21,73 +20,94 @@ cp .env.example .env
 python3 -m uvicorn backend.app.main:app --reload
 ```
 
-The API is available at `http://127.0.0.1:8000`, with interactive documentation at
-`http://127.0.0.1:8000/docs`.
+Open:
 
-Run all tests from the repository root:
+- Swagger UI: `http://127.0.0.1:8000/docs`
+- Health: `http://127.0.0.1:8000/api/health`
+- Demo list: `http://127.0.0.1:8000/api/demo`
+
+Run tests:
 
 ```bash
 python3 -m pytest -q
 ```
 
-## API
+## Endpoints
 
-### Health check
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/api/health` | Reports API, OCR, extraction, classifier, privacy, and demo status. |
+| `GET` | `/api/demo` | Lists checked-in fictional demo cases. |
+| `GET` | `/api/demo/{case_id}` | Reconciles a fictional case using precomputed OCR blocks. |
+| `POST` | `/api/reconcile/blocks` | Reconciles JSON documents whose OCR blocks were produced elsewhere. |
+| `POST` | `/api/reconcile` | Validates, OCRs, and reconciles 2–8 image scans; requires optional OCR dependencies. |
+
+`POST /api/reconcile` accepts multipart form data:
+
+- `files`: repeated PNG, JPEG, TIFF, or WEBP files.
+- `metadata`: a JSON list with one `{title, doc_type, doc_date}` object per file.
+- `case_title`: optional display title.
+
+The default limit is eight 15 MB images. Accepted multipart bodies stay below the configured
+in-memory spool threshold, and the application does not intentionally persist uploads.
+
+## Optional live OCR and local models
+
+The pinned PaddleOCR stack supports Python 3.10–3.12. Use one of those versions for the full
+installation:
 
 ```bash
-curl http://127.0.0.1:8000/health
+python3 -m pip install -r requirements.txt
+python3 -m pip install -r backend/requirements-ml.txt
 ```
 
-### Validate a PDF and return fictional extraction data
+Place optional model weights under:
 
-```bash
-curl -X POST http://127.0.0.1:8000/api/documents/extract \
-  -F 'language=ko' \
-  -F 'file=@fictional-korean-record.pdf;type=application/pdf'
+```text
+models/
+├── xlmr_adoption_ner/
+└── xlmr_discrepancy_clf/
 ```
 
-Uploads must be readable, unencrypted PDFs. The default limits are 10 MB and 10
-pages; `MAX_UPLOAD_BYTES` and `MAX_PDF_PAGES` can override them. Files are processed
-in memory and are not persisted.
+Without weights, the NER and discrepancy components use deterministic fallbacks. The health
+endpoint reports which mode is active; the API never silently presents fallback output as custom
+model output.
 
-### Compare reviewed fields
+## Architecture
 
-`POST /api/compare` accepts exactly two extracted documents: one with `language`
-`ko` and one with `language` `en`. The MVP deterministically supports:
+```text
+backend/app/
+├── main.py                 # application factory and middleware/router wiring
+├── config.py               # immutable environment-backed settings
+├── runtime.py              # long-lived engines and demo loading
+├── privacy.py              # bounded multipart and no-cache response policy
+├── schemas.py              # strict Pydantic API contract
+├── routers/                # HTTP-only request/response handling
+├── services/               # orchestration across the domain layers
+└── core/
+    ├── ocr.py              # image decoding, OCR, redaction-region detection
+    ├── normalizers.py      # bilingual keys, dates, places, statuses
+    ├── phonetic_matcher.py # Hangul/Latin name comparison
+    ├── ner_extractor.py    # model adapter plus deterministic extraction fallback
+    ├── discrepancy_model.py# model adapter plus deterministic pair fallback
+    └── reconciler.py       # timeline, field comparisons, findings, report assembly
+```
 
-- `birth_date`
-- `admission_date`
-- `case_number`
-- `sex`
+See [Backend Guide](docs/BACKEND_GUIDE.md) for a code walkthrough and
+[Build From Scratch](docs/BUILD_FROM_SCRATCH.md) for the learning sequence.
 
-The comparison response preserves submitted values, original text, page references,
-bounding boxes, and correction flags. A contradiction means only that two recorded
-values differ; it does not establish which record is truthful.
+## Privacy and interpretation
 
-Synthetic example payloads are available in `data/synthetic/`.
-
-## Architecture and AI integration
-
-HTTP routes live in `backend/app/routers`, while extraction and comparison logic live
-in `backend/app/services`. The replacement OCR/AI pipeline should implement the
-existing `extract_document(content, filename, language)` interface so the public API
-does not change. Unsupported future fields are retained as uncertain evidence rather
-than silently discarded.
-
-## Privacy and limitations
-
-- Use only fictional documents for this public prototype.
-- Uploaded files are not stored, but this is a local hackathon demo rather than a
-  production system for sensitive records.
-- No OCR, identity verification, relative identification, fraud detection, or truth
-  determination is currently performed.
-- Do not add real adoption records, source quotations, or API keys to this repository.
-- Sending records to an external AI service is outside the MVP and would require
-  explicit user consent and a separate privacy review.
+- Uploaded bytes are processed locally and are not intentionally written to disk or a database.
+- Dropping Python references is not secure memory erasure; the API states this honestly.
+- Optional model libraries are configured for offline operation, and application code makes no
+  third-party AI API calls.
+- Review-priority levels and scores are deterministic triage heuristics, not validated
+  probabilities and not findings of wrongdoing.
+- Only fictional records belong in this public repository.
 
 ## AI-use disclosure
 
-OpenAI Codex was used to help plan and implement the initial backend structure,
-validation, deterministic comparison logic, documentation, fixtures, and tests.
-Team members remain responsible for reviewing the code and accurately representing
-the prototype's capabilities. No pre-hackathon application code was reused.
+OpenAI Codex assisted with planning, implementation, review, refactoring, documentation, and
+tests. The team remains responsible for understanding the code, validating behavior, documenting
+limitations, and accurately representing results.

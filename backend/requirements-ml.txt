@@ -1,0 +1,9 @@
+# Install only on Python 3.10-3.12 when live OCR and local XLM-R models are needed.
+# Install the root requirements first.
+paddlepaddle==2.6.2
+paddleocr==2.8.1
+numpy>=1.24,<2.0
+opencv-python-headless>=4.8
+torch>=2.1
+transformers>=4.40,<5
+sentencepiece>=0.1.99
