@@ -1,14 +1,3 @@
-"""
-Layer 4A — Cross-lingual 4-class discrepancy classifier.
-
-Primary path : fine-tuned ``xlm-roberta-base`` sequence-pair classifier (models/xlmr_discrepancy_clf)
-               trained on Korean ↔ English claim pairs, returning calibrated softmax probabilities:
-               CONSISTENT / CLERICAL_ERROR / MATERIAL_CONTRADICTION / REDACTED_OR_MISSING.
-Fallback path: deterministic *semantic* rules built on the same normalizers the reconciler uses
-               (date arithmetic, phonetic name matching, bilingual city table, origin-state
-               transitions, redaction markers). Produces pseudo-probabilities so the UI contract
-               is identical in both modes.
-"""
 from __future__ import annotations
 
 import logging
@@ -42,13 +31,12 @@ class DiscrepancyPrediction:
     label: str
     confidence: float
     probabilities: Dict[str, float]
-    mode: str                       # custom_weights | fallback
+    mode: str
     rationale: str = ""
     extras: Dict[str, float] = field(default_factory=dict)
 
 
 def pseudo_probabilities(label: str, confidence: float) -> Dict[str, float]:
-    """Spread the residual mass so that neighbouring classes get more than distant ones."""
     confidence = max(0.25, min(0.99, confidence))
     neighbours = {
         "CONSISTENT": {"CLERICAL_ERROR": 0.6, "MATERIAL_CONTRADICTION": 0.15, "REDACTED_OR_MISSING": 0.25},
@@ -63,9 +51,6 @@ def pseudo_probabilities(label: str, confidence: float) -> Dict[str, float]:
     return {k: probs[k] for k in LABELS}
 
 
-# ---------------------------------------------------------------------------------------------
-# Deterministic semantic fallback
-# ---------------------------------------------------------------------------------------------
 def _split_claims(text: str) -> List[str]:
     parts = re.split(r"\s+/\s+|;\s+(?=[A-Z가-힣][^:]{0,30}:)", text)
     return [p.strip() for p in parts if p.strip()]
@@ -84,7 +69,6 @@ def _parse_claim(text: str) -> Tuple[Optional[str], Optional[str], str]:
 
 
 def compare_values(field_name: Optional[str], a: str, b: str, lang_a_ko: bool = False, lang_b_ko: bool = False) -> Tuple[str, float, str]:
-    """Rule decision for a single field. Returns (label, confidence, rationale)."""
     sa, sb = value_status(a), value_status(b)
     if sa != "PRESENT" or sb != "PRESENT":
         other = b if sa != "PRESENT" else a
@@ -176,9 +160,6 @@ def semantic_fallback(text_a: str, text_b: str, field_hint: Optional[str] = None
     return DiscrepancyPrediction(label, round(conf, 4), pseudo_probabilities(label, conf), "fallback", why)
 
 
-# ---------------------------------------------------------------------------------------------
-# Fine-tuned model
-# ---------------------------------------------------------------------------------------------
 class _PairModel:
     def __init__(self, model_dir: Path) -> None:
         import torch
@@ -257,7 +238,7 @@ class DiscrepancyClassifier:
                                                      "custom_weights", rule.rationale,
                                                      {"rule_label_index": float(LABELS.index(rule.label))}))
                 return out
-            except Exception as exc:  # pragma: no cover - defensive
+            except Exception as exc:
                 log.exception("Discrepancy model inference failed, falling back: %s", exc)
         return [semantic_fallback(a, b, h) for (a, b), h in zip(pairs, hints)]
 

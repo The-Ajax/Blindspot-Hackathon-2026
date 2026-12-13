@@ -71,9 +71,9 @@ FLAG_WHEN_OMITTED = {"CHILD_NAME", "DOB", "LOCATION", "PARENT_NAME:mother"}
 NCRC = "the National Center for the Rights of the Child (NCRC, 아동권리보장원)"
 
 
-# ---------------------------------------------------------------------------------------------
-# Per-document state
-# ---------------------------------------------------------------------------------------------
+
+
+
 @dataclass
 class DocState:
     index: int
@@ -133,7 +133,7 @@ def build_doc_state(index: int, doc: PrecomputedDocument, entities: List[Entity]
         state.origin_state = classify_origin(origin.value)
     elif "ORIGIN_STATUS" in redacted:
         state.origin_state = "REDACTED"
-    # Parents explicitly "unknown (foundling)" also imply a foundling narrative
+
     if state.origin_state in ("NOT_STATED", "UNKNOWN"):
         for k in ("PARENT_NAME:parents", "PARENT_NAME:mother"):
             p = facts.get(k)
@@ -160,9 +160,9 @@ def get_fact(doc: DocState, key: str) -> Tuple[str, Optional[Entity]]:
     return "EMPTY", None
 
 
-# ---------------------------------------------------------------------------------------------
-# Findings
-# ---------------------------------------------------------------------------------------------
+
+
+
 @dataclass
 class Finding:
     key: str
@@ -198,7 +198,7 @@ class Reconciler:
         self.ner = ner
         self.classifier = classifier
 
-    # ------------------------------------------------------------------ public
+
     def reconcile(self, docs: Sequence[PrecomputedDocument], *, case_id: str, case_title: Optional[str],
                   ocr_mode: str, privacy: PrivacyAttestation, layer_latency_ms: Optional[Dict[str, float]] = None,
                   started_at: Optional[float] = None) -> ReconcileReport:
@@ -224,7 +224,7 @@ class Reconciler:
         report = self._assemble(case_id, case_title, ordered, graph, findings, narrative, ocr_mode, privacy, latency, t_start)
         return report
 
-    # ------------------------------------------------------------------ graph
+
     @staticmethod
     def _build_graph(states: List[DocState]) -> Tuple[nx.DiGraph, List[DocState]]:
         ordered = sorted(states, key=lambda s: (s.date or date.max, s.index))
@@ -236,13 +236,13 @@ class Reconciler:
                 a, b = ordered[i], ordered[j]
                 days = (b.date - a.date).days if a.date and b.date else None
                 g.add_edge(a.doc_id, b.doc_id, edge_type="PROVENANCE" if j == i + 1 else "CROSS_CHECK", days=days)
-        if not nx.is_directed_acyclic_graph(g):  # pragma: no cover - construction guarantees a DAG
+        if not nx.is_directed_acyclic_graph(g):
             raise RuntimeError("Provenance graph must be acyclic")
         topo = list(nx.topological_sort(g))
         by_id = {s.doc_id: s for s in ordered}
         return g, [by_id[d] for d in topo]
 
-    # ------------------------------------------------------------------ comparisons
+
     def _compare_all(self, ordered: List[DocState]) -> Tuple[List[Finding], Dict[Tuple[str, str], DiscrepancyPrediction]]:
         comparisons: List[Tuple[DocState, DocState, str, str, Optional[Entity], str, Optional[Entity], bool]] = []
         for i in range(len(ordered)):
@@ -255,7 +255,7 @@ class Reconciler:
                         continue
                     comparisons.append((a, b, key, sa, ea, sb, eb, j == i + 1))
 
-        # one batched ML call for every claim pair
+
         claim_pairs, hints = [], []
         for a, b, key, sa, ea, sb, eb, _ in comparisons:
             fld, role = (key.split(":") + [None])[:2] if key.startswith("PARENT") else (key, None)
@@ -265,7 +265,7 @@ class Reconciler:
 
         findings: List[Finding] = []
         dob_shift_pairs: Dict[Tuple[str, str], int] = {}
-        # DOB first so the name analyzer can flag combined name/date conflicts.
+
         order_idx = sorted(range(len(comparisons)), key=lambda k: 0 if comparisons[k][2] == "DOB" else 1)
         for k in order_idx:
             a, b, key, sa, ea, sb, eb, consecutive = comparisons[k]
@@ -273,7 +273,7 @@ class Reconciler:
             if f is not None:
                 findings.append(f)
 
-        # holistic narrative assessment per document pair
+
         narrative: Dict[Tuple[str, str], DiscrepancyPrediction] = {}
         pair_texts, pair_keys = [], []
         for i in range(len(ordered)):
@@ -330,7 +330,7 @@ class Reconciler:
             return Finding(key, category, severity, pattern, self._blend(conf, category, pred), title, expl, action,
                            question, a, b, ea, eb, consecutive, detector, phon, pred)
 
-        # -------------------------------------------------- missing / redacted / unknown
+
         if sa != "PRESENT" or sb != "PRESENT":
             if sa == "EMPTY" or sb == "EMPTY":
                 if key not in FLAG_WHEN_OMITTED or (sa != "PRESENT" and sb != "PRESENT"):
@@ -374,7 +374,7 @@ class Reconciler:
                             f"Request the unredacted {red_doc.title} from {NCRC} and compare it with {other_doc.title}.",
                             f"What {label.lower()} is recorded under the redaction in {red_doc.title}?",
                             "redaction_rules")
-            # UNKNOWN on one or both sides
+
             if sa == "UNKNOWN" and sb == "UNKNOWN":
                 return make("REDACTED_OR_MISSING", "REDACTED", "UNKNOWN_IN_BOTH", 0.8,
                             f"{label} recorded as unknown in every document",
@@ -405,7 +405,7 @@ class Reconciler:
                         "redaction_rules")
 
         assert ea is not None and eb is not None
-        # -------------------------------------------------- date of birth
+
         if key == "DOB":
             da, db = parse_date(va, prefer_us=a.lang != "ko"), parse_date(vb, prefer_us=b.lang != "ko")
             if da is None or db is None:
@@ -447,7 +447,7 @@ class Reconciler:
                         f"Why does {b.title} give a date of birth {ad} days {'later' if diff > 0 else 'earlier'} than {a.title}? "
                         f"Which document was the source?", "date_rules")
 
-        # -------------------------------------------------- names
+
         if key in ("CHILD_NAME", "PARENT_NAME:mother", "PARENT_NAME:father"):
             cmp = compare_names(va, vb)
             same_script = contains_hangul(va) == contains_hangul(vb)
@@ -479,7 +479,7 @@ class Reconciler:
                         f"Request the source records that establish the {who}; check whether names were changed or substituted.",
                         f"Why do {a.title} and {b.title} record different names for the {who}?", "phonetic_matcher", cmp)
 
-        # -------------------------------------------------- location
+
         if key == "LOCATION":
             la, lb = normalize_location(va), normalize_location(vb)
             found_note = ""
@@ -512,7 +512,7 @@ class Reconciler:
                         "Verify both place names manually.", "Please confirm the place of birth on the original record.",
                         "xlmr_discrepancy_clf" if pred.mode == "custom_weights" else "location_rules")
 
-        # -------------------------------------------------- origin story
+
         if key == "ORIGIN_STATUS":
             oa, ob = classify_origin(va), classify_origin(vb)
             if oa == "KNOWN_FAMILY" and ob == "ABANDONED_FOUNDLING":
@@ -550,7 +550,7 @@ class Reconciler:
                         f"Request the full intake narrative from {NCRC}.",
                         "How did the child come into the agency's care, and who brought the child?", "provenance_rules")
 
-        # -------------------------------------------------- agency case number
+
         if key == "AGENCY_ID":
             na, nb = normalize_agency_id(va), normalize_agency_id(vb)
             if na == nb:
@@ -569,7 +569,7 @@ class Reconciler:
                         f"Why is this child associated with two different case numbers ({va}, {vb})?", "agency_rules")
         return None
 
-    # ------------------------------------------------------------------ report
+
     def _assemble(self, case_id: str, case_title: Optional[str], ordered: List[DocState], graph: nx.DiGraph,
                   findings: List[Finding], narrative: Dict[Tuple[str, str], DiscrepancyPrediction], ocr_mode: str,
                   privacy: PrivacyAttestation, latency: Dict[str, float], t_start: float) -> ReconcileReport:
@@ -584,7 +584,7 @@ class Reconciler:
                 id=ident, field=fld, fact_key=fact_key_of(f.key), category=f.category, severity=f.severity, confidence=max(0.0, min(1.0, f.confidence)),
                 ml_probabilities={k: round(float(f.ml.probabilities.get(k, 0.0)), 4) for k in LABELS} if f.ml else None,
                 phonetic_score=round(f.phonetic.score, 4) if f.phonetic else None,
-                phonetic_class=f.phonetic.classification if f.phonetic else None,  # type: ignore[arg-type]
+                phonetic_class=f.phonetic.classification if f.phonetic else None,
                 pattern=f.pattern, title=f.title, explanation=f.explanation, recommended_action=f.action,
                 follow_up_question=f.question,
                 source_a=SourceRef(doc_id=f.a.doc_id, doc_title=f.a.title, value=_v(f.ea), bbox=f.ea.bbox if f.ea else None,
@@ -596,7 +596,7 @@ class Reconciler:
         discrepancies = [to_disc(f, f"D-{i + 1:03d}") for i, f in enumerate(issues)]
         verified = [to_disc(f, f"V-{i + 1:03d}") for i, f in enumerate(matches)]
 
-        # ---- timeline
+
         nodes: List[TimelineNode] = []
         for order, s in enumerate(ordered):
             facts: Dict[str, str] = {}
@@ -615,7 +615,7 @@ class Reconciler:
             edges.append(TimelineEdge(source_doc_id=u, target_doc_id=v, edge_type=data["edge_type"], days_elapsed=data["days"],
                                       mutations=muts,
                                       narrative_assessment={k: round(float(pred.probabilities.get(k, 0.0)), 4) for k in LABELS} if pred else None,
-                                      narrative_label=pred.label if pred else None))  # type: ignore[arg-type]
+                                      narrative_label=pred.label if pred else None))
         edges.sort(key=lambda e: (0 if e.edge_type == "PROVENANCE" else 1, [n.doc_id for n in nodes].index(e.source_doc_id)))
         transitions: List[str] = []
         for i in range(len(ordered) - 1):
@@ -624,7 +624,7 @@ class Reconciler:
                 tag = " ⚠ ORIGIN STATUS CHANGED" if (a.origin_state, b.origin_state) == ("KNOWN_FAMILY", "ABANDONED_FOUNDLING") else ""
                 transitions.append(f"{a.label}: {a.origin_state} → {b.label}: {b.origin_state}{tag}")
 
-        # ---- risk
+
         score = min(100, sum(SEVERITY_POINTS[d.severity] for d in discrepancies))
         sevs = {d.severity for d in discrepancies}
         n_red = sum(1 for d in discrepancies if d.severity == "REDACTED")
@@ -645,7 +645,7 @@ class Reconciler:
         model_mode = "custom_weights" if modes == {"custom_weights"} else ("fallback" if modes == {"fallback"} else "mixed")
         latency["total_ms"] = round((time.perf_counter() - t_start) * 1000, 2)
         status = ModelStatus(
-            model_mode=model_mode, ocr_mode=ocr_mode, ner_mode=ner_mode, discrepancy_mode=clf_mode,  # type: ignore[arg-type]
+            model_mode=model_mode, ocr_mode=ocr_mode, ner_mode=ner_mode, discrepancy_mode=clf_mode,
             ner_model_path=str(self.ner.model_dir) if ner_mode == "custom_weights" else None,
             discrepancy_model_path=str(self.classifier.model_dir) if clf_mode == "custom_weights" else None,
             device=self.classifier.device if clf_mode == "custom_weights" else self.ner.device,
@@ -656,7 +656,7 @@ class Reconciler:
         for d in sorted(ordered, key=lambda s: s.index):
             documents.append(ProcessedDocument(
                 doc_id=d.doc_id, title=d.title, doc_type=d.src.doc_type, doc_date=d.src.doc_date,
-                language=d.lang if d.lang in ("ko", "en") else "mixed", page_width=d.src.page_width,  # type: ignore[arg-type]
+                language=d.lang if d.lang in ("ko", "en") else "mixed", page_width=d.src.page_width,
                 page_height=d.src.page_height, image_url=d.src.image_url, ocr_blocks=d.src.ocr_blocks,
                 entities=by_id[d.doc_id].entities,
                 redaction_boxes=[b.bbox for b in d.src.ocr_blocks if b.block_type == "REDACTED_REGION"]
@@ -666,7 +666,7 @@ class Reconciler:
 
         return ReconcileReport(
             case_id=case_id, case_title=case_title, generated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            overall_risk_level=level, risk_score=int(score), executive_summary=summary,  # type: ignore[arg-type]
+            overall_risk_level=level, risk_score=int(score), executive_summary=summary,
             model_status=status, timeline=Timeline(nodes=nodes, edges=edges, state_transitions=transitions),
             documents=documents, discrepancies=discrepancies, verified_matches=verified, privacy_attestation=privacy)
 

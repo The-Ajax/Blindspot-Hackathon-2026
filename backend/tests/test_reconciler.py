@@ -18,7 +18,7 @@ from backend.app.schemas import BBox, OCRBlock, PrecomputedDocument, PrivacyAtte
 MISSING_MODELS = Path("/nonexistent/recorddiff-models")
 
 
-# ------------------------------------------------------------------ helpers
+
 def make_doc(doc_id: str, lines: Sequence[str], *, title: Optional[str] = None, doc_type: str = "OTHER",
              doc_date: Optional[str] = None, redaction_rows: Sequence[int] = ()) -> PrecomputedDocument:
     """One OCR block per 'Key: value' line, stacked vertically like a scanned form."""
@@ -59,7 +59,7 @@ KOREAN_INTAKE = [
 ]
 
 
-# ------------------------------------------------------------------ scenario: consistent
+
 def test_consistent_records_are_low_risk(reconciler):
     a = make_doc("a", KOREAN_INTAKE, doc_date="1978-03-14", doc_type="AGENCY_INTAKE")
     b = make_doc("b", [
@@ -77,7 +77,7 @@ def test_consistent_records_are_low_risk(reconciler):
     assert name.phonetic_class == "MATCH_OR_ROMANIZATION_VARIANT" and name.phonetic_score >= 0.85
 
 
-# ------------------------------------------------------------------ scenario: clerical error
+
 def test_clerical_errors_are_medium(reconciler):
     a = make_doc("a", ["아동성명: 이은정", "생년월일: 1980년 4월 9일", "출생지: 경기도 수원시"], doc_date="1981-07-02")
     b = make_doc("b", ["Name: RHEE, Eun Jeong", "Date of Birth: 09/04/1980", "Place of Birth: Suwon"], doc_date="1981-09-15")
@@ -104,7 +104,7 @@ def test_name_typo_is_clerical(reconciler):
     assert name.category == "CLERICAL_ERROR"
 
 
-# ------------------------------------------------------------------ scenario: orphan creation
+
 def test_orphan_creation_is_critical(reconciler):
     a = make_doc("a", KOREAN_INTAKE, doc_date="1978-03-14", doc_type="AGENCY_INTAKE", title="Intake card")
     b = make_doc("b", [
@@ -112,7 +112,7 @@ def test_orphan_creation_is_critical(reconciler):
         "Date of Birth: January 15, 1978 (estimated)", "Place of Birth: Unknown; found in Busan", "Parents: Unknown",
         "Background: Child was found abandoned near the Bujeon-dong police box in Busan.",
     ], doc_date="1978-06-02", title="Child Study Report")
-    r = run(reconciler, [b, a])                          # upload order reversed: graph must re-order by date
+    r = run(reconciler, [b, a])
     assert r.overall_risk_level == "CRITICAL"
     assert [n.doc_id for n in r.timeline.nodes] == ["a", "b"]
     orphan = by_pattern(r, "ORIGIN_STATUS_TRANSITION")[0]
@@ -132,7 +132,7 @@ def test_orphan_creation_is_critical(reconciler):
     assert r.risk_score >= 80
 
 
-# ------------------------------------------------------------------ scenario: identity substitution
+
 def test_identity_substitution_is_critical(reconciler):
     a = make_doc("a", ["관리번호: 75-C-1187", "아동성명: 박지영", "생년월일: 1973년 8월 21일", "출생지: 광주시"], doc_date="1975-02-10")
     b = make_doc("b", ["Agency File No.: 75-C-1187", "Name of Child: Eun-hee Chung", "Date of Birth: April 2, 1972",
@@ -153,7 +153,7 @@ def test_name_conflict_without_dob_shift_is_high_not_critical(reconciler):
     assert not by_pattern(r, "IDENTITY_CONFLICT")
 
 
-# ------------------------------------------------------------------ scenario: redaction
+
 def test_redactions_are_flagged_with_boxes(reconciler):
     a = make_doc("a", ["성명: 이은정", "부", "모", "출생: 1980년 4월 9일"], doc_date="1981-07-02", redaction_rows=(1, 2))
     b = make_doc("b", ["Name: Lee Eun-jung", "Birth Mother: [REDACTED]", "Birth Father: ■■■■",
@@ -165,7 +165,7 @@ def test_redactions_are_flagged_with_boxes(reconciler):
     muts = r.timeline.edges[0].mutations
     assert {m.fact_key for m in muts if m.field == "PARENT_NAME"} == {"PARENT_MOTHER", "PARENT_FATHER"}
     assert all(d.source_a.bbox is not None for d in both), "redaction regions must carry their boxes"
-    assert by_pattern(r, "FIELD_REDACTED")                       # background redacted only in b
+    assert by_pattern(r, "FIELD_REDACTED")
     assert r.overall_risk_level == "MODERATE"
     doc_a = next(d for d in r.documents if d.doc_id == "a")
     assert len(doc_a.redaction_boxes) == 2
@@ -179,7 +179,7 @@ def test_field_omitted_is_flagged(reconciler):
     assert omitted and omitted[0].field == "LOCATION" and omitted[0].source_b.bbox is None
 
 
-# ------------------------------------------------------------------ graph & report structure
+
 def test_three_documents_build_provenance_and_cross_check_edges(reconciler):
     a = make_doc("a", ["아동성명: 김민수", "생년월일: 1977년 11월 3일"], doc_date="1978-01-01")
     b = make_doc("b", ["Name: Min Soo Kim", "Date of Birth: November 3, 1977"], doc_date="1978-03-01")
@@ -208,7 +208,7 @@ def test_requires_two_documents(reconciler):
         run(reconciler, [make_doc("a", KOREAN_INTAKE)])
 
 
-# ------------------------------------------------------------------ NER fallback & alignment
+
 def test_ner_fallback_extracts_and_aligns():
     ner = NERExtractor(MISSING_MODELS / "ner")
     doc = make_doc("a", KOREAN_INTAKE)
@@ -246,7 +246,7 @@ def test_certificate_sentence_patterns():
     assert ents["LOCATION"].normalized_value == "Daegu"
 
 
-# ------------------------------------------------------------------ normalizers & classifier fallback
+
 @pytest.mark.parametrize("text, iso", [
     ("1977년 11월 3일", "1977-11-03"), ("단기 4290년 3월 5일", "1957-03-05"), ("l977.ll.O3", "1977-11-03"),
     ("Nov. 3, 1977", "1977-11-03"), ("3 NOV 1977", "1977-11-03"), ("11/03/1977", "1977-11-03"),
@@ -277,7 +277,7 @@ def test_semantic_fallback_classifier(a, b, label):
     assert abs(sum(pred.probabilities.values()) - 1.0) < 0.02
 
 
-# ------------------------------------------------------------------ OCR geometry (no PaddleOCR needed)
+
 def _png(img: Image.Image) -> bytes:
     buf = io.BytesIO()
     img.save(buf, format="PNG")
@@ -310,7 +310,7 @@ def test_reading_order_groups_lines():
     assert [b.id for b in sort_reading_order(blocks)] == ["a", "b", "c"]
 
 
-# ------------------------------------------------------------------ API (FastAPI TestClient)
+
 @pytest.fixture(scope="module")
 def client():
     from backend.app import main
@@ -383,7 +383,7 @@ def test_multipart_spool_never_touches_disk():
     assert MultiPartParser.spool_max_size > main.app.state.settings.max_request_bytes
 
 
-# ------------------------------------------------------------------ checked-in demo contract
+
 def test_demo_cases_json_matches_schema():
     path = Path(__file__).resolve().parents[2] / "data" / "synthetic" / "advanced_demo_cases.json"
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -393,16 +393,16 @@ def test_demo_cases_json_matches_schema():
             PrecomputedDocument.model_validate(document)
 
 
-# ---------------------------------------------------------------------------------------------
-# Model-span guard: an under-trained NER checkpoint must not inject labels/junk as facts
-# ---------------------------------------------------------------------------------------------
+
+
+
 def test_model_span_plausibility_rejects_labels_and_junk():
     from backend.app.core.ner_extractor import _plausible_model_span
 
     assert _plausible_model_span("CHILD_NAME", "김민수")
     assert _plausible_model_span("CHILD_NAME", "RHEE, Eun Jeong")
     assert _plausible_model_span("PARENT_NAME", "미상")
-    assert not _plausible_model_span("PARENT_NAME", "성명")          # form label, not a value
+    assert not _plausible_model_span("PARENT_NAME", "성명")
     assert not _plausible_model_span("PARENT_NAME", "of")
     assert not _plausible_model_span("PARENT_NAME", "1980년 4월")
     assert _plausible_model_span("DOB", "1977년 11월 3일")
@@ -426,7 +426,7 @@ def test_labelled_fields_take_precedence_over_model_spans():
 
     ext = NERExtractor(Path("/nonexistent"))
     ext._attempted = True
-    ext._model = _JunkModel()  # type: ignore[assignment]
+    ext._model = _JunkModel()
     import backend.app.core.ner_extractor as ner
 
     junk = _Candidate("DOB", None, "1999-01-01", blocks[0], blocks[0].bbox, 0.99, "ner_model", False)
