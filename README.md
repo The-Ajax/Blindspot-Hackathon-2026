@@ -1,5 +1,7 @@
 # Adoption Document Reconciliation Backend
 
+(to whom it may concern: this is a rough claude readme we generated because these are instructions for local compilation, not the final publication. we will change it later -- this is tentative.)
+
 A FastAPI backend for comparing historical Korean and English adoption records. It extracts
 structured information, normalizes cross-language variations, links findings to source evidence,
 and highlights differences that require human review.
