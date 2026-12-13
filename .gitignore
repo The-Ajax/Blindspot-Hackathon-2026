@@ -1,12 +1,22 @@
+# Backend (Python)
 .venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .coverage
 htmlcov/
-.env
 reports/
 *.pdf
 
 # Synthetic JSON fixtures are safe to commit; source records are not.
 !data/synthetic/*.json
+
+# Frontend (Node / Next.js)
+node_modules
+.next
+*.tsbuildinfo
+
+# Local environment files; examples are committed.
+.env
+.env*
+!.env.example

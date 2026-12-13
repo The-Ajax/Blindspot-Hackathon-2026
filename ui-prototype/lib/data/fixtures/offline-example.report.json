@@ -1,0 +1,460 @@
+{
+ "case_id": "offline_fictional_example",
+ "case_title": "Fictional example",
+ "generated_at": "2026-12-13T08:15:17+00:00",
+ "overall_risk_level": "HIGH",
+ "risk_score": 55,
+ "executive_summary": "RecordDiff compared 2 documents spanning 1984-03-15 to 1984-06-01 and assigned HIGH review priority. This is a heuristic triage result, not a determination of truth, fraud, or responsibility. It found 2 discrepancies (1 high, 1 redacted). The highest-priority difference is “Date of birth shifted by 1 month(s) (50 days)” between Korean intake record (fictional) and Overseas adoption summary (fictional).",
+ "model_status": {
+  "model_mode": "fallback",
+  "ocr_mode": "precomputed",
+  "ner_mode": "fallback",
+  "discrepancy_mode": "fallback",
+  "ner_model_path": null,
+  "discrepancy_model_path": null,
+  "device": "cpu",
+  "processing_ms": 0.49,
+  "layer_latency_ms": {
+   "ner_ms": 0.2,
+   "reconcile_ms": 0.2,
+   "total_ms": 0.49
+  }
+ },
+ "timeline": {
+  "nodes": [
+   {
+    "doc_id": "example_ko",
+    "title": "Korean intake record (fictional)",
+    "doc_type": "AGENCY_INTAKE",
+    "doc_date": "1984-03-15",
+    "order": 0,
+    "origin_state": "NOT_STATED",
+    "facts": {
+     "CHILD_NAME": "김민수",
+     "DOB": "1984년 3월 12일"
+    }
+   },
+   {
+    "doc_id": "example_en",
+    "title": "Overseas adoption summary (fictional)",
+    "doc_type": "CHILD_STUDY_REPORT",
+    "doc_date": "1984-06-01",
+    "order": 1,
+    "origin_state": "NOT_STATED",
+    "facts": {
+     "DOB": "May 1, 1984",
+     "PARENT_MOTHER": "recorded as unknown.",
+     "PARENT_FATHER": "recorded as unknown."
+    }
+   }
+  ],
+  "edges": [
+   {
+    "source_doc_id": "example_ko",
+    "target_doc_id": "example_en",
+    "edge_type": "PROVENANCE",
+    "days_elapsed": 78,
+    "mutations": [
+     {
+      "field": "DOB",
+      "fact_key": "DOB",
+      "from_value": "1984년 3월 12일",
+      "to_value": "May 1, 1984",
+      "discrepancy_id": "D-001",
+      "severity": "HIGH",
+      "category": "MATERIAL_CONTRADICTION"
+     },
+     {
+      "field": "CHILD_NAME",
+      "fact_key": "CHILD_NAME",
+      "from_value": "김민수",
+      "to_value": "(not recorded)",
+      "discrepancy_id": "D-002",
+      "severity": "REDACTED",
+      "category": "REDACTED_OR_MISSING"
+     }
+    ],
+    "narrative_assessment": {
+     "CONSISTENT": 0.0236,
+     "CLERICAL_ERROR": 0.1418,
+     "MATERIAL_CONTRADICTION": 0.7637,
+     "REDACTED_OR_MISSING": 0.0709
+    },
+    "narrative_label": "MATERIAL_CONTRADICTION"
+   }
+  ],
+  "state_transitions": []
+ },
+ "documents": [
+  {
+   "doc_id": "example_ko",
+   "title": "Korean intake record (fictional)",
+   "doc_type": "AGENCY_INTAKE",
+   "doc_date": "1984-03-15",
+   "language": "ko",
+   "page_width": 800,
+   "page_height": 1040,
+   "image_url": "/demo/korean.svg",
+   "ocr_blocks": [
+    {
+     "id": "b1",
+     "text": "아동 입소 기록",
+     "bbox": {
+      "x": 0.12,
+      "y": 0.154,
+      "w": 0.2113,
+      "h": 0.0325
+     },
+     "confidence": 0.97,
+     "block_type": "TEXT"
+    },
+    {
+     "id": "b2",
+     "text": "문서 작성일: 1984년 3월 15일",
+     "bbox": {
+      "x": 0.12,
+      "y": 0.2148,
+      "w": 0.2898,
+      "h": 0.0216
+     },
+     "confidence": 0.97,
+     "block_type": "TEXT"
+    },
+    {
+     "id": "b3",
+     "text": "아동 성명: 김민수",
+     "bbox": {
+      "x": 0.1325,
+      "y": 0.3077,
+      "w": 0.2416,
+      "h": 0.03
+     },
+     "confidence": 0.97,
+     "block_type": "TEXT"
+    },
+    {
+     "id": "b4",
+     "text": "생년월일: 1984년 3월 12일",
+     "bbox": {
+      "x": 0.1325,
+      "y": 0.4048,
+      "w": 0.3641,
+      "h": 0.03
+     },
+     "confidence": 0.97,
+     "block_type": "TEXT"
+    },
+    {
+     "id": "b5",
+     "text": "친생모: 확인됨 (가상 인물)",
+     "bbox": {
+      "x": 0.1325,
+      "y": 0.5854,
+      "w": 0.3421,
+      "h": 0.0276
+     },
+     "confidence": 0.97,
+     "block_type": "TEXT"
+    },
+    {
+     "id": "b6",
+     "text": "Fictional record • For demonstration only",
+     "bbox": {
+      "x": 0.12,
+      "y": 0.783,
+      "w": 0.4343,
+      "h": 0.0204
+     },
+     "confidence": 0.97,
+     "block_type": "TEXT"
+    },
+    {
+     "id": "b7",
+     "text": "가상 기록 · 실제 개인 정보가 아닙니다",
+     "bbox": {
+      "x": 0.12,
+      "y": 0.8167,
+      "w": 0.3496,
+      "h": 0.0204
+     },
+     "confidence": 0.97,
+     "block_type": "TEXT"
+    }
+   ],
+   "entities": [
+    {
+     "id": "example_ko-e00",
+     "label": "CHILD_NAME",
+     "field": "CHILD_NAME",
+     "value": "김민수",
+     "normalized_value": "Gim Minsu",
+     "confidence": 0.8924,
+     "bbox": {
+      "x": 0.2852764705882353,
+      "y": 0.3077,
+      "w": 0.08882352941176472,
+      "h": 0.03
+     },
+     "block_id": "b3",
+     "source": "regex_fallback",
+     "role": null
+    },
+    {
+     "id": "example_ko-e01",
+     "label": "DOB",
+     "field": "DOB",
+     "value": "1984년 3월 12일",
+     "normalized_value": "1984-03-12",
+     "confidence": 0.8924,
+     "bbox": {
+      "x": 0.2699605304212168,
+      "y": 0.4048,
+      "w": 0.22663946957878311,
+      "h": 0.03
+     },
+     "block_id": "b4",
+     "source": "regex_fallback",
+     "role": null
+    }
+   ],
+   "redaction_boxes": [],
+   "full_text": "아동 입소 기록\n문서 작성일: 1984년 3월 15일\n아동 성명: 김민수\n생년월일: 1984년 3월 12일\n친생모: 확인됨 (가상 인물)\nFictional record • For demonstration only\n가상 기록 · 실제 개인 정보가 아닙니다"
+  },
+  {
+   "doc_id": "example_en",
+   "title": "Overseas adoption summary (fictional)",
+   "doc_type": "CHILD_STUDY_REPORT",
+   "doc_date": "1984-06-01",
+   "language": "en",
+   "page_width": 800,
+   "page_height": 1040,
+   "image_url": "/demo/english.svg",
+   "ocr_blocks": [
+    {
+     "id": "b1",
+     "text": "OVERSEAS ADOPTION SUMMARY",
+     "bbox": {
+      "x": 0.12,
+      "y": 0.154,
+      "w": 0.5468,
+      "h": 0.0325
+     },
+     "confidence": 0.97,
+     "block_type": "TEXT"
+    },
+    {
+     "id": "b2",
+     "text": "Document issued: June 1, 1984",
+     "bbox": {
+      "x": 0.12,
+      "y": 0.2148,
+      "w": 0.3249,
+      "h": 0.0216
+     },
+     "confidence": 0.97,
+     "block_type": "TEXT"
+    },
+    {
+     "id": "b3",
+     "text": "Child: Kim Min-soo",
+     "bbox": {
+      "x": 0.1325,
+      "y": 0.3077,
+      "w": 0.2925,
+      "h": 0.03
+     },
+     "confidence": 0.97,
+     "block_type": "TEXT"
+    },
+    {
+     "id": "b4",
+     "text": "Date of birth: May 1, 1984",
+     "bbox": {
+      "x": 0.1325,
+      "y": 0.4048,
+      "w": 0.395,
+      "h": 0.03
+     },
+     "confidence": 0.97,
+     "block_type": "TEXT"
+    },
+    {
+     "id": "b5",
+     "text": "Parents recorded as unknown.",
+     "bbox": {
+      "x": 0.1325,
+      "y": 0.5854,
+      "w": 0.4025,
+      "h": 0.0276
+     },
+     "confidence": 0.97,
+     "block_type": "TEXT"
+    },
+    {
+     "id": "b6",
+     "text": "Fictional record • For demonstration only",
+     "bbox": {
+      "x": 0.12,
+      "y": 0.783,
+      "w": 0.4343,
+      "h": 0.0204
+     },
+     "confidence": 0.97,
+     "block_type": "TEXT"
+    },
+    {
+     "id": "b7",
+     "text": "가상 기록 · 실제 개인 정보가 아닙니다",
+     "bbox": {
+      "x": 0.12,
+      "y": 0.8167,
+      "w": 0.3496,
+      "h": 0.0204
+     },
+     "confidence": 0.97,
+     "block_type": "TEXT"
+    }
+   ],
+   "entities": [
+    {
+     "id": "example_en-e00",
+     "label": "DOB",
+     "field": "DOB",
+     "value": "May 1, 1984",
+     "normalized_value": "1984-05-01",
+     "confidence": 0.8924,
+     "bbox": {
+      "x": 0.3506164901664145,
+      "y": 0.4048,
+      "w": 0.1768835098335855,
+      "h": 0.03
+     },
+     "block_id": "b4",
+     "source": "regex_fallback",
+     "role": null
+    },
+    {
+     "id": "example_en-e01",
+     "label": "PARENT_NAME",
+     "field": "PARENT_NAME",
+     "value": "recorded as unknown.",
+     "normalized_value": "UNKNOWN",
+     "confidence": 0.8924,
+     "bbox": {
+      "x": 0.24872688477951638,
+      "y": 0.5854,
+      "w": 0.28627311522048365,
+      "h": 0.0276
+     },
+     "block_id": "b5",
+     "source": "regex_fallback",
+     "role": "parents"
+    }
+   ],
+   "redaction_boxes": [],
+   "full_text": "OVERSEAS ADOPTION SUMMARY\nDocument issued: June 1, 1984\nChild: Kim Min-soo\nDate of birth: May 1, 1984\nParents recorded as unknown.\nFictional record • For demonstration only\n가상 기록 · 실제 개인 정보가 아닙니다"
+  }
+ ],
+ "discrepancies": [
+  {
+   "id": "D-001",
+   "field": "DOB",
+   "fact_key": "DOB",
+   "category": "MATERIAL_CONTRADICTION",
+   "severity": "HIGH",
+   "confidence": 0.7937,
+   "ml_probabilities": {
+    "CONSISTENT": 0.0236,
+    "CLERICAL_ERROR": 0.1418,
+    "MATERIAL_CONTRADICTION": 0.7637,
+    "REDACTED_OR_MISSING": 0.0709
+   },
+   "phonetic_score": null,
+   "phonetic_class": null,
+   "pattern": "DOB_SHIFT",
+   "title": "Date of birth shifted by 1 month(s) (50 days)",
+   "explanation": "Korean intake record (fictional) (1984-03-15) records the date of birth as “1984년 3월 12일” (1984-03-12); Overseas adoption summary (fictional) (1984-06-01) records “May 1, 1984” (1984-05-01). A shift of 1 month(s) (50 days) is larger than this prototype's clerical-error threshold and resembles documentary discrepancies discussed by the TRC. The software cannot determine the reason for the change.",
+   "recommended_action": "Request the original birth registration and hospital record from the National Center for the Rights of the Child (NCRC, 아동권리보장원); do not rely on the later date for birth-family searches or DNA-match age filters.",
+   "follow_up_question": "Why does Overseas adoption summary (fictional) give a date of birth 50 days later than Korean intake record (fictional)? Which document was the source?",
+   "source_a": {
+    "doc_id": "example_ko",
+    "doc_title": "Korean intake record (fictional)",
+    "value": "1984년 3월 12일",
+    "bbox": {
+     "x": 0.2699605304212168,
+     "y": 0.4048,
+     "w": 0.22663946957878311,
+     "h": 0.03
+    },
+    "entity_id": "example_ko-e01"
+   },
+   "source_b": {
+    "doc_id": "example_en",
+    "doc_title": "Overseas adoption summary (fictional)",
+    "value": "May 1, 1984",
+    "bbox": {
+     "x": 0.3506164901664145,
+     "y": 0.4048,
+     "w": 0.1768835098335855,
+     "h": 0.03
+    },
+    "entity_id": "example_en-e00"
+   },
+   "is_consecutive": true,
+   "detector": "date_rules"
+  },
+  {
+   "id": "D-002",
+   "field": "CHILD_NAME",
+   "fact_key": "CHILD_NAME",
+   "category": "REDACTED_OR_MISSING",
+   "severity": "REDACTED",
+   "confidence": 0.8,
+   "ml_probabilities": {
+    "CONSISTENT": 0.015,
+    "CLERICAL_ERROR": 0.015,
+    "MATERIAL_CONTRADICTION": 0.07,
+    "REDACTED_OR_MISSING": 0.9
+   },
+   "phonetic_score": null,
+   "phonetic_class": null,
+   "pattern": "FIELD_OMITTED",
+   "title": "Child's name omitted from Overseas adoption summary (fictional)",
+   "explanation": "Korean intake record (fictional) (1984-03-15) records the child's name as “김민수”, but Overseas adoption summary (fictional) (1984-06-01) does not record it at all. Omitting a field that the earlier paperwork contained can conceal a change.",
+   "recommended_action": "Ask the agency why the child's name was not carried over and request any intermediate documents.",
+   "follow_up_question": "Why does Overseas adoption summary (fictional) omit the child's name that appears in Korean intake record (fictional) (김민수)?",
+   "source_a": {
+    "doc_id": "example_ko",
+    "doc_title": "Korean intake record (fictional)",
+    "value": "김민수",
+    "bbox": {
+     "x": 0.2852764705882353,
+     "y": 0.3077,
+     "w": 0.08882352941176472,
+     "h": 0.03
+    },
+    "entity_id": "example_ko-e00"
+   },
+   "source_b": {
+    "doc_id": "example_en",
+    "doc_title": "Overseas adoption summary (fictional)",
+    "value": "(not recorded)",
+    "bbox": null,
+    "entity_id": null
+   },
+   "is_consecutive": true,
+   "detector": "redaction_rules"
+  }
+ ],
+ "verified_matches": [],
+ "privacy_attestation": {
+  "zero_disk_persistence": true,
+  "air_gapped_inference": true,
+  "third_party_api_calls": 0,
+  "files_processed_in_memory": 2,
+  "bytes_processed_in_memory": 0,
+  "buffers_released": true,
+  "processed_at": "2026-12-13T08:15:17+00:00",
+  "statement": "RecordDiff does not intentionally write uploaded documents, extracted text, or reports to disk or a database. Application references to upload buffers are dropped after local processing, but Python memory reclamation is not secure erasure. The application makes no third-party AI API calls, and optional local model libraries are configured for offline use."
+ }
+}
