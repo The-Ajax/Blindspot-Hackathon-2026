@@ -1,0 +1,92 @@
+{
+  "seed": 2025,
+  "ner_labels": [
+    "O",
+    "B-CHILD_NAME",
+    "I-CHILD_NAME",
+    "B-DOB",
+    "I-DOB",
+    "B-LOCATION",
+    "I-LOCATION",
+    "B-PARENT_NAME",
+    "I-PARENT_NAME",
+    "B-ORIGIN_STATUS",
+    "I-ORIGIN_STATUS",
+    "B-AGENCY_ID",
+    "I-AGENCY_ID",
+    "B-REDACTED",
+    "I-REDACTED"
+  ],
+  "discrepancy_labels": [
+    "CONSISTENT",
+    "CLERICAL_ERROR",
+    "MATERIAL_CONTRADICTION",
+    "REDACTED_OR_MISSING"
+  ],
+  "counts": {
+    "ner_train": 600,
+    "ner_test": 150,
+    "discrepancy_train": 1200,
+    "discrepancy_test": 250
+  },
+  "noise_rate_target": 0.25,
+  "noisy_fraction": {
+    "ner_train": 0.237,
+    "discrepancy_train": 0.247
+  },
+  "ner_entity_counts_train": {
+    "AGENCY_ID": 208,
+    "CHILD_NAME": 358,
+    "DOB": 337,
+    "LOCATION": 462,
+    "ORIGIN_STATUS": 248,
+    "PARENT_NAME": 704,
+    "REDACTED": 360
+  },
+  "discrepancy_label_counts_train": {
+    "REDACTED_OR_MISSING": 300,
+    "CONSISTENT": 300,
+    "CLERICAL_ERROR": 300,
+    "MATERIAL_CONTRADICTION": 300
+  },
+  "discrepancy_label_counts_test": {
+    "CONSISTENT": 63,
+    "CLERICAL_ERROR": 63,
+    "REDACTED_OR_MISSING": 62,
+    "MATERIAL_CONTRADICTION": 62
+  },
+  "discrepancy_pattern_counts_train": {
+    "redacted_or_missing": 300,
+    "consistent_narrative": 100,
+    "dob_drift_le_14d": 45,
+    "parent_hangul_typo": 37,
+    "consistent_variant": 200,
+    "city_hangul_typo": 24,
+    "parent_became_unknown": 45,
+    "origin_spelling_typo": 27,
+    "hangul_typo": 29,
+    "origin_status_transition": 61,
+    "location_conflict": 35,
+    "dob_shift_gt_30d": 41,
+    "origin_name_typo": 18,
+    "parent_romanization_typo": 34,
+    "location_and_dob_conflict": 25,
+    "romanization_typo": 33,
+    "city_misspelling": 31,
+    "identity_conflict": 81,
+    "transposed_month_day": 8,
+    "case_number_mismatch": 12,
+    "agency_digit_typo": 14
+  },
+  "leakage_audit": {
+    "surname_overlap": [],
+    "given_name_overlap_count": 0,
+    "case_id_overlap_count": 0,
+    "agency_number_overlap_count": 0,
+    "train_surnames": 41,
+    "test_surnames": 20,
+    "train_given_names": 2376,
+    "test_given_names": 594,
+    "leakage_free": true
+  }
+}

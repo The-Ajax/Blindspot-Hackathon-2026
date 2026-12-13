@@ -1,0 +1,257 @@
+{
+  "test_set": {
+    "discrepancy_pairs": 250,
+    "ner_snippets": 150,
+    "noisy_pairs": 67
+  },
+  "discrepancy_model": {
+    "status": "not_available",
+    "reason": "no weights at /Users/study/Desktop/Blindspot-Hackathon-2026/models/xlmr_discrepancy_clf"
+  },
+  "rule_baseline": {
+    "per_class": {
+      "CONSISTENT": {
+        "precision": 0.4694,
+        "recall": 0.7302,
+        "f1": 0.5714,
+        "support": 63
+      },
+      "CLERICAL_ERROR": {
+        "precision": 0.5385,
+        "recall": 0.2222,
+        "f1": 0.3146,
+        "support": 63
+      },
+      "MATERIAL_CONTRADICTION": {
+        "precision": 0.7121,
+        "recall": 0.7581,
+        "f1": 0.7344,
+        "support": 62
+      },
+      "REDACTED_OR_MISSING": {
+        "precision": 1.0,
+        "recall": 0.9677,
+        "f1": 0.9836,
+        "support": 62
+      }
+    },
+    "macro_f1": 0.651,
+    "accuracy": 0.668,
+    "confusion_matrix": {
+      "labels": [
+        "CONSISTENT",
+        "CLERICAL_ERROR",
+        "MATERIAL_CONTRADICTION",
+        "REDACTED_OR_MISSING"
+      ],
+      "matrix": [
+        [
+          46,
+          12,
+          5,
+          0
+        ],
+        [
+          36,
+          14,
+          13,
+          0
+        ],
+        [
+          15,
+          0,
+          47,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          60
+        ]
+      ]
+    },
+    "accuracy_by_noise": {
+      "False": {
+        "accuracy": 0.6557,
+        "n": 183
+      },
+      "True": {
+        "accuracy": 0.7015,
+        "n": 67
+      }
+    },
+    "accuracy_by_pattern": {
+      "agency_digit_typo": {
+        "accuracy": 1.0,
+        "n": 3
+      },
+      "case_number_mismatch": {
+        "accuracy": 1.0,
+        "n": 9
+      },
+      "city_hangul_typo": {
+        "accuracy": 0.0,
+        "n": 4
+      },
+      "city_misspelling": {
+        "accuracy": 0.2,
+        "n": 5
+      },
+      "consistent_narrative": {
+        "accuracy": 0.5333,
+        "n": 15
+      },
+      "consistent_variant": {
+        "accuracy": 0.7917,
+        "n": 48
+      },
+      "dob_drift_le_14d": {
+        "accuracy": 0.125,
+        "n": 8
+      },
+      "dob_shift_gt_30d": {
+        "accuracy": 1.0,
+        "n": 4
+      },
+      "hangul_typo": {
+        "accuracy": 0.5,
+        "n": 6
+      },
+      "identity_conflict": {
+        "accuracy": 0.375,
+        "n": 16
+      },
+      "location_and_dob_conflict": {
+        "accuracy": 1.0,
+        "n": 9
+      },
+      "location_conflict": {
+        "accuracy": 0.0,
+        "n": 5
+      },
+      "origin_name_typo": {
+        "accuracy": 0.0,
+        "n": 5
+      },
+      "origin_spelling_typo": {
+        "accuracy": 0.0,
+        "n": 3
+      },
+      "origin_status_transition": {
+        "accuracy": 1.0,
+        "n": 14
+      },
+      "parent_became_unknown": {
+        "accuracy": 1.0,
+        "n": 5
+      },
+      "parent_hangul_typo": {
+        "accuracy": 0.0,
+        "n": 4
+      },
+      "parent_romanization_typo": {
+        "accuracy": 0.3333,
+        "n": 12
+      },
+      "redacted_or_missing": {
+        "accuracy": 0.9677,
+        "n": 62
+      },
+      "romanization_typo": {
+        "accuracy": 0.0,
+        "n": 8
+      },
+      "transposed_month_day": {
+        "accuracy": 0.4,
+        "n": 5
+      }
+    },
+    "latency_ms_per_pair_mean": 0.0209
+  },
+  "semantic_fallback": {
+    "status": "ok",
+    "latency_ms_per_pair_mean": 0.142,
+    "per_class": {
+      "CONSISTENT": {
+        "precision": 0.5794,
+        "recall": 0.9841,
+        "f1": 0.7294,
+        "support": 63
+      },
+      "CLERICAL_ERROR": {
+        "precision": 0.9259,
+        "recall": 0.3968,
+        "f1": 0.5556,
+        "support": 63
+      },
+      "MATERIAL_CONTRADICTION": {
+        "precision": 0.9655,
+        "recall": 0.9032,
+        "f1": 0.9333,
+        "support": 62
+      },
+      "REDACTED_OR_MISSING": {
+        "precision": 1.0,
+        "recall": 0.9355,
+        "f1": 0.9667,
+        "support": 62
+      }
+    },
+    "macro_f1": 0.7962,
+    "accuracy": 0.804,
+    "confusion_matrix": {
+      "labels": [
+        "CONSISTENT",
+        "CLERICAL_ERROR",
+        "MATERIAL_CONTRADICTION",
+        "REDACTED_OR_MISSING"
+      ],
+      "matrix": [
+        [
+          62,
+          1,
+          0,
+          0
+        ],
+        [
+          37,
+          25,
+          1,
+          0
+        ],
+        [
+          5,
+          1,
+          56,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          58
+        ]
+      ]
+    },
+    "accuracy_by_noise": {
+      "False": {
+        "accuracy": 0.8579,
+        "n": 183
+      },
+      "True": {
+        "accuracy": 0.6567,
+        "n": 67
+      }
+    }
+  },
+  "comparison": {
+    "baseline_macro_f1": 0.651,
+    "semantic_fallback_macro_f1": 0.7962
+  },
+  "ner_model": {
+    "status": "not_available",
+    "reason": "no weights at /Users/study/Desktop/Blindspot-Hackathon-2026/models/xlmr_adoption_ner"
+  },
+  "latency_ms_per_document_pair": null
+}

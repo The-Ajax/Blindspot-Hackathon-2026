@@ -36,6 +36,15 @@ FIELD_KEYS: List[Tuple[str, str, Optional[str]]] = [
     ("Case No.", "AGENCY_ID", None), ("Case No", "AGENCY_ID", None), ("Case Number", "AGENCY_ID", None),
     ("Agency File No.", "AGENCY_ID", None), ("Agency File No", "AGENCY_ID", None), ("File No.", "AGENCY_ID", None),
     ("File No", "AGENCY_ID", None), ("Agency ID", "AGENCY_ID", None),
+    # Korea Social Service forms ("ml/form_templates(AI).py"): 入養兒童調書 Hanja labels, 입양의뢰신청서,
+    # the English Adoptive Child Study Summary, and translator overlays ("Birthday").
+    ("兒童姓名", "CHILD_NAME", None), ("兒童 姓名", "CHILD_NAME", None), ("姓名", "CHILD_NAME", None),
+    ("生年月日", "DOB", None), ("Birthday", "DOB", None),
+    ("出生地", "LOCATION", None), ("本籍", "LOCATION", None),
+    ("親母", "PARENT_NAME", "mother"), ("生母", "PARENT_NAME", "mother"),
+    ("親父", "PARENT_NAME", "father"), ("生父", "PARENT_NAME", "father"), ("親父母", "PARENT_NAME", "parents"),
+    ("입양신청의 동기", "ORIGIN_STATUS", None), ("입양신청의동기", "ORIGIN_STATUS", None),
+    ("Parentage", "ORIGIN_STATUS", None),
 ]
 SINGLE_CHAR_KEYS = {k for k, _, _ in FIELD_KEYS if len(k) == 1}
 CANONICAL_KEY = {
@@ -94,7 +103,7 @@ def clean_value(v: str) -> str:
 
 REDACTION_RE = re.compile(r"\[\s*(REDACTED|WITHHELD|비공개|삭제)\s*\]|■{2,}|█{2,}|X{4,}|\bREDACTED\b|정보\s*비공개",
                           re.IGNORECASE)
-UNKNOWN_RE = re.compile(r"미상|불명|기재\s*없음|해당\s*없음|알\s*수\s*없음|\bunknown\b|\bnot\s+recorded\b|\bn/a\b|"
+UNKNOWN_RE = re.compile(r"미상|불명|未詳|不明|기재\s*없음|해당\s*없음|알\s*수\s*없음|\bunknown\b|\bnot\s+recorded\b|\bn/a\b|"
                         r"\bnone\b|withheld|not\s+available|\bunavailable\b|^\s*[—\-–]+\s*$", re.IGNORECASE)
 
 
@@ -157,6 +166,10 @@ def parse_date(text: Optional[str], prefer_us: bool = True) -> Optional[ParsedDa
     estimated = bool(re.search(r"estimat|approx|추정|about|circa|ca\.", text, re.IGNORECASE))
     t = _fix_ocr_digits(text)
     t = t.replace("．", ".").replace("／", "/")
+    # Hanja forms (入養兒童調書): 1968年 3月 12日, 檀紀 4291年 ... → the Korean patterns below.
+    t = t.replace("檀紀", "단기").replace("年", "년").replace("月", "월").replace("日", "일")
+    # Printed "19" + handwritten year digits on old forms: "19 68 년" → "1968년"
+    t = re.sub(r"\b(19|20)\s+(\d{2})\s*년", r"\1\2년", t)
 
     m = re.search(r"단기\s*(\d{4})\s*[년.]\s*(\d{1,2})\s*[월.]\s*(\d{1,2})", t)
     if m:
@@ -281,9 +294,9 @@ def normalize_location(text: Optional[str]) -> LocationInfo:
 
 
 ABANDON_RE = re.compile(r"abandon|foundling|\bfound\b|police\s*box|police\s*station|street|파출소|경찰서|기아|발견|노상|"
-                        r"unknown\s+parent|parents?\s+unknown|부모\s*미상|no\s+information\s+on\s+(the\s+)?birth", re.IGNORECASE)
+                        r"unknown\s+parent|parents?\s+(?:are\s+|is\s+)?unknown|부모\s*미상|棄兒|父母\s*未詳|no\s+information\s+on\s+(the\s+)?birth", re.IGNORECASE)
 KNOWN_RE = re.compile(r"relinquish|surrender|birth\s+mother|birth\s+father|unwed|divorce|poverty|hardship|"
-                      r"illness|requested|consent|hospital|친모|친부|생모|생부|미혼모|이혼|의뢰|생활고|경제적|병원|동의",
+                      r"illness|requested|consent|hospital|out\s+of\s+wedlock|親母|親父|生母|친모|친부|생모|생부|미혼모|이혼|의뢰|생활고|경제적|병원|동의",
                       re.IGNORECASE)
 
 
