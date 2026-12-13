@@ -1,0 +1,12 @@
+{
+  "description": "Fictional field-level cases for deterministic comparison tests.",
+  "scenarios": [
+    {"name": "formatted_date_match", "field": "birth_date", "a": {"value": "1978년 3월 12일", "status": "extracted"}, "b": {"value": "March 12, 1978", "status": "extracted"}, "expected": "matched"},
+    {"name": "date_contradiction", "field": "birth_date", "a": {"value": "1978-03-12", "status": "extracted"}, "b": {"value": "1978-03-21", "status": "extracted"}, "expected": "contradiction"},
+    {"name": "case_format_match", "field": "case_number", "a": {"value": "KSS-001", "status": "extracted"}, "b": {"value": "kss 001", "status": "extracted"}, "expected": "matched"},
+    {"name": "missing_value", "field": "sex", "a": {"value": "여", "status": "extracted"}, "b": {"status": "not_found"}, "expected": "missing"},
+    {"name": "unreadable_value", "field": "sex", "a": {"status": "unreadable"}, "b": {"value": "Female", "status": "extracted"}, "expected": "uncertain"},
+    {"name": "unparseable_date", "field": "birth_date", "a": {"value": "unknown", "status": "extracted"}, "b": {"value": "1978-03-12", "status": "extracted"}, "expected": "uncertain"},
+    {"name": "unsupported_field", "field": "birth_name", "a": {"value": "김영희", "status": "extracted"}, "b": {"value": "Kim Young Hee", "status": "extracted"}, "expected": "uncertain"}
+  ]
+}

@@ -1,1 +1,12 @@
-.venv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+reports/
+*.pdf
+
+# Synthetic JSON fixtures are safe to commit; source records are not.
+!data/synthetic/*.json

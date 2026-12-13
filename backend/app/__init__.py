@@ -1,0 +1,1 @@
+"""RecordDiff FastAPI application package."""

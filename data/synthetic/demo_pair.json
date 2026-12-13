@@ -1,0 +1,29 @@
+{
+  "description": "Entirely fictional mock documents for local development.",
+  "documents": [
+    {
+      "document_id": "synthetic_ko_001",
+      "language": "ko",
+      "filename": "fictional_korean_summary.pdf",
+      "fields": {
+        "birth_date": {"value": "1978-03-12", "original_text": "생년월일: 1978년 3월 12일", "page": 1, "status": "extracted"},
+        "admission_date": {"value": "1978-03-15", "original_text": "입소일: 1978년 3월 15일", "page": 1, "status": "extracted"},
+        "case_number": {"value": "KSS-001", "original_text": "사건번호: KSS-001", "page": 1, "status": "extracted"},
+        "sex": {"value": "여", "original_text": "성별: 여", "page": 1, "status": "extracted"}
+      },
+      "warnings": ["Synthetic fixture; not a real adoption record."]
+    },
+    {
+      "document_id": "synthetic_en_001",
+      "language": "en",
+      "filename": "fictional_english_summary.pdf",
+      "fields": {
+        "birth_date": {"value": "March 21, 1978", "original_text": "Date of birth: March 21, 1978", "page": 1, "status": "extracted"},
+        "admission_date": {"value": "March 15, 1978", "original_text": "Date of admission: March 15, 1978", "page": 1, "status": "extracted"},
+        "case_number": {"value": "KSS 001", "original_text": "Case No.: KSS 001", "page": 1, "status": "extracted"},
+        "sex": {"value": "Female", "original_text": "Sex: Female", "page": 1, "status": "extracted"}
+      },
+      "warnings": ["Synthetic fixture; not a real adoption record."]
+    }
+  ]
+}
